@@ -1,469 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AKTU Syllabus Portal</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="A clear student hub for AKTU B.Tech syllabus, subjects, notes and previous-year question papers.">
+  <title>AKTU Portal — B.Tech Academic Hub</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <!-- Website content will come here -->
-  
-
-
-<!-- Navbar -->
-<header class="main-header">
-    <nav class="navbar">
-
-        <a href="index.html" class="logo">
-            AKTU <span>Portal</span>
-        </a>
-
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="#years">Syllabus</a></li>
-            <li><a href="#resources">Resources</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="contact/contact.html">Contact</a></li>
-
-            <li id="loginNav">
-                <a href="login.html" class="login-btn">Login</a>
-            </li>
-
-            <li id="logoutNav" style="display: none;">
-                <button id="logoutBtn" class="login-btn" type="button">
-                    Logout
-                </button>
-            </li>
-        </ul>
-
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span><span class="brand-copy"><strong>AKTU<span> Portal</span></strong><small>B.TECH ACADEMIC HUB</small></span></a>
+    <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+      <a href="#academics">Academics</a><a href="#subjects">Subjects</a><a href="#resources">Resources</a><a href="#about">About</a><a class="mobile-nav-contact" href="contact/contact.html">Contact</a>
     </nav>
+    <div class="header-actions">
+      <a class="header-login" id="loginNav" href="login.html">Log in ↗</a>
+      <button class="header-login" id="logoutBtn" type="button" hidden>Log out</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button>
+    </div>
+  </div>
 </header>
 
-<!-- Hero Section -->
-<section class="hero">
-
-    <div class="hero-content">
-
-        <div class="hero-text">
-
-
-<p class="welcome-tagline">
-    Your Academic Journey Starts Here.
-</p>
-
-            <span class="hero-tag">AKTU B.Tech • Student Resources</span>
-
-            <h1>
-                Your Complete
-                <span>AKTU Syllabus</span>
-                Portal
-            </h1>
-
-            <p>
-                Explore your B.Tech syllabus year-wise,
-                semester-wise and subject-wise.
-                Access organized study materials and PDF resources
-                in one place.
-            </p>
-
-            <a href="#years" class="hero-btn">
-                Browse Syllabus →
-            </a>
+<main>
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy-block">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> THE STUDENT RESOURCE HUB</p>
+        <p class="hero-overline">AKTU · B.TECH · STUDENT EDITION</p>
+        <h1>Your B.Tech journey,<br><em>thoughtfully organised.</em></h1>
+        <p class="hero-description">Find your semester syllabus, explore subject-wise learning material and prepare with previous-year papers — all in one clear, student-friendly place.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#academics">Explore academics <span>→</span></a>
+          <a class="button button-secondary" href="pyqs.html">Browse question papers</a>
         </div>
-
-        <div class="hero-overview">
-
-            <span class="overview-label">ACADEMIC RESOURCES</span>
-
-            <h2>Everything you need for your B.Tech journey.</h2>
-
-            <div class="overview-item">
-                <span>01</span>
-                <div>
-                    <h3>4 Academic Years</h3>
-                    <p>Complete year-wise organization</p>
-                </div>
-            </div>
-
-            <div class="overview-item">
-                <span>02</span>
-                <div>
-                    <h3>Semester-wise Syllabus</h3>
-                    <p>Easy access to every semester</p>
-                </div>
-            </div>
-
-            <div class="overview-item">
-                <span>03</span>
-                <div>
-                    <h3>Subject PDF Resources</h3>
-                    <p>View and download study materials</p>
-                </div>
-            </div>
-
-        </div>
-
+        <p class="hero-footnote"><span class="tiny-check">✓</span> Built around the AKTU B.Tech academic structure</p>
+      </div>
+      <aside class="finder-card">
+        <div class="finder-topline"><span class="finder-label">QUICK FINDER</span><span class="finder-index">01 <i>/</i> 08</span></div>
+        <div class="finder-heading"><span class="finder-icon">⌕</span><div><h2>Go straight to your semester.</h2><p>Choose your year and semester to continue.</p></div></div>
+        <form id="semesterFinder" class="finder-form">
+          <label for="yearSelect">Academic year
+            <select id="yearSelect" name="year"><option value="first">First year</option><option value="second">Second year</option><option value="third">Third year</option><option value="fourth">Fourth year</option></select>
+          </label>
+          <label for="semesterSelect">Semester
+            <select id="semesterSelect" name="semester"><option value="odd">Odd semester</option><option value="even">Even semester</option></select>
+          </label>
+          <button class="button button-primary finder-submit" type="submit">Open semester <span>→</span></button>
+          <p class="finder-message" id="finderMessage" role="status">Your syllabus, one step away.</p>
+        </form>
+        <div class="finder-footer"><span>Looking for a specific subject?</span><a href="#subjects">Search the library ↗</a></div>
+      </aside>
     </div>
+    <div class="hero-decoration hero-decoration-one" aria-hidden="true"></div><div class="hero-decoration hero-decoration-two" aria-hidden="true"></div>
+  </section>
 
-</section>
-
-<!-- Academic Year Section -->
-
-<section class="academic-section" id="years">
-
-    <div class="academic-heading">
-        <h2>Explore AKTU B.Tech Syllabus</h2>
-        <p>Select your academic year to explore subjects and semesters.</p>
+  <section class="stats-band" aria-label="Portal overview">
+    <div class="container stats-grid">
+      <div class="stat-item"><strong>04</strong><span>Academic years</span></div>
+      <div class="stat-item"><strong>08</strong><span>Semester pathways</span></div>
+      <div class="stat-item"><strong>49</strong><span>PDF files currently stored</span></div>
+      <div class="stats-note"><span class="stats-note-mark">↗</span><span>One organised starting point<br>for your academic resources.</span></div>
     </div>
+  </section>
 
-    <div class="academic-layout">
-
-        <!-- Left Sidebar -->
-
-        <div class="year-sidebar">
-
-            <h3>Academic Years</h3>
-
-            <button class="year-tab" data-year="first">
-                <span>01</span>
-                <div>
-                    <h4>First Year</h4>
-                    <p>Year 1</p>
-                </div>
-            </button>
-
-            <button class="year-tab" data-year="second">
-                <span>02</span>
-                <div>
-                    <h4>Second Year</h4>
-                    <p>Year 2</p>
-                </div>
-            </button>
-
-            <button class="year-tab" data-year="third">
-                <span>03</span>
-                <div>
-                    <h4>Third Year</h4>
-                    <p>Year 3</p>
-                </div>
-            </button>
-
-            <button class="year-tab active" data-year="fourth">
-                <span>04</span>
-                <div>
-                    <h4>Fourth Year</h4>
-                    <p>Year 4</p>
-                </div>
-            </button>
-
-        </div>
-
-
-        <!-- Right Content -->
-
-        <div class="year-content">
-
-            <!-- First Year -->
-
-            <div class="year-panel" data-panel="first" hidden>
-
-                <span class="panel-label">B.TECH • YEAR 1</span>
-
-                <h2>First Year</h2>
-
-                <p>Explore your first-year B.Tech syllabus.</p>
-
-                <div class="semester-grid">
-
-                    <a href="semesters/first-year-odd.html" class="semester-card">
-                        <h3>Semester I</h3>
-                        <p>Odd Semester</p>
-                        <span>Explore Syllabus →</span>
-                    </a>
-
-                    <a href="semesters/first-year-even.html" class="semester-card">
-                        <h3>Semester II</h3>
-                        <p>Even Semester</p>
-                        <span>Explore Syllabus →</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Second Year -->
-
-            <div class="year-panel" data-panel="second" hidden>
-
-                <span class="panel-label">B.TECH • YEAR 2</span>
-
-                <h2>Second Year</h2>
-
-                <p>Explore your second-year B.Tech syllabus.</p>
-
-                <div class="semester-grid">
-
-                    <a href="semesters/second-year-odd.html" class="semester-card">
-                        <h3>Semester III</h3>
-                        <p>Odd Semester</p>
-                        <span>Explore Syllabus →</span>
-                    </a>
-
-                    <a href="semesters/second-year-even.html" class="semester-card">
-                        <h3>Semester IV</h3>
-                        <p>Even Semester</p>
-                        <span>Explore Syllabus →</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Third Year -->
-
-            <div class="year-panel" data-panel="third" hidden>
-
-                <span class="panel-label">B.TECH • YEAR 3</span>
-
-                <h2>Third Year</h2>
-
-                <p>Explore your third-year B.Tech syllabus.</p>
-
-                <div class="semester-grid">
-
-                    <a href="semesters/third-year-odd.html" class="semester-card">
-                        <h3>Semester V</h3>
-                        <p>Odd Semester</p>
-                        <span>Explore Syllabus →</span>
-                    </a>
-
-                    <a href="semesters/third-year-even.html" class="semester-card">
-                        <h3>Semester VI</h3>
-                        <p>Even Semester</p>
-                        <span>Explore Syllabus →</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Fourth Year -->
-
-            <div class="year-panel" data-panel="fourth">
-
-                <span class="panel-label">B.TECH • YEAR 4</span>
-
-                <h2>Fourth Year</h2>
-
-                <p>
-                    Explore advanced subjects, electives and
-                    syllabus for your final academic year.
-                </p>
-
-                <div class="semester-grid">
-
-                    <a href="semesters/fourth-year-odd.html" class="semester-card">
-                        <h3>Semester VII</h3>
-                        <p>Odd Semester</p>
-                        <span>Explore Syllabus →</span>
-                    </a>
-
-                    <a href="semesters/fourth-year-even.html" class="semester-card">
-                        <h3>Semester VIII</h3>
-                        <p>Even Semester</p>
-                        <span>Explore Syllabus →</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
+  <section class="content-section" id="academics">
+    <div class="container">
+      <div class="section-heading"><div><p class="eyebrow">YOUR ACADEMIC MAP</p><h2>Four years. <em>One clear path.</em></h2></div><p class="section-intro">Start with your current year, then move into the semester and subject resources you need.</p></div>
+      <div class="year-grid">
+        <article class="academic-card"><div class="academic-card-top"><span class="card-number">01</span><span class="card-period">YEAR ONE</span></div><h3>First year</h3><p>Build your engineering foundations and explore the first two semesters.</p><div class="semester-pills"><a href="semesters/first-year-odd.html">Semester 01</a><a href="semesters/first-year-even.html">Semester 02</a></div><a class="card-link" href="years/first-year.html">Explore first year <span>→</span></a></article>
+        <article class="academic-card"><div class="academic-card-top"><span class="card-number">02</span><span class="card-period">YEAR TWO</span></div><h3>Second year</h3><p>Continue your core engineering coursework and semester resources.</p><div class="semester-pills"><a href="semesters/second-year-odd.html">Semester 03</a><a href="semesters/second-year-even.html">Semester 04</a></div><a class="card-link" href="years/second-year.html">Explore second year <span>→</span></a></article>
+        <article class="academic-card"><div class="academic-card-top"><span class="card-number">03</span><span class="card-period">YEAR THREE</span></div><h3>Third year</h3><p>Find the pathway to advanced subjects, electives and study resources.</p><div class="semester-pills"><a href="semesters/third-year-odd.html">Semester 05</a><a href="semesters/third-year-even.html">Semester 06</a></div><a class="card-link" href="years/third-year.html">Explore third year <span>→</span></a></article>
+        <article class="academic-card academic-card-featured"><div class="academic-card-top"><span class="card-number">04</span><span class="card-period">YEAR FOUR</span></div><h3>Final year</h3><p>Access the currently published final-year subject and elective pages.</p><div class="semester-pills"><a href="semesters/fourth-year-odd.html">Semester 07</a><a href="semesters/fourth-year-even.html">Semester 08</a></div><a class="card-link" href="years/fourth-year.html">Explore fourth year <span>→</span></a></article>
+      </div>
     </div>
+  </section>
 
-</section>
-
-<!-- Student Resources Section -->
-<section class="resources-section" id="resources">
-
-    <div class="resources-heading">
-        <span>LEARNING RESOURCES</span>
-        <h2>Everything You Need to Study Better</h2>
-        <p>Access useful academic resources for your B.Tech journey.</p>
+  <section class="content-section subject-section" id="subjects">
+    <div class="container">
+      <div class="section-heading subject-heading"><div><p class="eyebrow">SUBJECT LIBRARY</p><h2>Find the subject <em>you need.</em></h2></div><label class="subject-search-wrap"><span>⌕</span><input id="subjectSearch" type="search" placeholder="Search subject or topic..." autocomplete="off" aria-label="Search available subjects"></label></div>
+      <div class="subject-grid" id="subjectGrid">
+        <article class="subject-tile" data-subject-card data-search="artificial intelligence bcs701 ai agents search techniques"><div class="subject-tile-icon icon-indigo">AI</div><div class="subject-tile-body"><span class="subject-category">COMPUTER SCIENCE</span><h3>Artificial Intelligence</h3><p>Unit-wise topics and PDF notes.</p><a href="subjects/artificial-intelligence.html">Open subject <span>→</span></a></div></article>
+        <article class="subject-tile" data-subject-card data-search="cloud computing cloud services virtualization"><div class="subject-tile-icon icon-sky">CC</div><div class="subject-tile-body"><span class="subject-category">COMPUTER SCIENCE</span><h3>Cloud Computing</h3><p>Explore the available course notes.</p><a href="subjects/cloud-computing.html">Open subject <span>→</span></a></div></article>
+        <article class="subject-tile" data-subject-card data-search="engineering mathematics math maths bas103"><div class="subject-tile-icon icon-amber">∑</div><div class="subject-tile-body"><span class="subject-category">ENGINEERING FOUNDATION</span><h3>Engineering Mathematics-I</h3><p>Open the subject syllabus page.</p><a href="subjects/engineering-mathematics-1.html">Open subject <span>→</span></a></div></article>
+        <article class="subject-tile" data-subject-card data-search="programming for problem solving bcs101 pps c"><div class="subject-tile-icon icon-mint">{ }</div><div class="subject-tile-body"><span class="subject-category">PROGRAMMING</span><h3>Programming for Problem Solving</h3><p>Explore the published syllabus.</p><a href="subjects/programming-for-problem-solving.html">Open subject <span>→</span></a></div></article>
+        <article class="subject-tile" data-subject-card data-search="engineering physics chemistry bas101 bas102"><div class="subject-tile-icon icon-rose">PH</div><div class="subject-tile-body"><span class="subject-category">ENGINEERING FOUNDATION</span><h3>Physics &amp; Chemistry</h3><p>Find the combined subject resource page.</p><a href="subjects/physics-chemistry.html">Open subject <span>→</span></a></div></article>
+        <article class="subject-tile" data-subject-card data-search="electrical electronics engineering bee101 bec101"><div class="subject-tile-icon icon-blue">EE</div><div class="subject-tile-body"><span class="subject-category">ENGINEERING FOUNDATION</span><h3>Electrical &amp; Electronics</h3><p>Access the available syllabus outline.</p><a href="subjects/electrical-electronics.html">Open subject <span>→</span></a></div></article>
+        <article class="subject-tile" data-subject-card data-search="environment ecology soft skills communication"><div class="subject-tile-icon icon-green">ES</div><div class="subject-tile-body"><span class="subject-category">FOUNDATION</span><h3>Environment &amp; Soft Skills</h3><p>Explore the combined subject resources.</p><a href="subjects/environment-softskill.html">Open subject <span>→</span></a></div></article>
+        <article class="subject-tile" data-subject-card data-search="engineering physics standalone laboratory"><div class="subject-tile-icon icon-violet">EP</div><div class="subject-tile-body"><span class="subject-category">ENGINEERING FOUNDATION</span><h3>Engineering Physics</h3><p>Open the dedicated physics resource page.</p><a href="subjects/engineering-physics.html">Open subject <span>→</span></a></div></article>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No matching subject found. Try a broader keyword.</p>
+      <div class="section-tail"><span>Selected subject pages already present in the repository.</span><a href="pyqs.html">Looking for exam papers? Browse PYQs ↗</a></div>
     </div>
+  </section>
 
-    <div class="resources-container">
-
-        <div class="resource-card">
-            <div class="resource-icon">📚</div>
-            <h3>Study Materials</h3>
-            <p>Find organized study materials for your semester subjects.</p>
-            <a href="#">Explore Materials →</a>
-        </div>
-
-        <div class="resource-card">
-            <div class="resource-icon">📝</div>
-            <h3>Previous Year Papers</h3>
-            <p>Practice with previous year question papers for exam preparation.</p>
-           <a href="pyqs.html">View Question Papers →</a>
-        </div>
-
-        <div class="resource-card">
-            <div class="resource-icon">📖</div>
-            <h3>Notes & PDFs</h3>
-            <p>Access subject-wise notes and PDF study resources.</p>
-            <a href="#">Explore Notes →</a>
-        </div>
-
+  <section class="content-section resources-section" id="resources">
+    <div class="container">
+      <div class="section-heading"><div><p class="eyebrow">STUDY SMARTER</p><h2>Useful resources, <em>within reach.</em></h2></div><p class="section-intro">A simple route to the material already available in the portal.</p></div>
+      <div class="resource-grid">
+        <a class="resource-card" href="pyqs.html"><span class="resource-number">01 / PRACTICE</span><span class="resource-icon">↗</span><h3>Previous-year papers</h3><p>Choose an academic year, find a subject and open the available question papers.</p><span class="resource-action">Explore question papers <b>→</b></span></a>
+        <a class="resource-card" href="subjects/artificial-intelligence.html"><span class="resource-number">02 / LEARN</span><span class="resource-icon">▤</span><h3>Unit-wise notes</h3><p>Explore subject topics and the PDF notes currently stored with the syllabus.</p><span class="resource-action">Browse notes <b>→</b></span></a>
+        <a class="resource-card" href="#subjects"><span class="resource-number">03 / DISCOVER</span><span class="resource-icon">⌕</span><h3>Subject explorer</h3><p>Search the available subject pages without moving through multiple folders.</p><span class="resource-action">Find a subject <b>→</b></span></a>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- About Section -->
-<section class="about" id="about">
-
-    <div class="about-content">
-
-        <div class="about-text">
-            <span class="about-tag">ABOUT OUR PLATFORM</span>
-
-            <h2>Making B.Tech Learning Simple and Organized</h2>
-
-            <p>
-                AKTU B.Tech Syllabus Portal is a student-focused
-                platform designed to make academic resources
-                easily accessible.
-            </p>
-
-            <p>
-                Explore year-wise syllabi, semester-wise subjects,
-                study materials and PDF resources — all organized
-                in one place.
-            </p>
-        </div>
-
-        <div class="about-highlight">
-            <div class="highlight-item">
-                <h3>04</h3>
-                <p>Academic Years</p>
-            </div>
-
-            <div class="highlight-item">
-                <h3>08</h3>
-                <p>Semesters</p>
-            </div>
-
-            <div class="highlight-item">
-                <h3>01</h3>
-                <p>Learning Platform</p>
-            </div>
-        </div>
-
+  <section class="about-section" id="about">
+    <div class="container about-panel">
+      <div class="about-copy"><p class="eyebrow">ABOUT THE PORTAL</p><h2>Less searching.<br><em>More time to learn.</em></h2><p>AKTU Portal brings the B.Tech academic structure, published subject pages and study documents into a cleaner, easier-to-navigate experience. The goal is simple: help students reach the right resource with fewer steps.</p><a class="button button-primary" href="years/first-year.html">Explore the portal <span>→</span></a></div>
+      <div class="about-side">
+        <div class="about-side-line"><span>01</span><div><strong>Structured navigation</strong><small>Academic year → semester → subject</small></div></div>
+        <div class="about-side-line"><span>02</span><div><strong>Readable resources</strong><small>Subject pages and PDF material</small></div></div>
+        <div class="about-side-line"><span>03</span><div><strong>Student-first access</strong><small>Responsive layout for desktop and mobile</small></div></div>
+      </div>
     </div>
+  </section>
+</main>
 
-</section>
-
-
-
-<!-- Statistics Section -->
-<section class="statistics-section" id="statistics">
-    <div class="statistics-container">
-
-        <div class="stat-card">
-            <div class="stat-icon">👨‍🎓</div>
-            <h2 id="totalUsers">0</h2>
-            <p>Total Registered Users</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-icon">🔐</div>
-            <h2 id="totalLogins">0</h2>
-            <p>Total Successful Logins</p>
-        </div>
-
-    </div>
-</section>
-
-
-
-<!-- Footer -->
-<footer class="footer">
-    <div class="footer-content">
-
-        <div class="footer-brand">
-            <h2>AKTU <span>Portal</span></h2>
-            <p>
-                Your one-stop platform for AKTU B.Tech
-                syllabus and academic resources.
-            </p>
-        </div>
-
-        <div class="footer-links">
-            <h3>Quick Links</h3>
-            <a href="#years">Explore Syllabus</a>
-            <a href="#resources">Student Resources</a>
-            <a href="#about">About Us</a>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        <p>© 2026 AKTU B.Tech Syllabus Portal. All Rights Reserved.</p>
-    </div>
+<footer class="site-footer">
+  <div class="container footer-main"><a class="brand footer-brand" href="index.html"><span class="brand-mark">A</span><span class="brand-copy"><strong>AKTU<span> Portal</span></strong><small>B.TECH ACADEMIC HUB</small></span></a><p>A clearer way to explore your AKTU B.Tech academic resources.</p><div class="footer-links"><a href="#academics">Academics</a><a href="#subjects">Subjects</a><a href="pyqs.html">Question papers</a><a href="contact/contact.html">Contact</a><a href="https://github.com/Dheerendra07/AKTU-Syllabus-Portal" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+  <div class="container footer-bottom"><span>© 2026 AKTU Portal</span><span>Built for students, designed for clarity.</span></div>
 </footer>
-
-<script src="js/script.js"></script>
-
-
-<script type="module">
-import { auth } from "./js/firebase.js";
-
-import {
-    onAuthStateChanged,
-    signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-const loginNav = document.getElementById("loginNav");
-const userNav = document.getElementById("userNav");
-const logoutNav = document.getElementById("logoutNav");
-const welcomeUser = document.getElementById("welcomeUser");
-const logoutBtn = document.getElementById("logoutBtn");
-
-
-// Check login status
-loginNav.style.display = "none";
-
-onAuthStateChanged(auth, (user) => {
-    if (user) {
-        loginNav.style.display = "none";
-        logoutNav.style.display = "list-item";
-    } else {
-        loginNav.style.display = "list-item";
-        logoutNav.style.display = "none";
-    }
-});
-
-// Logout
-logoutBtn.addEventListener("click", async () => {
-    try {
-        await signOut(auth);
-        alert("You have been logged out successfully!");
-        window.location.href = "index.html";
-    } catch (error) {
-        alert("Logout failed: " + error.message);
-    }
-});
-</script>
+<script type="module" src="js/portal.js"></script>
 </body>
-</html>
-
-</body>
-
 </html>
