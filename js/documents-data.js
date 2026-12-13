@@ -15,7 +15,6 @@ export const documents = [
     url: "https://e-sarthi.lpcps.org.in/uploads/Syllabus/Syllabus_BTech_CSE_1st_yr.pdf1.pdf",
     fileName: "Syllabus_BTech_CSE_1st_yr.pdf1.pdf",
     sourceType: "Institution-hosted copy",
-    pages: "93-page document (source copy)",
     checked: "13 December 2026"
   },
   {
