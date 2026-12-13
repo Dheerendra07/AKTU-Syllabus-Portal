@@ -1562,3 +1562,145 @@ body:has(.pyqs-section) header {
         max-width: 100%;
     }
 }
+
+/* =================================
+   HOMEPAGE MODERN HEADER
+================================= */
+
+.main-header {
+    background: #ffffff;
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.main-header .navbar {
+    max-width: 1240px;
+    min-height: 72px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.main-header .logo {
+    color: #142d4e;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.main-header .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
+
+.main-header .nav-links a {
+    color: #26364a;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.main-header .nav-links a:hover,
+.main-header .nav-links a.active {
+    color: #0284c7;
+}
+
+.main-header .nav-links .login-btn {
+    background: #38bdf8;
+    color: #102744;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* =================================
+   HOMEPAGE HERO WITH TECH IMAGE
+================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(120deg, #102744, #1e4d80);
+    color: white;
+    padding: 85px 8%;
+}
+
+/* Image only on left side with blue overlay */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 65%;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 35, 65, 0.88),
+            rgba(16, 39, 68, 0.78),
+            rgba(16, 39, 68, 0.15)
+        ),
+        url("https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=85")
+        center / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 1240px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 60px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .main-header .navbar {
+        flex-direction: column;
+        padding: 14px 0;
+        gap: 15px;
+    }
+
+    .main-header .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .hero {
+        padding: 55px 5%;
+    }
+
+    .hero::before {
+        width: 100%;
+        background:
+            linear-gradient(
+                rgba(10, 35, 65, 0.88),
+                rgba(16, 39, 68, 0.92)
+            ),
+            url("https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=85")
+            center / cover no-repeat;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+}
+
