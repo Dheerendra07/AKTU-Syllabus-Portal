@@ -1,4 +1,5 @@
 (() => {
+  document.body.classList.add("portal-shell-ready");
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const depth = Math.max(0, pathParts.length - 1);
   const base = "../".repeat(depth);
