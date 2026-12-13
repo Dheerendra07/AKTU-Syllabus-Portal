@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Browse AKTU B.Tech syllabus documents by academic year, branch and effective session.">
+  <title>Syllabus Register — AKTU Academic Index</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="syllabus">
+  <script src="js/shell.js" defer></script>
+  <main class="page-main">
+    <section class="page-heading container">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> ACADEMIC INDEX / SYLLABUS REGISTER</p>
+      <div class="page-heading-row">
+        <div><h1>Syllabus register</h1><p>Browse the source documents currently verified for this index. Every entry carries its own year, branch coverage and effective session.</p></div>
+        <div class="page-heading-aside"><span class="small-label">DOCUMENT ACCESS</span><strong>Remote source PDFs</strong><small>Opened directly in your browser</small></div>
+      </div>
+    </section>
+
+    <section class="container register-section">
+      <div class="filter-panel">
+        <div class="filter-title"><span class="section-index">FILTER THE REGISTER</span><button type="button" id="clearFilters" class="text-button">Clear filters</button></div>
+        <div class="filter-grid">
+          <label class="filter-search" for="documentSearch"><span>Search</span><div><svg><use href="#icon-search"></use></svg><input id="documentSearch" type="search" placeholder="Subject, branch or course code"></div></label>
+          <label for="yearFilter"><span>Academic year</span><select id="yearFilter"><option value="">All years</option><option value="1">First year</option><option value="2">Second year</option><option value="3">Third year</option><option value="4">Fourth year</option></select></label>
+          <label for="branchFilter"><span>Branch</span><select id="branchFilter"><option value="">All listed branches</option><option value="CSE">CSE</option><option value="CS">CS</option><option value="CE">CE</option><option value="IT">IT</option></select></label>
+          <label for="sessionFilter"><span>Effective session</span><select id="sessionFilter"><option value="">All sessions</option><option value="2026-27">2026–27</option><option value="2025-26">2025–26</option><option value="2024-25">2024–25</option><option value="2023-24">2023–24</option></select></label>
+        </div>
+        <div class="filter-foot"><span id="resultCount" aria-live="polite">4 documents</span><span>Filter results are based on the source metadata shown below.</span></div>
+      </div>
+
+      <div class="register-list" id="documentList" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><h2>No matching documents</h2><p>Adjust the filters or clear them to see the complete register.</p></div>
+
+      <div class="source-method">
+        <div class="source-method-mark"><svg><use href="#icon-shield"></use></svg></div>
+        <div><h2>How to read this register</h2><p>Documents are hosted by external institutions and mirror AKTU-branded curriculum files. The host is identified on each entry. A matching title alone does not prove that a document applies to every batch. Check the printed session, branch list, course code and any later university notice before using it.</p></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/syllabus.js"></script>
+</body>
+</html>

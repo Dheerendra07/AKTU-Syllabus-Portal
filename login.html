@@ -1,314 +1,39 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | AKTU Syllabus Portal</title>
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        .auth-section {
-            min-height: 85vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 30px 15px;
-            background: #f1f5f9;
-        }
-
-        .auth-card {
-            width: 100%;
-            max-width: 430px;
-            background: white;
-            padding: 35px;
-            border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-        }
-
-        .auth-card h1 {
-            text-align: center;
-            color: #1e3a8a;
-            margin-bottom: 10px;
-        }
-
-        .auth-subtitle {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 25px;
-        }
-
-        .auth-card label {
-            display: block;
-            margin: 15px 0 7px;
-            font-weight: 600;
-        }
-
-        .auth-card input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            outline: none;
-            font-size: 15px;
-        }
-
-        .auth-card input:focus {
-            border-color: #2563eb;
-        }
-
-        .auth-btn {
-            width: 100%;
-            padding: 13px;
-            margin-top: 22px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .auth-btn:hover {
-            background: #1e40af;
-        }
-
-        .auth-switch {
-            text-align: center;
-            margin-top: 20px;
-            color: #64748b;
-        }
-
-        .auth-switch span {
-            color: #2563eb;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        #authMessage {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 14px;
-        }
-
-        .hidden {
-            display: none;
-        }
-    </style>
-</head>
-
-<body>
-
-<section class="auth-section">
-
-    <div class="auth-card">
-
-        <h1 id="formTitle">Welcome Back!</h1>
-
-        <p class="auth-subtitle" id="formSubtitle">
-            Login to access your AKTU study materials.
-        </p>
-
-        <form id="signupForm" class="hidden">
-
-            <label>Full Name</label>
-            <input type="text" id="signupName"
-                   placeholder="Enter your name" required>
-
-            <label>Email Address</label>
-            <input type="email" id="signupEmail"
-                   placeholder="Enter your email" required>
-
-          <input type="password" id="signupPassword"
-       placeholder="Create password"
-       minlength="8"
-       pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[@#$!]).{8,}"
-       title="Password must contain 8 characters, one uppercase letter, one digit and one special character (@ # $ !)"
-       required>
-
-       <small style="color: #64748b;">
-    Minimum 8 characters, 1 uppercase letter,
-    1 digit and 1 special character (@ # $ !).
-</small>
-           <input type="password" id="confirmPassword"
-       placeholder="Confirm password"
-       minlength="8"
-       required>
-            <button type="submit" class="auth-btn">
-                Create Account
-            </button>
-
-        </form>
-
-        <form id="loginForm">
-
-            <label>Email Address</label>
-            <input type="email" id="loginEmail"
-                   placeholder="Enter your email" required>
-
-            <label>Password</label>
-            <input type="password" id="loginPassword"
-                   placeholder="Enter your password" required>
-
-            <button type="submit" class="auth-btn">
-                Login
-            </button>
-
-        </form>
-
-        <p class="auth-switch" id="loginSwitch">
-            Don't have an account?
-            <span id="showSignup">Sign Up</span>
-        </p>
-
-        <p class="auth-switch hidden" id="signupSwitch">
-            Already have an account?
-            <span id="showLogin">Login</span>
-        </p>
-
-        <p id="authMessage"></p>
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f4f0"><title>Student Sign In — AKTU Academic Index</title><link rel="stylesheet" href="style.css"></head>
+<body class="login-page">
+<script src="js/shell.js" defer></script>
+<main class="container login-layout">
+  <section class="login-intro">
+    <p class="eyebrow"><span class="eyebrow-rule"></span> STUDENT ACCESS / AKTU ACADEMIC INDEX</p>
+    <h1>Keep your academic work<br><em>in one place.</em></h1>
+    <p>Sign in to your account to access account-based features. Public syllabus documents, subject references and question-paper pages remain available without signing in.</p>
+    <a href="syllabus.html" class="login-public-link">Continue to the public syllabus register <svg><use href="#icon-arrow-right"></use></svg></a>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-panel-header"><span class="section-index">ACCOUNT</span><span id="authModeLabel">SIGN IN</span></div>
+    <div class="auth-tabs" role="tablist" aria-label="Account access">
+      <button type="button" id="loginTab" class="is-active" role="tab" aria-selected="true" aria-controls="loginForm">Sign in</button>
+      <button type="button" id="signupTab" role="tab" aria-selected="false" aria-controls="signupForm">Create account</button>
     </div>
-
-</section>
-
-
-<script type="module">
-
-import { auth, db } from "./js/firebase.js";
-
-import {
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    updateProfile
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
-    doc,
-    setDoc,
-    serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-
-const loginForm = document.getElementById("loginForm");
-const signupForm = document.getElementById("signupForm");
-
-const formTitle = document.getElementById("formTitle");
-const formSubtitle = document.getElementById("formSubtitle");
-const authMessage = document.getElementById("authMessage");
-
-
-// Switch to Signup
-document.getElementById("showSignup").onclick = function () {
-    loginForm.classList.add("hidden");
-    signupForm.classList.remove("hidden");
-
-    document.getElementById("loginSwitch").classList.add("hidden");
-    document.getElementById("signupSwitch").classList.remove("hidden");
-
-    formTitle.textContent = "Create Account";
-    formSubtitle.textContent = "Join AKTU Syllabus Portal";
-    authMessage.textContent = "";
-};
-
-
-// Switch to Login
-document.getElementById("showLogin").onclick = function () {
-    signupForm.classList.add("hidden");
-    loginForm.classList.remove("hidden");
-
-    document.getElementById("signupSwitch").classList.add("hidden");
-    document.getElementById("loginSwitch").classList.remove("hidden");
-
-    formTitle.textContent = "Welcome Back!";
-    formSubtitle.textContent = "Login to access your study materials.";
-    authMessage.textContent = "";
-};
-
-
-// Signup
-signupForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-
-    const passwordPattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[@#$!]).{8,}$/;
-
-    if (!passwordPattern.test(password)) {
-        authMessage.textContent =
-            "Password must have 8 characters, uppercase, digit and special character (@ # $ !).";
-        return;
-    }
-
-    if (password !== confirmPassword) {
-        authMessage.textContent = "Passwords do not match!";
-        return;
-    }
-
-    try {
-        authMessage.textContent = "Creating your account...";
-
-        const userCredential = await createUserWithEmailAndPassword(
-            auth, email, password
-        );
-
-        const user = userCredential.user;
-
-        await updateProfile(user, {
-            displayName: name
-        });
-
-        // Save user details in Firestore
-        await setDoc(doc(db, "users", user.uid), {
-            name: name,
-            email: email,
-            createdAt: serverTimestamp()
-        });
-
-        alert("Welcome! Your account has been created successfully.");
-
-        window.location.href = "index.html?welcome=1";
-
-    } catch (error) {
-        console.error("Signup Error:", error);
-        authMessage.textContent = error.message;
-    }
-});
-
-
-// Login
-loginForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    try {
-        authMessage.textContent = "Logging in...";
-
-        await signInWithEmailAndPassword(auth, email, password);
-
-        alert("Welcome! You are successfully logged in.");
-
-        window.location.href = "index.html?welcome=1";
-
-    } catch (error) {
-        if (error.code === "auth/invalid-credential") {
-            authMessage.textContent = "Incorrect email or password.";
-        } else if (error.code === "auth/invalid-email") {
-            authMessage.textContent = "Please enter a valid email.";
-        } else {
-            authMessage.textContent = error.message;
-        }
-    }
-});
-
-</script>
-
-
-</body>
-</html>
+    <form id="loginForm" class="auth-form">
+      <h2>Welcome back.</h2>
+      <p>Use the email address associated with your account.</p>
+      <label for="loginEmail">Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label for="loginPassword">Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+      <button class="button button-dark auth-submit" type="submit">Sign in <svg><use href="#icon-arrow-right"></use></svg></button>
+    </form>
+    <form id="signupForm" class="auth-form" hidden>
+      <h2>Create your account.</h2>
+      <p>Use an email address you can access.</p>
+      <label for="signupName">Full name<input id="signupName" type="text" autocomplete="name" placeholder="Your name" minlength="2" required></label>
+      <label for="signupEmail">Email address<input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label for="signupPassword">Create password<input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
+      <label for="confirmPassword">Confirm password<input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" required></label>
+      <p class="password-note">Use at least 8 characters with an uppercase letter, a number and a special character.</p>
+      <button class="button button-dark auth-submit" type="submit">Create account <svg><use href="#icon-arrow-right"></use></svg></button>
+    </form>
+    <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script type="module" src="js/auth.js"></script>
+</body></html>

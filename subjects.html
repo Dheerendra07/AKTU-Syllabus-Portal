@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Subject Index — AKTU Academic Index</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="subjects">
+  <script src="js/shell.js" defer></script>
+  <main class="page-main">
+    <section class="page-heading container">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> ACADEMIC INDEX / SUBJECT DIRECTORY</p>
+      <div class="page-heading-row">
+        <div><h1>Subject index</h1><p>Navigate the subject reference pages maintained in this repository. These pages are separate from the session-labelled curriculum documents.</p></div>
+        <div class="page-heading-aside"><span class="small-label">DIRECTORY</span><strong>Project-maintained pages</strong><small>Search by subject name or topic</small></div>
+      </div>
+    </section>
+    <section class="container directory-section">
+      <div class="directory-toolbar">
+        <label class="directory-search" for="subjectQuery"><svg><use href="#icon-search"></use></svg><input id="subjectQuery" type="search" placeholder="Find a subject or lab…" autocomplete="off"></label>
+        <span class="directory-count" id="subjectCount">19 subject pages</span>
+      </div>
+      <div class="subject-directory" id="subjectDirectory">
+        <a href="subjects/artificial-intelligence.html" data-search="artificial intelligence bcs701 computer science"><span class="directory-code">01</span><span class="directory-name"><strong>Artificial Intelligence</strong><small>Computer science</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/cloud-computing.html" data-search="cloud computing"><span class="directory-code">02</span><span class="directory-name"><strong>Cloud Computing</strong><small>Computer science</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/departmental-elective-4.html" data-search="departmental elective iv"><span class="directory-code">03</span><span class="directory-name"><strong>Departmental Elective IV</strong><small>Elective reference</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/electrical-electronics-lab.html" data-search="electrical electronics lab"><span class="directory-code">04</span><span class="directory-name"><strong>Electrical &amp; Electronics Lab</strong><small>Laboratory</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/electrical-electronics.html" data-search="electrical electronics engineering"><span class="directory-code">05</span><span class="directory-name"><strong>Electrical &amp; Electronics Engineering</strong><small>Engineering foundation</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/engineering-chemistry.html" data-search="engineering chemistry"><span class="directory-code">06</span><span class="directory-name"><strong>Engineering Chemistry</strong><small>Engineering foundation</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/engineering-graphics-workshop-lab.html" data-search="engineering graphics workshop lab"><span class="directory-code">07</span><span class="directory-name"><strong>Engineering Graphics &amp; Workshop Lab</strong><small>Laboratory</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/engineering-mathematics-1.html" data-search="engineering mathematics maths"><span class="directory-code">08</span><span class="directory-name"><strong>Engineering Mathematics-I</strong><small>Engineering foundation</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/engineering-physics-chemistry-lab.html" data-search="engineering physics chemistry lab"><span class="directory-code">09</span><span class="directory-name"><strong>Physics / Chemistry Lab</strong><small>Laboratory</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/engineering-physics.html" data-search="engineering physics"><span class="directory-code">10</span><span class="directory-name"><strong>Engineering Physics</strong><small>Engineering foundation</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/environment-and-ecology.html" data-search="environment ecology"><span class="directory-code">11</span><span class="directory-name"><strong>Environment &amp; Ecology</strong><small>Foundation</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/environment-softskill.html" data-search="environment soft skills communication"><span class="directory-code">12</span><span class="directory-name"><strong>Environment &amp; Soft Skills</strong><small>Foundation</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/fundamentals-electrical-engineering.html" data-search="fundamentals electrical engineering"><span class="directory-code">13</span><span class="directory-name"><strong>Fundamentals of Electrical Engineering</strong><small>Engineering foundation</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/fundamentals-electronics-engineering.html" data-search="fundamentals electronics engineering"><span class="directory-code">14</span><span class="directory-name"><strong>Fundamentals of Electronics Engineering</strong><small>Engineering foundation</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/open-elective-2.html" data-search="open elective ii"><span class="directory-code">15</span><span class="directory-name"><strong>Open Elective II</strong><small>Elective reference</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/physics-chemistry.html" data-search="physics chemistry"><span class="directory-code">16</span><span class="directory-name"><strong>Physics &amp; Chemistry</strong><small>Engineering foundation</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/programming-for-problem-solving.html" data-search="programming problem solving c"><span class="directory-code">17</span><span class="directory-name"><strong>Programming for Problem Solving</strong><small>Programming</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/programming-lab.html" data-search="programming lab"><span class="directory-code">18</span><span class="directory-name"><strong>Programming Lab</strong><small>Laboratory</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="subjects/soft-skills.html" data-search="soft skills communication"><span class="directory-code">19</span><span class="directory-name"><strong>Soft Skills</strong><small>Professional development</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+      </div>
+      <p class="empty-state" id="noSubjects" hidden>No subject pages match that search.</p>
+    </section>
+  </main>
+  <script type="module" src="js/subjects.js"></script>
+</body>
+</html>
