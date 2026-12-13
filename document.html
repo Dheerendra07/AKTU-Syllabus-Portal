@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Document reader — AKTU Academic Index</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="document">
+  <script src="js/shell.js" defer></script>
+  <main class="page-main document-page">
+    <section class="container reader-header">
+      <a class="back-link" href="syllabus.html"><svg><use href="#icon-arrow-left"></use></svg> Back to syllabus register</a>
+      <div class="reader-title-row">
+        <div><p class="eyebrow"><span class="eyebrow-rule"></span> REMOTE DOCUMENT / SOURCE VIEW</p><h1 id="documentTitle">Loading document…</h1><p id="documentSubtitle" class="reader-subtitle">Preparing source details.</p></div>
+        <div class="reader-actions"><a id="openSource" class="button button-dark" href="#" target="_blank" rel="noopener noreferrer">Open source PDF <svg><use href="#icon-arrow-up-right"></use></svg></a></div>
+      </div>
+      <div class="reader-metadata" id="documentMetadata"></div>
+      <div class="reader-notice"><svg><use href="#icon-info"></use></svg><p>This viewer loads the PDF from its original hosting source. It is not copied into this repository. If the embedded preview is blocked by the host, use “Open source PDF”.</p></div>
+    </section>
+    <section class="container pdf-stage">
+      <div class="pdf-stage-head"><span id="pdfFilename">Source PDF</span><a id="openSourceSecondary" href="#" target="_blank" rel="noopener noreferrer">Open in a new tab <svg><use href="#icon-arrow-up-right"></use></svg></a></div>
+      <iframe id="pdfViewer" title="External syllabus PDF preview" loading="lazy"></iframe>
+    </section>
+  </main>
+  <script type="module" src="js/document.js"></script>
+</body>
+</html>
