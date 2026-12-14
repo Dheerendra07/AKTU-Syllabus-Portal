@@ -1593,3 +1593,37 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .motion-reveal{opacity:1;transform:none}
 }
+
+
+
+/* Dark glass navigation to carry the navy visual system to the top edge */
+.site-header{
+  background:rgba(12,20,42,.92);
+  border-bottom:1px solid rgba(171,190,236,.15);
+  box-shadow:0 7px 26px rgba(4,10,25,.18);
+}
+.brand-wordmark strong{color:#f5f7ff}
+.brand-wordmark small{color:#a8b5d2}
+.brand-wordmark strong i{color:#9db5ff}
+.primary-nav a{color:#b8c4df}
+.primary-nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.primary-nav a[aria-current=page]{background:rgba(136,164,255,.16);color:#fff}
+.primary-nav a[aria-current=page]:after{display:none}
+.header-search-button{
+  border-color:rgba(206,219,255,.21);
+  background:rgba(255,255,255,.08);
+  color:#e5ebfc;
+}
+.header-search-button:hover{border-color:rgba(180,199,255,.48);background:rgba(255,255,255,.14);color:#fff}
+.header-search-button kbd{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#c2cee8}
+.header-utility{
+  border-color:rgba(206,219,255,.25);
+  background:rgba(255,255,255,.04);
+  color:#e0e8ff;
+}
+.header-utility:hover{border-color:#9cb4ff;background:rgba(123,153,255,.17);color:#fff}
+@media(max-width:760px){
+  .site-header{background:rgba(12,20,42,.94)}
+  .brand-wordmark strong{color:#f5f7ff}
+  .mobile-tab-bar{background:rgba(255,255,255,.93)}
+}

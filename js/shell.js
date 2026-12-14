@@ -51,7 +51,7 @@
       '<a class="brand" href="' + url("index.html") + '" aria-label="AKTU Academic Index home"><span class="brand-symbol"><svg><use href="#icon-book"></use></svg></span><span class="brand-wordmark"><strong>AKTU <i>/</i> Academic Index</strong><small>B.TECH RESOURCE REGISTER</small></span></a>' +
       '<nav class="primary-nav" aria-label="Primary navigation">' +
       '<a href="' + url("index.html") + '"' + (current === "index.html" ? ' aria-current="page"' : '') + '>Overview</a>' +
-      '<a href="' + url("syllabus.html") + '"' + (current === "syllabus.html" || current === "document.html" ? ' aria-current="page"' : '') + '>Syllabus</a>' +
+      '<a href="' + url("syllabus.html") + '"' + (current === "syllabus.html" || current === "document.html" || window.location.pathname.includes("/years/") || (window.location.pathname.includes("/semesters/") && current !== "pyqs-subject.html") ? ' aria-current="page"' : '') + '>Syllabus</a>' +
       '<a href="' + url("subjects.html") + '"' + (current === "subjects.html" || window.location.pathname.includes("/subjects/") ? ' aria-current="page"' : '') + '>Subjects</a>' +
       '<a href="' + url("pyqs.html") + '"' + (current.startsWith("pyqs") || current === "pyqs-subject.html" ? ' aria-current="page"' : '') + '>Question papers</a>' +
       '<a href="' + url("saved.html") + '"' + (current === "saved.html" ? ' aria-current="page"' : '') + '>My Study Desk</a>' +
@@ -64,7 +64,7 @@
   if (!document.querySelector(".mobile-tab-bar")) {
     const tab = (href, label, icon, active) => '<a href="' + url(href) + '"' + (active ? ' aria-current="page"' : '') + '><svg><use href="#icon-' + icon + '"></use></svg><span>' + label + '</span>' + (label === "Saved" ? '<b id="savedTabCount" hidden></b>' : '') + '</a>';
     const isHome = current === "index.html" || current === "";
-    const isSyllabus = current === "syllabus.html" || current === "document.html";
+    const isSyllabus = current === "syllabus.html" || current === "document.html" || window.location.pathname.includes("/years/") || (window.location.pathname.includes("/semesters/") && current !== "pyqs-subject.html");
     const isSubjects = current === "subjects.html" || window.location.pathname.includes("/subjects/");
     const isPapers = current.startsWith("pyqs") || current === "pyqs-subject.html";
     const isSaved = current === "saved.html";
@@ -101,7 +101,7 @@
   // Small, progressive motion system. Content stays visible if observers are unavailable.
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
-    const revealSelector = "main > section, .desk-panel, .register-row, .subject-preview, .resource-route, .subject-card, .pyqs-subject-card, .paper-card, .year-card";
+    const revealSelector = "main > section, .desk-panel, .subject-preview, .resource-route, .subject-card, .pyqs-subject-card, .paper-card, .year-card";
     let revealIndex = 0;
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
