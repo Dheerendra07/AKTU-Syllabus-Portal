@@ -173,7 +173,10 @@ function addDirectorySaveActions() {
     button.dataset.saveType = "subject";
     button.dataset.saveMeta = "Subject reference";
     button.innerHTML = icon("bookmark");
-    link.after(button);
+    const wrapper = document.createElement("div");
+    wrapper.className = "subject-directory-item";
+    link.parentNode.insertBefore(wrapper, link);
+    wrapper.append(link, button);
   });
 }
 
