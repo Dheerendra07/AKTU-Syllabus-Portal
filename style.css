@@ -854,3 +854,19 @@ body.search-open{overflow:hidden}
   .reader-actions{display:grid;grid-template-columns:1fr}
   .page-save-button{width:100%;justify-content:center}
 }
+
+/* Final legibility floor for supporting metadata */
+.eyebrow,.section-index,.small-label,.panel-label,.card-period,.subject-category,
+.filter-grid label>span,.filter-foot,.directory-count,.directory-name small,
+.reader-metadata span,.reader-notice p,.footer-bottom,.footer-top>div a,
+.register-session span,.register-semesters small,.register-source>span,
+.page-heading-aside .small-label,.global-search-footer,.task-item small{
+  font-size:11px;
+}
+@media(max-width:760px){
+  .eyebrow,.section-index,.small-label,.panel-label,.card-period,.subject-category,
+  .filter-grid label>span,.filter-foot,.directory-count,.directory-name small,
+  .reader-metadata span,.reader-notice p,.footer-bottom,.footer-top>div a,
+  .register-session span,.register-semesters small,.register-source>span,
+  .global-search-footer,.task-item small{font-size:11px}
+}
