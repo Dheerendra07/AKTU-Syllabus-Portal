@@ -283,9 +283,27 @@ function setupGlobalSearch() {
       url:"document.html?id="+encodeURIComponent(doc.id),
       type:"document"
     }));
-    const sourceSubjects = SUBJECTS.map(([title,url,meta]) => ({title,meta,url,type:"subject"}));
+    const aliases = {
+      "Artificial Intelligence":["AI","A.I.","machine learning","intelligent systems","BCS701"],
+      "Engineering Mathematics-I":["maths","maths 1","mathematics 1","BAS103"],
+      "Engineering Physics":["physics","BAS101"],
+      "Engineering Chemistry":["chemistry","BAS102"],
+      "Programming for Problem Solving":["PPS","C programming","BCS101"],
+      "Fundamentals of Electrical Engineering":["electrical","BEE101"],
+      "Fundamentals of Electronics Engineering":["electronics","BEC101"],
+      "Environment & Ecology":["EVS","BAS104"],
+      "Soft Skills":["communication skills","BAS105"],
+      "Cloud Computing":["cloud","distributed computing"]
+    };
+    const sourceSubjects = SUBJECTS.map(([title,url,meta]) => ({title,meta,url,type:"subject",aliases:aliases[title] || []}));
     const all = [...sourceDocs,...sourceSubjects];
-    const matches = query ? all.filter(item => (item.title+" "+item.meta).toLowerCase().includes(query)).slice(0,10) : [];
+    const normalize = text => String(text).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+    const normalizedQuery = normalize(query);
+    const matches = query ? all.filter(item => {
+      const searchable = normalize([item.title,item.meta,...(item.aliases || [])].join(" "));
+      return searchable.includes(normalizedQuery) ||
+        normalizedQuery.split(" ").every(token => searchable.split(" ").some(word => word.startsWith(token)));
+    }).slice(0,10) : [];
     if (!query) {
       results.innerHTML = '<p class="search-hint">Search by subject, course code, branch or effective session.</p>';
       return;

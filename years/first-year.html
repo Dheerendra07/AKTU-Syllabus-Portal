@@ -1,86 +1,47 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>1st Year - AKTU Portal</title>
-
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a33">
+  <meta name="description" content="Explore first year B.Tech semester references in the AKTU Academic Index.">
+  <title>First year — AKTU Academic Index</title>
+  <link rel="stylesheet" href="../style.css?v=premium20261214">
 </head>
-
-<body>
-
-    <!-- Navbar -->
-    <header>
-        <nav>
-
-            <div class="logo">
-                AKTU <span>Portal</span>
-            </div>
-
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../index.html#about">About</a></li>
-                <li><a href="../login.html">Login</a></li>
-                <li><a href="../contact/contact.html>Contact</a></li>
-            </ul>
-
-        </nav>
-    </header>
-
-
-    <!-- Year Section -->
-    <section class="years">
-
-        <h2>1st Year B.Tech</h2>
-
-        <p>Select your semester to explore subjects.</p>
-
-        <div class="year-container">
-
-            <!-- Odd Semester -->
-            <div class="year-card">
-
-                <h3>Odd Semester</h3>
-
-                <p>Explore 1st Semester subjects.</p>
-
-                <a href="../semesters/first-year-odd.html">
-                    Explore
-                </a>
-
-            </div>
-
-
-            <!-- Even Semester -->
-            <div class="year-card">
-
-                <h3>Even Semester</h3>
-
-                <p>Explore 2nd Semester subjects.</p>
-
-                <a href="../semesters/first-year-even.html">
-                    Explore
-                </a>
-
-            </div>
-
-        </div>
-
+<body data-page="year">
+  <script src="../js/shell.js?v=premium20261214" defer></script>
+  <main class="page-main year-selector-page">
+    <section class="year-explorer-hero">
+      <div class="container">
+        <a class="back-link" href="../index.html">← Back to academic index</a>
+        <p class="year-explorer-kicker">ACADEMIC ROUTE / YEAR 01</p>
+        <h1>First year <span>B.Tech</span></h1>
+        <p>Build your first-year foundation with the semester-wise subject pages and reference material.</p>
+        <span class="year-session-pill">Source register session: 2026–27 · Semesters I – II</span>
+      </div>
     </section>
-
-
-    <!-- Footer -->
-    <footer>
-
-        <p>© 2026 AKTU B.Tech Syllabus Portal. All Rights Reserved.</p>
-
-    </footer>
-
-
-<script src="../js/shell.js" defer></script>
+    <section class="container year-semester-section">
+      <div class="year-semester-intro">
+        <p class="section-index">CHOOSE YOUR SEMESTER</p>
+        <h2>Where would you like to go?</h2>
+        <p>Open a semester to browse the subject pages currently maintained in this portal.</p>
+      </div>
+      <div class="year-card-grid">
+        <article class="year-card">
+          <div class="year-card-top"><span class="year-card-number">01</span><span class="year-card-label">ODD SEMESTER</span></div>
+          <h2>First semester</h2>
+          <p>Browse the subject list, course references and available unit material for this semester.</p>
+          <a href="../semesters/first-year-odd.html">Explore semester <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="year-card">
+          <div class="year-card-top"><span class="year-card-number">02</span><span class="year-card-label">EVEN SEMESTER</span></div>
+          <h2>Second semester</h2>
+          <p>Continue to the subject collection and see which detailed references are available.</p>
+          <a href="../semesters/first-year-even.html">Explore semester <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="year-info-note">The session shown here identifies the matching source document in the syllabus register. Always confirm your admission batch, branch and course codes with your college before using a scheme.</p>
+    </section>
+  </main>
 </body>
 </html>

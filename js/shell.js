@@ -5,7 +5,7 @@
     viewportMeta.content += ", viewport-fit=cover";
   }
   const stylesheet = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(link => link.getAttribute("href")?.includes("style.css"));
-  if (stylesheet && !stylesheet.href.includes("v=ios20261214")) {
+  if (stylesheet && !stylesheet.href.includes("v=premium20261214")) {
     const href = stylesheet.getAttribute("href");
     stylesheet.setAttribute("href", href + (href.includes("?") ? "&" : "?") + "v=ios20261214");
   }
@@ -93,8 +93,41 @@
   if (!document.querySelector('script[data-workspace-script]')) {
     const script = document.createElement("script");
     script.type = "module";
-    script.src = url("js/workspace.js");
+    script.src = url("js/workspace.js?v=premium20261214");
     script.dataset.workspaceScript = "true";
     document.body.append(script);
   }
+
+  // Small, progressive motion system. Content stays visible if observers are unavailable.
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const revealSelector = "main > section, .desk-panel, .register-row, .subject-preview, .resource-route, .subject-card, .pyqs-subject-card, .paper-card, .year-card";
+    let revealIndex = 0;
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, {threshold:0.12, rootMargin:"0px 0px -28px 0px"});
+    const markReveal = root => {
+      const nodes = [];
+      if (root.nodeType === 1 && root.matches(revealSelector)) nodes.push(root);
+      if (root.querySelectorAll) nodes.push(...root.querySelectorAll(revealSelector));
+      nodes.forEach(node => {
+        if (node.classList.contains("motion-reveal")) return;
+        node.classList.add("motion-reveal");
+        node.style.setProperty("--motion-delay", (Math.min(revealIndex++ % 5,4) * 45) + "ms");
+        revealObserver.observe(node);
+      });
+    };
+    markReveal(document);
+    const revealMutations = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === 1) markReveal(node);
+      }));
+    });
+    revealMutations.observe(document.body,{childList:true,subtree:true});
+  }
+
 })();
