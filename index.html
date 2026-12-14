@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4f0">
+  <meta name="theme-color" content="#F2F2F7">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="description" content="A source-aware academic index for AKTU B.Tech curriculum, subjects and examination resources.">
   <title>AKTU Academic Index — B.Tech</title>
   <link rel="stylesheet" href="style.css">
@@ -62,7 +62,14 @@
       </div>
     </section>
 
-    <section class="index-section" id="curriculum">
+    <section class="home-workspace container" aria-label="Your study desk">
+    <div class="workspace-intro">
+      <div><p class="section-index">YOUR SPACE</p><h2>My Study Desk</h2><p>Your saved references and recent reading, kept on this device.</p></div>
+      <a href="saved.html" class="workspace-open">Open desk <svg><use href="#icon-arrow-up-right"></use></svg></a>
+    </div>
+    <div class="workspace-summary"><div><svg><use href="#icon-bookmark"></use></svg><span id="homeSavedCount">No saved items yet</span></div><div><svg><use href="#icon-clock"></use></svg><span id="homeRecentCount">Recently opened items appear here</span></div></div>
+  </section>
+  <section class="index-section" id="curriculum">
       <div class="container">
         <div class="section-intro-row">
           <div>
