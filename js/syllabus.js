@@ -28,7 +28,7 @@ function render() {
   const selectedBranch = branch.value;
   const selectedSession = session.value;
   const filtered = documents.filter(doc => {
-    const haystack = [doc.title, doc.coverage, doc.sourceHost, doc.session, doc.level, doc.publisher].join(" ").toLowerCase();
+    const haystack = [doc.id, doc.year, doc.title, doc.shortTitle, doc.coverage, doc.sourceHost, doc.session, doc.semesters, doc.level, doc.publisher, doc.sourceNote, doc.fileName, ...(doc.branches || [])].join(" ").toLowerCase();
     return (!q || haystack.includes(q)) &&
       (!selectedYear || doc.year === selectedYear) &&
       (!selectedBranch || doc.branches.includes(selectedBranch)) &&
