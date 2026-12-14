@@ -1,56 +1,95 @@
 (() => {
   document.body.classList.add("portal-shell-ready");
+  const viewportMeta = document.querySelector('meta[name="viewport"]');
+  if (viewportMeta && !viewportMeta.content.includes("viewport-fit=cover")) {
+    viewportMeta.content += ", viewport-fit=cover";
+  }
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const depth = Math.max(0, pathParts.length - 1);
   const base = "../".repeat(depth);
   const url = (path) => base + path;
+  const current = window.location.pathname.split("/").pop() || "index.html";
   const icons = {
     book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/>',
+    home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    file: '<path d="M6 2.8h8l4 4V21H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    bookmark: '<path d="M6 3.5h12V21l-6-4-6 4z"/>',
     search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',
     arrow: '<path d="M4 12h15M13 5l7 7-7 7"/>',
+    "arrow-right": '<path d="M4 12h15M13 5l7 7-7 7"/>',
+    "arrow-up-right": '<path d="M13 5h6v6M19 5l-9 9"/><path d="M18 13v6H5V6h6"/>',
+    "arrow-left": '<path d="M20 12H5m7 7-7-7 7-7"/>',
+    arrowUp: '<path d="M13 5h6v6M19 5l-9 9"/><path d="M18 13v6H5V6h6"/>',
     external: '<path d="M13 5h6v6M19 5l-9 9"/><path d="M18 13v6H5V6h6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     left: '<path d="M20 12H5m7 7-7-7 7-7"/>',
-    shield: '<path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>'
+    shield: '<path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    check: '<path d="m5 12 4 4L19 6"/>'
   };
   if (!document.getElementById("portal-icon-defs")) {
     const defs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     defs.id = "portal-icon-defs";
     defs.setAttribute("aria-hidden", "true");
-    defs.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
-    defs.innerHTML = '<defs>' + Object.entries(icons).map(([name, paths]) => '<symbol id="icon-' + name + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' + paths + '</symbol>').join("") + '</defs>';
+    defs.classList.add("portal-icon-defs");
+    defs.innerHTML = '<defs>' + Object.entries(icons).map(([name, paths]) => '<symbol id="icon-' + name + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + paths + '</symbol>').join("") + '</defs>';
     document.body.prepend(defs);
   }
+
   if (!document.querySelector(".site-header")) {
     const header = document.createElement("header");
     header.className = "site-header";
-    const links = [
-      ["index.html", "Overview"],
-      ["syllabus.html", "Syllabus"],
-      ["subjects.html", "Subjects"],
-      ["pyqs.html", "Question papers"]
-    ];
-    const current = window.location.pathname.split("/").pop() || "index.html";
     header.innerHTML = '<div class="container header-inner">' +
       '<a class="brand" href="' + url("index.html") + '" aria-label="AKTU Academic Index home"><span class="brand-symbol"><svg><use href="#icon-book"></use></svg></span><span class="brand-wordmark"><strong>AKTU <i>/</i> Academic Index</strong><small>B.TECH RESOURCE REGISTER</small></span></a>' +
-      '<button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation"><svg><use href="#icon-menu"></use></svg></button>' +
-      '<nav class="primary-nav" aria-label="Primary navigation">' + links.map(([href, label]) => '<a href="' + url(href) + '"' + (current === href ? ' aria-current="page"' : '') + '>' + label + '</a>').join("") + '</nav>' +
-      '<a class="header-utility" href="' + url("login.html") + '">Student sign in <svg><use href="#icon-external"></use></svg></a>' +
+      '<nav class="primary-nav" aria-label="Primary navigation">' +
+      '<a href="' + url("index.html") + '"' + (current === "index.html" ? ' aria-current="page"' : '') + '>Overview</a>' +
+      '<a href="' + url("syllabus.html") + '"' + (current === "syllabus.html" || current === "document.html" ? ' aria-current="page"' : '') + '>Syllabus</a>' +
+      '<a href="' + url("subjects.html") + '"' + (current === "subjects.html" || window.location.pathname.includes("/subjects/") ? ' aria-current="page"' : '') + '>Subjects</a>' +
+      '<a href="' + url("pyqs.html") + '"' + (current.startsWith("pyqs") || current === "pyqs-subject.html" ? ' aria-current="page"' : '') + '>Question papers</a>' +
+      '<a href="' + url("saved.html") + '"' + (current === "saved.html" ? ' aria-current="page"' : '') + '>My Study Desk</a>' +
+      '</nav>' +
+      '<div class="header-actions"><button class="header-search-button" type="button" data-open-global-search aria-label="Search academic index"><svg><use href="#icon-search"></use></svg><span>Search</span><kbd>⌘ K</kbd></button><a class="header-utility" href="' + url("login.html") + '">Sign in <svg><use href="#icon-external"></use></svg></a></div>' +
       '</div>';
     document.body.prepend(header);
   }
+
+  if (!document.querySelector(".mobile-tab-bar")) {
+    const tab = (href, label, icon, active) => '<a href="' + url(href) + '"' + (active ? ' aria-current="page"' : '') + '><svg><use href="#icon-' + icon + '"></use></svg><span>' + label + '</span>' + (label === "Saved" ? '<b id="savedTabCount" hidden></b>' : '') + '</a>';
+    const isHome = current === "index.html" || current === "";
+    const isSyllabus = current === "syllabus.html" || current === "document.html";
+    const isSubjects = current === "subjects.html" || window.location.pathname.includes("/subjects/");
+    const isPapers = current.startsWith("pyqs") || current === "pyqs-subject.html";
+    const isSaved = current === "saved.html";
+    const nav = document.createElement("nav");
+    nav.className = "mobile-tab-bar";
+    nav.setAttribute("aria-label", "Main navigation");
+    nav.innerHTML = tab("index.html","Home","home",isHome) + tab("syllabus.html","Syllabus","book",isSyllabus) + tab("subjects.html","Subjects","grid",isSubjects) + tab("pyqs.html","Papers","file",isPapers) + tab("saved.html","Saved","bookmark",isSaved);
+    document.body.append(nav);
+  }
+
+  if (!document.querySelector(".global-search-overlay")) {
+    const overlay = document.createElement("div");
+    overlay.className = "global-search-overlay";
+    overlay.hidden = true;
+    overlay.innerHTML = '<div class="global-search-backdrop" data-close-global-search></div><section class="global-search-panel" role="dialog" aria-modal="true" aria-labelledby="globalSearchTitle"><div class="global-search-head"><h2 id="globalSearchTitle">Search academic index</h2><button type="button" data-close-global-search aria-label="Close search"><svg><use href="#icon-close"></use></svg></button></div><label class="global-search-field"><svg><use href="#icon-search"></use></svg><input id="globalSearchInput" type="search" autocomplete="off" placeholder="Subject, code, topic or document"></label><div class="global-search-results" id="globalSearchResults"><p class="search-hint">Search across syllabus documents and subject pages.</p></div><div class="global-search-footer"><span>ESC to close</span><span>Results open in this workspace</span></div></section>';
+    document.body.append(overlay);
+  }
+
   if (!document.querySelector(".site-footer")) {
     const footer = document.createElement("footer");
     footer.className = "site-footer";
-    footer.innerHTML = '<div class="container footer-top"><a class="footer-brand" href="' + url("index.html") + '">AKTU <span>/</span> Academic Index</a><p>Source-aware access to B.Tech academic references.</p><div><a href="' + url("syllabus.html") + '">Syllabus</a><a href="' + url("subjects.html") + '">Subjects</a><a href="' + url("pyqs.html") + '">Question papers</a><a href="https://aktu.ac.in" target="_blank" rel="noopener noreferrer">AKTU official site ↗</a></div></div><div class="container footer-bottom"><span>Academic documents remain the property of their respective issuers.</span><span>Independent student resource index</span></div>';
+    footer.innerHTML = '<div class="container footer-top"><a class="footer-brand" href="' + url("index.html") + '">AKTU <span>/</span> Academic Index</a><p>Source-aware access to B.Tech academic references.</p><div><a href="' + url("syllabus.html") + '">Syllabus</a><a href="' + url("subjects.html") + '">Subjects</a><a href="' + url("pyqs.html") + '">Question papers</a><a href="' + url("saved.html") + '">My Study Desk</a><a href="https://aktu.ac.in" target="_blank" rel="noopener noreferrer">AKTU official site ↗</a></div></div><div class="container footer-bottom"><span>Academic documents remain the property of their respective issuers.</span><span>Independent student resource index</span></div>';
     document.body.append(footer);
   }
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector(".primary-nav");
-  if (toggle && nav) toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
-  });
+
+  if (!document.querySelector('script[data-workspace-script]')) {
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = url("js/workspace.js");
+    script.dataset.workspaceScript = "true";
+    document.body.append(script);
+  }
 })();

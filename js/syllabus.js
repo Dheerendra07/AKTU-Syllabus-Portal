@@ -18,7 +18,7 @@ function documentRow(doc) {
     '<div class="register-document"><a href="document.html?id=' + encodeURIComponent(doc.id) + '">' + esc(doc.title) + '</a><p>' + esc(doc.coverage) + '</p></div>' +
     '<div class="register-session"><strong>' + esc(doc.session.replace("-", "–")) + '</strong><span>Effective session</span></div>' +
     '<div class="register-semesters"><span>' + esc(doc.semesters) + '</span><small>Semesters</small></div>' +
-    '<div class="register-source"><span>' + esc(doc.sourceHost) + '</span><a href="' + esc(doc.url) + '" target="_blank" rel="noopener noreferrer">Source PDF <svg><use href="#icon-arrow-up-right"></use></svg></a></div>' +
+    '<div class="register-source"><span>' + esc(doc.sourceHost) + '</span><div class="register-actions"><a href="' + esc(doc.url) + '" target="_blank" rel="noopener noreferrer">Source PDF <svg><use href="#icon-arrow-up-right"></use></svg></a><button class="save-resource-button" type="button" data-save-document="' + esc(doc.id) + '" aria-label="Save ' + esc(doc.title) + '" title="Save to My Study Desk"><svg><use href="#icon-bookmark"></use></svg><span>Save</span></button></div></div>' +
     '</article>';
 }
 
