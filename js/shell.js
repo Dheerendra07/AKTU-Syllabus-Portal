@@ -1,4 +1,9 @@
 (() => {
+  document.body.classList.add("portal-shell-ready");
+  const viewportMeta = document.querySelector('meta[name="viewport"]');
+  if (viewportMeta && !viewportMeta.content.includes("viewport-fit=cover")) {
+    viewportMeta.content += ", viewport-fit=cover";
+  }
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const depth = Math.max(0, pathParts.length - 1);
   const base = "../".repeat(depth);
