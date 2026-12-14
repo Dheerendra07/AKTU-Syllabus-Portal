@@ -1,38 +1,32 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AKTU Question Papers</title>
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a33">
+  <meta name="description" content="View available question papers for the selected subject and session.">
+  <title>Subject papers — AKTU Academic Index</title>
+  <link rel="stylesheet" href="../style.css?v=premium20261214">
 </head>
-<body>
-
-    <header>
-        <h1>AKTU QUESTION PAPERS</h1>
-    </header>
-
-    <main class="pyqs-section">
-
-        <div class="pyqs-heading">
-            <h2 id="subjectName">Subject Name</h2>
-            <p id="subjectDetails">Subject Code | Academic Year</p>
+<body data-page="papers">
+  <script src="../js/shell.js?v=premium20261214" defer></script>
+  <main class="page-main pyqs-page">
+    <section class="page-heading container">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> EXAM PREPARATION / SUBJECT PAPERS</p>
+      <div class="page-heading-row">
+        <div>
+          <h1 id="subjectName">Subject papers</h1>
+          <p id="subjectDetails">Loading selected subject and session.</p>
         </div>
-
-        <div id="papersContainer" class="pyqs-container">
-            <!-- Question papers will appear here -->
-        </div>
-
-        <a id="backLink" href="../pyqs-results.html" class="back-link">
-            ← Back to Subjects
-        </a>
-
-    </main>
-
-   
-
-<script>
+        <div class="page-heading-aside"><span class="small-label">PAPER FORMAT</span><strong>Regular examinations</strong><small>Open the original PDF in a new tab or download it.</small></div>
+      </div>
+    </section>
+    <section class="container pyqs-results-section">
+      <div id="papersContainer" class="pyqs-grid" aria-live="polite"></div>
+      <a id="backLink" href="../pyqs-results.html" class="back-link">← Back to subjects</a>
+    </section>
+  </main>
+  <script>
     const params = new URLSearchParams(window.location.search);
 
     const year = params.get("year");
@@ -342,8 +336,7 @@
         subjectDetails.textContent =
             `Subject Code: ${code} | Academic Year: ${year}`;
 
-        backLink.href =
-            `../pyqs-results.html?year=${encodeURIComponent(year)}`;
+        backLink.href = "../pyqs-results.html?year=" + encodeURIComponent(year);
 
         papersContainer.innerHTML = "";
 
@@ -406,7 +399,5 @@
         }
     }
 </script>
-
-<script src="../js/shell.js" defer></script>
 </body>
 </html>
