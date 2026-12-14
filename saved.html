@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F2F7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Your personal saved academic references and revision list.">
+  <title>My Study Desk — AKTU Academic Index</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="saved">
+  <script src="js/shell.js" defer></script>
+  <main class="page-main study-desk-page">
+    <section class="container desk-heading">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> PERSONAL WORKSPACE / THIS DEVICE</p>
+      <h1>My Study Desk</h1>
+      <p>Keep the references you use close, pick up where you left off and write down what you want to revise next.</p>
+    </section>
+    <section class="container desk-grid">
+      <div class="desk-column">
+        <section class="desk-panel">
+          <div class="desk-panel-heading"><h2>Saved references</h2><span id="savedResourceCount">0 saved</span></div>
+          <div class="saved-list" id="savedResourceList"></div>
+        </section>
+        <section class="desk-panel">
+          <div class="desk-panel-heading"><h2>Recently opened</h2><span>On this device</span></div>
+          <div class="recent-list" id="recentResourceList"></div>
+        </section>
+      </div>
+      <div class="desk-column">
+        <section class="desk-panel">
+          <div class="desk-panel-heading"><h2>Revision tasks</h2><span id="taskCount">0 tasks</span></div>
+          <form class="task-form" id="taskForm">
+            <input id="taskTitle" type="text" maxlength="100" placeholder="e.g. Revise Unit 2" aria-label="Revision task" required>
+            <input id="taskDate" type="date" aria-label="Optional due date">
+            <button type="submit">Add task</button>
+          </form>
+          <div class="task-list" id="taskList"></div>
+        </section>
+        <div class="local-data-note"><svg><use href="#icon-info"></use></svg><span>Your saved references and revision tasks stay in this browser on this device. They are not uploaded to an account or synced between devices.</span></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/workspace.js"></script>
+</body>
+</html>
