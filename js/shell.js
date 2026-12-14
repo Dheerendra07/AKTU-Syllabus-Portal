@@ -4,6 +4,11 @@
   if (viewportMeta && !viewportMeta.content.includes("viewport-fit=cover")) {
     viewportMeta.content += ", viewport-fit=cover";
   }
+  const stylesheet = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(link => link.getAttribute("href")?.includes("style.css"));
+  if (stylesheet && !stylesheet.href.includes("v=ios20261214")) {
+    const href = stylesheet.getAttribute("href");
+    stylesheet.setAttribute("href", href + (href.includes("?") ? "&" : "?") + "v=ios20261214");
+  }
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const depth = Math.max(0, pathParts.length - 1);
   const base = "../".repeat(depth);
