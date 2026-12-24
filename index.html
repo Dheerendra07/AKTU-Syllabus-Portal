@@ -2,262 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F2F2F7">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="description" content="A source-aware academic index for AKTU B.Tech curriculum, subjects and examination resources.">
-  <title>AKTU Academic Index — B.Tech</title>
-  <link rel="stylesheet" href="style.css?v=premium20261214">
-  <link rel="stylesheet" href="home-refresh.css?v=20261224">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="Browse AKTU B.Tech syllabus documents, subject references and previous-year question papers in one organised academic space.">
+  <title>AKTU Academic Index — Your Learning Spaces</title>
+  <link rel="stylesheet" href="lumina-academic.css?v=20261224">
 </head>
-<body class="home-page" data-page="home">
-  <script src="js/shell.js?v=ios-refresh-20261224" defer></script>
-  <main>
-    <section class="home-hero">
-      <div class="container hero-layout">
-        <div class="hero-primary">
-          <p class="eyebrow"><span class="eyebrow-rule"></span> DR. A.P.J. ABDUL KALAM TECHNICAL UNIVERSITY</p>
-          <p class="hero-kicker">B.TECH / ACADEMIC INDEX</p>
-          <h1>Find the right<br><em>academic reference.</em></h1>
-          <p class="hero-summary">Syllabus documents, subject references and examination resources, organised by programme, branch and effective session.</p>
-
-          <form class="global-search" action="syllabus.html" method="get">
-            <svg aria-hidden="true"><use href="#icon-search"></use></svg>
-            <input type="search" name="q" placeholder="Search subject, course code or document" aria-label="Search subject, course code or document">
-            <button type="submit">Search index <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
-          </form>
-
-          <div class="hero-links">
-            <a href="#years">Browse by year <svg aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
-            <a href="subjects.html">Explore subject index <svg aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
-          </div>
-        </div>
-
-        <aside class="batch-panel">
-          <div class="panel-head">
-            <span class="panel-number">01</span>
-            <span class="panel-label">FIND YOUR SCHEME</span>
-          </div>
-          <h2>Start with your academic year.</h2>
-          <p class="panel-copy">A syllabus is only useful when its branch and effective session match your batch.</p>
-          <form id="batchFinder" class="batch-form">
-            <label for="academicYear">Academic year
-              <select id="academicYear" name="year">
-                <option value="1">First year</option>
-                <option value="2">Second year</option>
-                <option value="3">Third year</option>
-                <option value="4">Fourth year</option>
-              </select>
-            </label>
-            <label for="branch">Branch / programme
-              <select id="branch" name="branch">
-                <option value="CSE">Computer Science &amp; Engineering</option>
-                <option value="CS">Computer Science</option>
-                <option value="CE">Computer Engineering</option>
-                <option value="IT">Information Technology</option>
-              </select>
-            </label>
-            <button class="button button-dark" type="submit">View available documents <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
-          </form>
-          <p class="panel-footnote">The effective session is printed on each source document. Confirm your applicable scheme with your college before relying on it.</p>
-        </aside>
+<body data-page="home">
+  <script src="js/shell.js?v=lumina-academic-20261224" defer></script>
+  <main class="dashboard-page">
+    <section class="dashboard-heading">
+      <div class="dashboard-title-wrap">
+        <p class="dashboard-eyebrow">B.TECH / ACADEMIC CONTROL CENTER</p>
+        <h1>Your learning spaces</h1>
+        <p>All your AKTU academic references, brought into one clear place.</p>
+      </div>
+      <div class="dashboard-heading-actions">
+        <label class="dashboard-search" for="dashboardSearch">
+          <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+          <input id="dashboardSearch" type="search" placeholder="Find a subject or course code">
+        </label>
       </div>
     </section>
 
-    <section class="semester-explorer-section" id="years">
-      <div class="container">
-        <div class="section-intro-row">
-          <div>
-            <p class="section-index">01 / ACADEMIC YEARS</p>
-            <h2>Find your semester</h2>
-          </div>
-          <p class="section-description">Choose your year first, then open the semester entry. Each card leads to the matching year-level source document, with its effective session kept visible.</p>
+    <section class="learning-spaces-section" aria-labelledby="learningSpacesTitle">
+      <div class="section-heading">
+        <div><p class="section-index">YOUR ACADEMIC YEARS</p><h2 id="learningSpacesTitle">Choose a learning space</h2></div>
+        <span class="section-note">01 — 04 / B.TECH</span>
+      </div>
+      <div class="space-grid" id="academicSpaces" aria-live="polite">
+        <article class="space-card"><div class="space-card-top space-card-top--green"><span class="space-card-type">ACADEMIC YEAR</span><h3>Loading learning spaces…</h3></div><div class="space-card-body"><span class="space-next-label">SOURCE REGISTER</span><span class="space-next-title">Preparing academic references</span></div></article>
+      </div>
+    </section>
+
+    <section class="dashboard-metrics" aria-label="Academic index overview">
+      <article class="metric-tile"><span class="metric-symbol"><svg><use href="#icon-book"></use></svg></span><span class="metric-copy"><strong>04</strong><span>Academic years</span></span></article>
+      <article class="metric-tile"><span class="metric-symbol metric-symbol--green"><svg><use href="#icon-grid"></use></svg></span><span class="metric-copy"><strong>19</strong><span>Subject references</span></span></article>
+      <article class="metric-tile"><span class="metric-symbol metric-symbol--blue"><svg><use href="#icon-file"></use></svg></span><span class="metric-copy"><strong>04</strong><span>Source documents</span></span></article>
+      <article class="metric-tile"><span class="metric-symbol metric-symbol--orange"><svg><use href="#icon-bookmark"></use></svg></span><span class="metric-copy"><strong id="dashboardSavedMetric">0</strong><span>Saved references</span></span></article>
+    </section>
+
+    <section class="dashboard-lower">
+      <div class="surface-panel">
+        <div class="panel-heading"><h2>Continue with a subject</h2><a href="subjects.html">View all subjects ↗</a></div>
+        <div class="subject-shortcuts">
+          <a class="subject-shortcut" href="subjects/artificial-intelligence.html"><span class="subject-shortcut-mark">AI</span><span class="subject-shortcut-copy"><strong>Artificial Intelligence</strong><small>BCS701 · Seventh semester</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+          <a class="subject-shortcut" href="subjects/cloud-computing.html"><span class="subject-shortcut-mark">CC</span><span class="subject-shortcut-copy"><strong>Cloud Computing</strong><small>Subject reference</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+          <a class="subject-shortcut" href="subjects/engineering-mathematics-1.html"><span class="subject-shortcut-mark">M1</span><span class="subject-shortcut-copy"><strong>Engineering Mathematics-I</strong><small>BAS103 · Engineering</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+          <a class="subject-shortcut" href="subjects/programming-for-problem-solving.html"><span class="subject-shortcut-mark">PPS</span><span class="subject-shortcut-copy"><strong>Programming for Problem Solving</strong><small>BCS101 · Programming</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
         </div>
+      </div>
 
-        <div class="semester-explorer-layout">
-          <div class="year-selector" role="tablist" aria-label="Choose your academic year">
-            <button class="year-selector-tab" type="button" id="yearTab1" role="tab" aria-selected="false" aria-controls="yearExplorerPanel" data-year-tab="1">
-              <span class="year-selector-number">01</span>
-              <span class="year-selector-copy"><strong>First year</strong><small>Semesters I – II</small></span>
-              <svg aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
-            </button>
-            <button class="year-selector-tab" type="button" id="yearTab2" role="tab" aria-selected="false" aria-controls="yearExplorerPanel" data-year-tab="2">
-              <span class="year-selector-number">02</span>
-              <span class="year-selector-copy"><strong>Second year</strong><small>Semesters III – IV</small></span>
-              <svg aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
-            </button>
-            <button class="year-selector-tab" type="button" id="yearTab3" role="tab" aria-selected="false" aria-controls="yearExplorerPanel" data-year-tab="3">
-              <span class="year-selector-number">03</span>
-              <span class="year-selector-copy"><strong>Third year</strong><small>Semesters V – VI</small></span>
-              <svg aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
-            </button>
-            <button class="year-selector-tab is-active" type="button" id="yearTab4" role="tab" aria-selected="true" aria-controls="yearExplorerPanel" data-year-tab="4">
-              <span class="year-selector-number">04</span>
-              <span class="year-selector-copy"><strong>Fourth year</strong><small>Semesters VII – VIII</small></span>
-              <svg aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
-            </button>
-          </div>
-
-          <div class="year-explorer-panel" id="yearExplorerPanel" role="tabpanel" aria-labelledby="yearTab4" tabindex="0">
-            <div id="yearExplorerContent" aria-live="polite">
-              <div class="year-explorer-heading">
-                <div>
-                  <p class="section-index">04 / SELECTED YEAR</p>
-                  <h3>Fourth year</h3>
-                  <p>Computer Science, Computer Engineering and Computer Science &amp; Engineering.</p>
-                </div>
-                <div class="year-session">
-                  <span>EFFECTIVE SESSION</span>
-                  <strong>2025–26</strong>
-                  <small>As listed on the source PDF</small>
-                </div>
-              </div>
-              <div class="semester-card-grid">
-                <a class="semester-entry-card" href="document.html?id=cse-fourth-2025">
-                  <div class="semester-entry-top"><span>SEMESTER VII</span><span>01 / 02</span></div>
-                  <span class="semester-entry-number">VII</span>
-                  <h4>Semester VII</h4>
-                  <p>Included in the fourth-year syllabus document.</p>
-                  <span class="semester-entry-action">Open year document <svg aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
-                </a>
-                <a class="semester-entry-card" href="document.html?id=cse-fourth-2025">
-                  <div class="semester-entry-top"><span>SEMESTER VIII</span><span>02 / 02</span></div>
-                  <span class="semester-entry-number">VIII</span>
-                  <h4>Semester VIII</h4>
-                  <p>Included in the fourth-year syllabus document.</p>
-                  <span class="semester-entry-action">Open year document <svg aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
-                </a>
-              </div>
-              <p class="year-source-note"><svg aria-hidden="true"><use href="#icon-info"></use></svg><span>Both semester entries open the same year-level source PDF. This index does not represent them as separate semester files.</span></p>
-            </div>
-          </div>
-        </div>
-
-        <div class="explorer-summary" aria-label="Academic index coverage">
-          <span><strong>04</strong> academic years</span>
-          <span><strong>08</strong> semester entries</span>
-          <span><strong>04</strong> source documents currently listed</span>
+      <div class="surface-panel">
+        <div class="panel-heading"><h2>Academic resources</h2><span class="section-note">QUICK ACCESS</span></div>
+        <div class="quick-links">
+          <a class="quick-link" href="syllabus.html"><span class="quick-link-icon"><svg><use href="#icon-file"></use></svg></span><span class="quick-link-copy"><strong>Syllabus register</strong><small>Find documents by year and branch</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+          <a class="quick-link" href="pyqs.html"><span class="quick-link-icon quick-link-icon--green"><svg><use href="#icon-book"></use></svg></span><span class="quick-link-copy"><strong>Previous-year papers</strong><small>Browse available exam papers</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+          <a class="quick-link" href="saved.html"><span class="quick-link-icon quick-link-icon--orange"><svg><use href="#icon-bookmark"></use></svg></span><span class="quick-link-copy"><strong>My Study Desk</strong><small>Saved references and revision tasks</small></span><svg><use href="#icon-arrow-up-right"></use></svg></a>
         </div>
       </div>
     </section>
 
-    <section class="home-workspace container" aria-label="Your study desk">
-    <div class="workspace-intro">
-      <div><p class="section-index">YOUR SPACE</p><h2>My Study Desk</h2><p>Your saved references and recent reading, kept on this device.</p></div>
-      <a href="saved.html" class="workspace-open">Open desk <svg><use href="#icon-arrow-up-right"></use></svg></a>
-    </div>
-    <div class="workspace-summary"><div><svg><use href="#icon-bookmark"></use></svg><span id="homeSavedCount">No saved items yet</span></div><div><svg><use href="#icon-clock"></use></svg><span id="homeRecentCount">Recently opened items appear here</span></div></div>
-  </section>
-  <section class="index-section" id="curriculum">
-      <div class="container">
-        <div class="section-intro-row">
-          <div>
-            <p class="section-index">02 / SOURCE REGISTER</p>
-            <h2>Documents by academic session</h2>
-          </div>
-          <p class="section-description">Each entry identifies the year, branch coverage and session printed on the source document. Different admission batches can follow different schemes.</p>
+    <section class="focus-room" aria-labelledby="focusTitle">
+      <div class="focus-room-copy">
+        <p class="section-kicker">YOUR PERSONAL WORKSPACE</p>
+        <h2 id="focusTitle">A quiet place to pick up where you left off.</h2>
+        <p>Keep useful references close and make a simple revision list. Your Study Desk stays in this browser on this device.</p>
+        <div class="focus-room-stats">
+          <span class="focus-stat"><span>Saved references</span><strong id="homeSavedCount">No saved items yet</strong></span>
+          <span class="focus-stat"><span>Recently opened</span><strong id="homeRecentCount">Nothing opened yet</strong></span>
         </div>
-
-        <div class="curriculum-table-wrap">
-          <table class="curriculum-table">
-            <thead><tr><th>Year</th><th>Document coverage</th><th>Effective session</th><th>Semesters</th><th></th></tr></thead>
-            <tbody>
-              <tr>
-                <td><span class="year-ordinal">01</span><strong>First year</strong></td>
-                <td><strong>CSE stream</strong><small>Computer Science and allied programmes</small></td>
-                <td><span class="session-label">2026–27</span></td>
-                <td>I – II</td>
-                <td><a class="table-action" href="document.html?id=cse-first-2026">Open document <svg><use href="#icon-arrow-up-right"></use></svg></a></td>
-              </tr>
-              <tr>
-                <td><span class="year-ordinal">02</span><strong>Second year</strong></td>
-                <td><strong>CSE and allied branches</strong><small>CS, CE, CSIT, IT and listed specialisations</small></td>
-                <td><span class="session-label">2023–24</span></td>
-                <td>III – IV</td>
-                <td><a class="table-action" href="document.html?id=cse-second-2023">Open document <svg><use href="#icon-arrow-up-right"></use></svg></a></td>
-              </tr>
-              <tr>
-                <td><span class="year-ordinal">03</span><strong>Third year</strong></td>
-                <td><strong>CS / CE / CSE</strong><small>Computer Science, Computer Engineering and CSE</small></td>
-                <td><span class="session-label">2024–25</span></td>
-                <td>V – VI</td>
-                <td><a class="table-action" href="document.html?id=cse-third-2024">Open document <svg><use href="#icon-arrow-up-right"></use></svg></a></td>
-              </tr>
-              <tr>
-                <td><span class="year-ordinal">04</span><strong>Fourth year</strong></td>
-                <td><strong>CS / CE / CSE</strong><small>Computer Science, Computer Engineering and CSE</small></td>
-                <td><span class="session-label">2025–26</span></td>
-                <td>VII – VIII</td>
-                <td><a class="table-action" href="document.html?id=cse-fourth-2025">Open document <svg><use href="#icon-arrow-up-right"></use></svg></a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="notice-line">
-          <svg aria-hidden="true"><use href="#icon-info"></use></svg>
-          <p>These are four individually identified source documents, not one universal scheme. Check the session, branch and course codes against your college records.</p>
-          <a href="syllabus.html">View source register <svg><use href="#icon-arrow-right"></use></svg></a>
-        </div>
+      </div>
+      <div class="focus-room-actions">
+        <a class="focus-room-button" href="saved.html">Open My Study Desk <svg><use href="#icon-arrow-up-right"></use></svg></a>
+        <a class="focus-room-link" href="subjects.html">Browse subject library</a>
       </div>
     </section>
 
-    <section class="subject-preview-section" id="subjects">
-      <div class="container">
-        <div class="section-intro-row">
-          <div>
-            <p class="section-index">03 / SUBJECTS</p>
-            <h2>Subject reference</h2>
-          </div>
-          <p class="section-description">Browse the subject pages already maintained in this project. Course pages and source documents are kept separate so their scope stays clear.</p>
-        </div>
-        <div class="subject-preview-grid">
-          <a href="subjects/artificial-intelligence.html" class="subject-preview"><span>BCS701</span><strong>Artificial Intelligence</strong><svg><use href="#icon-arrow-up-right"></use></svg></a>
-          <a href="subjects/cloud-computing.html" class="subject-preview"><span>REFERENCE</span><strong>Cloud Computing</strong><svg><use href="#icon-arrow-up-right"></use></svg></a>
-          <a href="subjects/engineering-mathematics-1.html" class="subject-preview"><span>REFERENCE</span><strong>Engineering Mathematics-I</strong><svg><use href="#icon-arrow-up-right"></use></svg></a>
-          <a href="subjects/programming-for-problem-solving.html" class="subject-preview"><span>REFERENCE</span><strong>Programming for Problem Solving</strong><svg><use href="#icon-arrow-up-right"></use></svg></a>
-          <a href="subjects/engineering-physics.html" class="subject-preview"><span>REFERENCE</span><strong>Engineering Physics</strong><svg><use href="#icon-arrow-up-right"></use></svg></a>
-          <a href="subjects/electrical-electronics.html" class="subject-preview"><span>REFERENCE</span><strong>Electrical &amp; Electronics Engineering</strong><svg><use href="#icon-arrow-up-right"></use></svg></a>
-        </div>
-        <div class="section-bottom-link"><a href="subjects.html">View complete subject index <svg><use href="#icon-arrow-right"></use></svg></a></div>
-      </div>
-    </section>
-
-    <section class="study-section" id="resources">
-      <div class="container">
-        <div class="section-intro-row">
-          <div><p class="section-index">04 / EXAM PREPARATION</p><h2>Study resources</h2></div>
-          <p class="section-description">Use the existing question-paper catalogue for practice, and the syllabus register for the applicable curriculum document.</p>
-        </div>
-        <div class="resource-routes">
-          <a class="resource-route" href="pyqs.html">
-            <span class="route-index">A</span>
-            <div><h3>Previous-year question papers</h3><p>Browse the question-paper collection by academic year and subject.</p></div>
-            <svg><use href="#icon-arrow-up-right"></use></svg>
-          </a>
-          <a class="resource-route" href="syllabus.html">
-            <span class="route-index">B</span>
-            <div><h3>Officially labelled syllabus copies</h3><p>Open the remote source PDFs in your browser. No local copy is required.</p></div>
-            <svg><use href="#icon-arrow-up-right"></use></svg>
-          </a>
-          <a class="resource-route" href="subjects.html">
-            <span class="route-index">C</span>
-            <div><h3>Subject reference pages</h3><p>Navigate unit outlines and the subject material maintained by this project.</p></div>
-            <svg><use href="#icon-arrow-up-right"></use></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="about-strip" id="about">
-      <div class="container about-strip-inner">
-        <div><p class="section-index">ABOUT THIS INDEX</p><h2>Clear sources.<br>Correct context.</h2></div>
-        <p>This portal organises access to AKTU-branded curriculum documents and project-maintained subject resources. The syllabus PDFs are opened from their hosting sources; the portal does not claim to be the university's official website or to issue university documents.</p>
-        <a href="https://aktu.ac.in" target="_blank" rel="noopener noreferrer">AKTU official website <svg><use href="#icon-arrow-up-right"></use></svg></a>
-      </div>
+    <section class="source-method" style="margin-top:16px">
+      <div class="source-method-mark"><svg><use href="#icon-info"></use></svg></div>
+      <div><h2>Independent academic resource index</h2><p>This portal organises access to AKTU-branded curriculum documents and project-maintained subject resources. It is not the university’s official website. Always verify the effective session, branch and course code against your college records.</p></div>
     </section>
   </main>
-  <script type="module" src="js/home.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
 </body>
 </html>

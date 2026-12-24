@@ -1,88 +1,70 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101a33">
-  <meta name="description" content="Find previous-year question papers by subject.">
-  <title>Choose a subject — AKTU Academic Index</title>
-  <link rel="stylesheet" href="style.css?v=premium20261214">
-</head>
-<body data-page="papers">
-  <script src="js/shell.js?v=ios-refresh-20261224" defer></script>
-  <main class="page-main pyqs-page">
-    <section class="page-heading container">
-      <p class="eyebrow"><span class="eyebrow-rule"></span> EXAM PREPARATION / PAPER ARCHIVE</p>
-      <div class="page-heading-row">
-        <div>
-          <h1 id="resultsTitle">Choose a subject</h1>
-          <p id="resultsSubtitle">Select a subject to view available regular examination papers.</p>
-        </div>
-        <div class="page-heading-aside"><span class="small-label">SELECTED SESSION</span><strong id="selectedYear">Academic year</strong><small id="availableCount">Checking available papers…</small></div>
-      </div>
-    </section>
-    <section class="container pyqs-results-section">
-      <div class="pyqs-results-toolbar">
-        <p>Only subjects with papers in this session are listed.</p>
-        <label class="pyqs-search" for="subjectSearch"><svg><use href="#icon-search"></use></svg><input id="subjectSearch" type="search" placeholder="Search a subject or course code" autocomplete="off"></label>
-      </div>
-      <div id="subjectsContainer" class="pyqs-grid" aria-live="polite"></div>
-      <div id="noPaperSubjects" class="empty-state" hidden><h2>No subjects found</h2><p>Try another search, or select a different session.</p></div>
-      <a href="pyqs.html" class="back-link">← Back to session selection</a>
-    </section>
-  </main>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const selectedYear = params.get("year");
-    const yearHeading = document.getElementById("selectedYear");
-    const availableCount = document.getElementById("availableCount");
-    const subjectsContainer = document.getElementById("subjectsContainer");
-    const searchInput = document.getElementById("subjectSearch");
-    const emptyState = document.getElementById("noPaperSubjects");
-    const subjects = [
-      {name:"Engineering Physics",code:"BAS101"},
-      {name:"Engineering Chemistry",code:"BAS102"},
-      {name:"Mathematics-I",code:"BAS103"},
-      {name:"Fundamentals of Electrical Engineering",code:"BEE101"},
-      {name:"Fundamentals of Electronics Engineering",code:"BEC101"},
-      {name:"Programming for Problem Solving",code:"BCS101"},
-      {name:"Environment and Ecology",code:"BAS104"},
-      {name:"Soft Skills",code:"BAS105"},
-      {name:"Mathematics-2",code:"BAS203"},
-      {name:"Fundamentals of Mechanical Engineering",code:"BME101"}
-    ];
-    const availability = {
-      "2023-2024":["Engineering Physics"],
-      "2024-2025":subjects.map(item=>item.name),
-      "2025-2026":subjects.map(item=>item.name)
-    };
-    const yearLabel = selectedYear && /^20\d{2}-20\d{2}$/.test(selectedYear)
-      ? selectedYear.slice(0,4) + "–" + selectedYear.slice(7,9)
-      : "Session unavailable";
-    yearHeading.textContent = yearLabel;
-    if (!selectedYear || !availability[selectedYear]) {
-      document.getElementById("resultsTitle").textContent = "Session not available";
-      document.getElementById("resultsSubtitle").textContent = "Choose one of the sessions listed in the paper archive.";
-      availableCount.textContent = "No session selected";
-      subjectsContainer.innerHTML = '<div class="empty-state"><p>This session is not part of the current paper archive.</p><a class="back-link" href="pyqs.html">Choose a session</a></div>';
-    } else {
-      const availableSubjects = subjects.filter(item=>availability[selectedYear].includes(item.name));
-      document.getElementById("resultsTitle").textContent = "Find a subject";
-      document.getElementById("resultsSubtitle").textContent = "Open a subject to compare the available semester and examination papers.";
-      availableCount.textContent = availableSubjects.length + (availableSubjects.length === 1 ? " subject with papers" : " subjects with papers");
-      function renderSubjects() {
-        const query = searchInput.value.trim().toLowerCase();
-        const filtered = availableSubjects.filter(item => (item.name + " " + item.code).toLowerCase().includes(query));
-        subjectsContainer.innerHTML = filtered.map(item => {
-          const href = "semesters/pyqs-subject.html?year=" + encodeURIComponent(selectedYear) + "&code=" + encodeURIComponent(item.code) + "&subject=" + encodeURIComponent(item.name);
-          return '<article class="pyqs-subject-card"><div><h3>' + item.name + '</h3><p>Course code · ' + item.code + '</p></div><a href="' + href + '">View papers <span aria-hidden="true">→</span></a></article>';
-        }).join("");
-        emptyState.hidden = filtered.length !== 0;
-        subjectsContainer.hidden = filtered.length === 0;
-      }
-      searchInput.addEventListener("input",renderSubjects);
-      renderSubjects();
-    }
-  </script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9"><title>Choose a Subject — AKTU Academic Index</title>
+<link rel="stylesheet" href="lumina-academic.css?v=20261224">
+</head><body data-page="papers">
+<script src="js/shell.js?v=lumina-academic-20261224" defer></script>
+<main class="page-main pyqs-page">
+<section class="page-heading"><p class="eyebrow">EXAM PREPARATION / PAPER ARCHIVE</p>
+<div class="page-heading-row"><div><h1 id="resultsTitle">Choose a subject</h1><p id="resultsSubtitle">Select a subject to view available regular examination papers.</p></div>
+<div class="page-heading-aside"><span class="small-label">SELECTED SESSION</span><strong id="selectedYear">Academic year</strong><small id="availableCount">Checking available papers…</small></div></div></section>
+<section class="pyqs-results-section">
+<div class="pyqs-results-toolbar"><p>Only subjects with papers in this session are listed.</p><label class="pyqs-search" for="subjectSearch"><svg><use href="#icon-search"></use></svg><input id="subjectSearch" type="search" placeholder="Search a subject or course code" autocomplete="off"></label></div>
+<div id="subjectsContainer" class="pyqs-grid" aria-live="polite"></div>
+<div id="noPaperSubjects" class="empty-state" hidden><h2>No subjects found</h2><p>Try another search, or select a different session.</p></div>
+<a href="pyqs.html" class="back-link">← Back to session selection</a>
+</section>
+</main>
+<script>
+const params=new URLSearchParams(window.location.search);
+const selectedYear=params.get("year");
+const yearHeading=document.getElementById("selectedYear");
+const availableCount=document.getElementById("availableCount");
+const subjectsContainer=document.getElementById("subjectsContainer");
+const searchInput=document.getElementById("subjectSearch");
+const emptyState=document.getElementById("noPaperSubjects");
+const subjects=[
+{name:"Engineering Physics",code:"BAS101"},
+{name:"Engineering Chemistry",code:"BAS102"},
+{name:"Mathematics-I",code:"BAS103"},
+{name:"Fundamentals of Electrical Engineering",code:"BEE101"},
+{name:"Fundamentals of Electronics Engineering",code:"BEC101"},
+{name:"Programming for Problem Solving",code:"BCS101"},
+{name:"Environment and Ecology",code:"BAS104"},
+{name:"Soft Skills",code:"BAS105"},
+{name:"Mathematics-2",code:"BAS203"},
+{name:"Fundamentals of Mechanical Engineering",code:"BME101"}
+];
+const availability={
+"2023-2024":["Engineering Physics"],
+"2024-2025":subjects.map(item=>item.name),
+"2025-2026":subjects.map(item=>item.name)
+};
+const yearLabel=selectedYear&&/^20\d{2}-20\d{2}$/.test(selectedYear)?selectedYear.slice(0,4)+"–"+selectedYear.slice(7,9):"Session unavailable";
+yearHeading.textContent=yearLabel;
+if(!selectedYear||!availability[selectedYear]){
+ document.getElementById("resultsTitle").textContent="Session not available";
+ document.getElementById("resultsSubtitle").textContent="Choose one of the sessions listed in the paper archive.";
+ availableCount.textContent="No session selected";
+ subjectsContainer.innerHTML='<div class="empty-state"><p>This session is not part of the current paper archive.</p><a class="back-link" href="pyqs.html">Choose a session</a></div>';
+}else{
+ const availableSubjects=subjects.filter(item=>availability[selectedYear].includes(item.name));
+ document.getElementById("resultsTitle").textContent="Find a subject";
+ document.getElementById("resultsSubtitle").textContent="Open a subject to compare the available semester and examination papers.";
+ availableCount.textContent=availableSubjects.length+(availableSubjects.length===1?" subject with papers":" subjects with papers");
+ function renderSubjects(){
+  const query=searchInput.value.trim().toLowerCase();
+  const filtered=availableSubjects.filter(item=>(item.name+" "+item.code).toLowerCase().includes(query));
+  subjectsContainer.innerHTML=filtered.map(item=>{
+   const href="semesters/pyqs-subject.html?year="+encodeURIComponent(selectedYear)+"&code="+encodeURIComponent(item.code)+"&subject="+encodeURIComponent(item.name);
+   return '<article class="pyqs-subject-card"><div><h3>'+item.name+'</h3><p>Course code · '+item.code+'</p></div><a href="'+href+'">View papers <span aria-hidden="true">→</span></a></article>';
+  }).join("");
+  emptyState.hidden=filtered.length!==0;
+  subjectsContainer.hidden=filtered.length===0;
+ }
+ searchInput.addEventListener("input",renderSubjects);
+ renderSubjects();
+}
+</script>
+</body></html>

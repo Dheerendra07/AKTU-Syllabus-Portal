@@ -1,39 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f4f0"><title>Student Sign In — AKTU Academic Index</title><link rel="stylesheet" href="style.css?v=premium20261214"></head>
-<body class="login-page">
-<script src="js/shell.js?v=ios-refresh-20261224" defer></script>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9"><title>Student Sign In — AKTU Academic Index</title>
+<link rel="stylesheet" href="lumina-academic.css?v=20261224">
+</head><body class="login-page" data-page="login">
+<script src="js/shell.js?v=lumina-academic-20261224" defer></script>
 <main class="container login-layout">
-  <section class="login-intro">
-    <p class="eyebrow"><span class="eyebrow-rule"></span> STUDENT ACCESS / AKTU ACADEMIC INDEX</p>
-    <h1>Keep your academic work<br><em>in one place.</em></h1>
-    <p>Sign in to your account to access account-based features. Public syllabus documents, subject references and question-paper pages remain available without signing in.</p>
-    <a href="syllabus.html" class="login-public-link">Continue to the public syllabus register <svg><use href="#icon-arrow-right"></use></svg></a>
-  </section>
-  <section class="auth-panel">
-    <div class="auth-panel-header"><span class="section-index">ACCOUNT</span><span id="authModeLabel">SIGN IN</span></div>
-    <div class="auth-tabs" role="tablist" aria-label="Account access">
-      <button type="button" id="loginTab" class="is-active" role="tab" aria-selected="true" aria-controls="loginForm">Sign in</button>
-      <button type="button" id="signupTab" role="tab" aria-selected="false" aria-controls="signupForm">Create account</button>
-    </div>
-    <form id="loginForm" class="auth-form">
-      <h2>Welcome back.</h2>
-      <p>Use the email address associated with your account.</p>
-      <label for="loginEmail">Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-      <label for="loginPassword">Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
-      <button class="button button-dark auth-submit" type="submit">Sign in <svg><use href="#icon-arrow-right"></use></svg></button>
-    </form>
-    <form id="signupForm" class="auth-form" hidden>
-      <h2>Create your account.</h2>
-      <p>Use an email address you can access.</p>
-      <label for="signupName">Full name<input id="signupName" type="text" autocomplete="name" placeholder="Your name" minlength="2" required></label>
-      <label for="signupEmail">Email address<input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-      <label for="signupPassword">Create password<input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
-      <label for="confirmPassword">Confirm password<input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" required></label>
-      <p class="password-note">Use at least 8 characters with an uppercase letter, a number and a special character.</p>
-      <button class="button button-dark auth-submit" type="submit">Create account <svg><use href="#icon-arrow-right"></use></svg></button>
-    </form>
-    <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
-  </section>
-</main>
+<section class="login-intro"><p class="eyebrow">STUDENT ACCESS / AKTU ACADEMIC INDEX</p><h1>Your academic work.<br><em>In one place.</em></h1><p>Sign in to use account-based features. Public syllabus documents, subject references and question-paper pages remain available without signing in.</p><a href="syllabus.html" class="login-public-link">Continue to the public syllabus register <svg><use href="#icon-arrow-right"></use></svg></a></section>
+<section class="auth-panel">
+<div class="auth-panel-header"><span class="section-kicker">ACCOUNT ACCESS</span><span id="authModeLabel">SIGN IN</span></div>
+<div class="auth-tabs" role="tablist" aria-label="Account access"><button type="button" id="loginTab" class="is-active" role="tab" aria-selected="true" aria-controls="loginForm">Sign in</button><button type="button" id="signupTab" role="tab" aria-selected="false" aria-controls="signupForm">Create account</button></div>
+<form id="loginForm" class="auth-form"><h2>Welcome back.</h2><p>Use the email address associated with your account.</p>
+<label for="loginEmail">Email address<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label for="loginPassword">Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+<button class="button auth-submit" type="submit">Sign in <svg><use href="#icon-arrow-right"></use></svg></button></form>
+<form id="signupForm" class="auth-form" hidden><h2>Create your account.</h2><p>Use an email address you can access.</p>
+<label for="signupName">Full name<input id="signupName" type="text" autocomplete="name" placeholder="Your name" minlength="2" required></label>
+<label for="signupEmail">Email address<input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label for="signupPassword">Create password<input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
+<label for="confirmPassword">Confirm password<input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" required></label>
+<p class="password-note">Use at least 8 characters with an uppercase letter, a number and a special character.</p>
+<button class="button auth-submit" type="submit">Create account <svg><use href="#icon-arrow-right"></use></svg></button></form>
+<p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+</section></main>
 <script type="module" src="js/auth.js"></script>
 </body></html>
