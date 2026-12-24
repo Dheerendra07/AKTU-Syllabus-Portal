@@ -82,11 +82,11 @@ function bottomNav(active){
     ["login.html","Account","person"]
   ];
   return '<div class="tabbar-wrap"><nav class="tabbar" aria-label="Main navigation">'+items.map(item=>
-    '<a class="tab '+(active===item[0]?'active':'')+'" href="/'+item[0]+'">'+icon(item[2])+'<span>'+item[1]+'</span></a>'
+    '<a class="tab '+((active===item[0]||(item[0]==="login.html"&&active==="saved.html"))?'active':'')+'" href="/'+item[0]+'">'+icon(item[2])+'<span>'+item[1]+'</span></a>'
   ).join("")+'</nav></div>';
 }
 function layout(content,active,wide){
-  root.innerHTML=header(active)+'<main class="page '+(wide?'wide':'')+'">'+content+'</main>'+bottomNav(active);
+  root.innerHTML=header(active)+'<main class="page '+(wide?'wide':'')+'">'+content+'</main>'+ '<footer class="app-footer"><span>AKTU Syllabus Portal · Independent student resource index</span><span><a href="/contact/contact.html">Help &amp; support</a><a href="https://aktu.ac.in" target="_blank" rel="noopener noreferrer">AKTU official website ↗</a></span></footer>'+bottomNav(active);
   bindCommon();
 }
 function yearByPath(path){
