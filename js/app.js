@@ -1,0 +1,402 @@
+import { subjects, papers, yearPages, documents } from "./app-data.js";
+
+const root = document.getElementById("app");
+const pathname = decodeURI(window.location.pathname || "/");
+const query = new URLSearchParams(window.location.search);
+const yearNames = {"1":"First year","2":"Second year","3":"Third year","4":"Fourth year"};
+const codes = {
+  "Engineering Physics":"BAS101",
+  "Mathematics-I":"BAS103",
+  "Engineering Mathematics-I":"BAS103",
+  "Fundamentals of Electrical Engineering":"BEE101",
+  "Artificial Intelligence":"BCS701"
+};
+const icons = {
+  campus:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M8 10h.01M16 10h.01"/>',
+  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  file:'<path d="M6 2.8h8l4 4V21H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.2 3.2-6.5 8-6.5s7.4 2.3 8 6.5"/>',
+  search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',
+  right:'<path d="M4 12h15M13 5l7 7-7 7"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',
+  bookmark:'<path d="M6 3.5h12V21l-6-4-6 4z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>',
+  external:'<path d="M13 5h6v6M19 5l-9 9"/><path d="M18 13v6H5V6h6"/>',
+  pdf:'<path d="M6 2.8h8l4 4V21H6z"/><path d="M14 3v5h5M8.5 15h7M8.5 12h4"/>',
+  atom:'<circle cx="12" cy="12" r="2.3"/><ellipse cx="12" cy="12" rx="9" ry="4.2"/><ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(60 12 12)"/>',
+  flask:'<path d="M9 3h6M10 3v6l-5.5 9.3A2.5 2.5 0 0 0 6.7 22h10.6a2.5 2.5 0 0 0 2.2-3.7L14 9V3"/><path d="M7.5 16h9"/>',
+  brain:'<path d="M12 4a3 3 0 0 0-5.8 1.1A3.4 3.4 0 0 0 4 11a3.2 3.2 0 0 0 1.3 5.8A3.3 3.3 0 0 0 12 19z"/><path d="M12 4a3 3 0 0 1 5.8 1.1A3.4 3.4 0 0 1 20 11a3.2 3.2 0 0 1-1.3 5.8A3.3 3.3 0 0 1 12 19M12 4v16M7.5 9H10M14 13h2.5"/>',
+  bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',
+  bookOpen:'<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2.5z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  shield:'<path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
+  logout:'<path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>'
+};
+function icon(name,cls){
+  return '<svg class="'+(cls||'')+'" aria-hidden="true" viewBox="0 0 24 24">'+(icons[name]||icons.book)+'</svg>';
+}
+function esc(value){
+  return String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function seal(size){
+  return '<span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M24 10v8m-5 16h10M16 34h16M19 29l5-9 5 9M17 25h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 18c2-2 6-2 8 0M21 37h6" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>';
+}
+function subjectIcon(item){
+  const t=(item.category||"").toLowerCase();
+  if(item.name.toLowerCase().includes("artificial")) return "brain";
+  if(item.name.toLowerCase().includes("math")) return "grid";
+  if(item.name.toLowerCase().includes("physics")) return "atom";
+  if(item.name.toLowerCase().includes("chemistry")) return "flask";
+  if(t.includes("program")) return "bolt";
+  if(t.includes("lab")) return "flask";
+  if(t.includes("elective")) return "grid";
+  return "book";
+}
+function header(active){
+  const links=[
+    ["index.html","Home","home"],
+    ["syllabus.html","Syllabus","book"],
+    ["subjects.html","Subjects","grid"],
+    ["pyqs.html","PYQs","file"],
+    ["subjects.html","Subjects","grid"]
+  ];
+  return '<header class="app-header"><div class="container header-inner">'+
+    '<a class="brand" href="/index.html">'+
+    '<span class="brand-mark">'+icon("campus")+'</span><span class="brand-copy"><strong>AKTU Syllabus Portal</strong><small>LEARN · PREPARE · EXCEL</small></span></a>'+
+    '<nav class="desktop-nav" aria-label="Main navigation">'+links.map(l=>'<a class="'+(active===l[0]?'active':'')+'" href="/'+l[0]+'">'+l[1]+'</a>').join("")+'</nav>'+
+    '<div class="header-actions"><a class="btn secondary" href="/contact/contact.html">Help & support</a><a class="btn" id="headerAccount" href="/login.html">'+icon("person")+' Sign in</a></div>'+
+    '</div></header>';
+}
+function bottomNav(active){
+  const items=[
+    ["index.html","Home","home"],
+    ["syllabus.html","Syllabus","book"],
+    ["pyqs.html","PYQs","file"],
+    ["saved.html","My Desk","bookmark"],
+    ["login.html","Account","person"]
+  ];
+  return '<div class="tabbar-wrap"><nav class="tabbar" aria-label="Main navigation">'+items.map(item=>
+    '<a class="tab '+(active===item[0]?'active':'')+'" href="/'+item[0]+'">'+icon(item[2])+'<span>'+item[1]+'</span></a>'
+  ).join("")+'</nav></div>';
+}
+function layout(content,active,wide){
+  root.innerHTML=header(active)+'<main class="page '+(wide?'wide':'')+'">'+content+'</main>'+bottomNav(active);
+  bindCommon();
+}
+function yearByPath(path){
+  const file=path.split("/").pop();
+  const page=yearPages.find(y=>y.semesters.includes(file));
+  if(page) return page;
+  if(path.includes("first-year")) return yearPages[0];
+  if(path.includes("second-year")) return yearPages[1];
+  if(path.includes("third-year")) return yearPages[2];
+  if(path.includes("fourth-year")) return yearPages[3];
+  return null;
+}
+function subjectCard(item){
+  return '<a class="subject-tile" href="/'+esc(item.path)+'" data-search="'+esc((item.name+" "+item.category+" "+(item.code||"")).toLowerCase())+'">'+
+    '<span class="subject-tile-top"><span class="subject-symbol">'+icon(subjectIcon(item))+'</span><span class="go">'+icon("right")+'</span></span>'+
+    '<span><strong>'+esc(item.name)+'</strong><small>'+(item.code?esc(item.code)+" · ":"")+esc(item.category||"Academic reference")+'</small></span></a>';
+}
+function yearCard(y){
+  return '<a class="year-card" href="/years/'+["first","second","third","fourth"][Number(y.year)-1]+'-year.html">'+
+    '<span class="year-icon">'+icon("calendar")+'</span><span><strong>'+esc(y.name)+'</strong><small>Session '+esc(y.session)+' · Semesters '+esc(y.semLabel)+'</small></span>'+
+    '<span class="chevron">'+icon("right")+'</span></a>';
+}
+function sectionTitle(title,subtitle,href,label){
+  return '<div class="section-heading"><div><h2>'+title+'</h2>'+(subtitle?'<p>'+subtitle+'</p>':'')+'</div>'+(href?'<a class="section-link" href="'+href+'">'+(label||"View all")+' '+icon("right")+'</a>':'')+'</div>';
+}
+function home(){
+  const featured=subjects.filter(s=>["Artificial Intelligence","Cloud Computing","Engineering Mathematics-I","Engineering Physics","Engineering Chemistry","Fundamentals of Electrical Engineering"].includes(s.name));
+  const campus="https://static.newstrack.com/h-upload/2025/05/19/1874926-aktu-25978312.jpg";
+  let body='<div class="home-page">'+
+    '<section class="home-hero">'+
+      '<img class="home-hero-image" src="'+campus+'" alt="AKTU main campus building in Lucknow" fetchpriority="high">'+
+      '<div class="hero-copy"><div class="hero-logo-line">'+seal()+'<span><strong>AKTU Syllabus Portal</strong><small>YOUR ACADEMIC COMPANION</small></span></div>'+
+      '<div class="eyebrow">DR. A.P.J. ABDUL KALAM TECHNICAL UNIVERSITY</div>'+
+      '<h1>Learn. Prepare.<br><em>Excel.</em></h1>'+
+      '<p>Your academic space for syllabus references, subject materials and previous-year question papers.</p>'+
+      '<div class="hero-actions"><a class="btn" href="/syllabus.html">Explore syllabus '+icon("right")+'</a><a class="btn secondary" href="/pyqs.html">Browse PYQs</a></div></div>'+
+      '<a class="photo-credit" href="https://newstrack.com/lead-story/aktu-teachers-will-become-ai-experts-in-collaboration-with-infosys-springboard-513236" target="_blank" rel="noopener noreferrer">Campus photo · Source ↗</a>'+
+    '</section>'+
+    '<section class="quick-actions">'+
+      '<a class="quick-action" href="/syllabus.html"><span class="quick-icon">'+icon("book")+'</span><span><strong>Syllabus</strong><small>Browse by year</small></span></a>'+
+      '<a class="quick-action" href="/pyqs.html"><span class="quick-icon">'+icon("file")+'</span><span><strong>PYQs</strong><small>Question papers</small></span></a>'+
+      '<a class="quick-action" href="/subjects.html"><span class="quick-icon">'+icon("grid")+'</span><span><strong>Subjects</strong><small>Study material</small></span></a>'+
+      '<a class="quick-action" href="/saved.html"><span class="quick-icon">'+icon("bookmark")+'</span><span><strong>My Desk</strong><small>Saved references</small></span></a>'+
+    '</section>'+
+    '<div class="home-content"><section>'+sectionTitle("Choose your academic year","Open the source document listed for your programme.")+
+      '<div class="year-list stagger">'+yearPages.map(yearCard).join("")+'</div></section>'+
+      '<aside class="spotlight-card"><span class="kicker">STUDY SPACE / 01</span><h3>Keep your semester organised.</h3><p>Save syllabus references, revisit recent documents and keep a local revision list in My Study Desk.</p><a class="btn" href="/saved.html">Open My Desk '+icon("right")+'</a>'+
+      '<svg class="art-stack" viewBox="0 0 160 130" aria-hidden="true"><path d="M18 91 83 58l59 27-63 37z" fill="#f7c9d1" opacity=".9"/><path d="m18 78 65-33 59 27-63 37z" fill="#fff0f2"/><path d="m18 65 65-33 59 27-63 37z" fill="#d98b9b"/><path d="m30 64 53-27 47 22-52 27z" fill="#6e1b37"/><path d="m30 51 53-27 47 22-52 27z" fill="#f2c1cc"/><path d="m45 40 38-19 30 15-37 19z" fill="#fff0f2"/></svg></aside></div>'+
+    sectionTitle("Explore subjects","Project-maintained subject pages and available study files.","/subjects.html","All subjects")+
+    '<div class="subject-grid stagger">'+featured.map(subjectCard).join("")+'</div>'+
+    sectionTitle("Previous-year papers","37 paper records across the available sessions.","/pyqs.html","Open PYQ library")+
+    '<div class="document-card"><div><h3>Practice with available AKTU papers</h3><p>Browse by session and subject. Each paper opens the existing PDF from this portal.</p><div class="document-meta"><span class="badge">2023–24 to 2025–26</span><span class="badge">37 PDF records</span></div></div><a class="btn" href="/pyqs.html">Browse papers '+icon("right")+'</a></div>'+
+    '</div>';
+  layout(body,"index.html",true);
+}
+function syllabusPage(){
+  const docs=documents.map(d=>'<article class="document-card"><div><h3>'+esc(d.title)+'</h3><p>'+esc(d.coverage)+'</p><div class="document-meta"><span class="badge">'+esc(d.level)+'</span><span class="badge">Session '+esc(d.session)+'</span><span class="badge">Semesters '+esc(d.semesters)+'</span></div><p>'+esc(d.sourceNote)+'</p></div><div class="document-actions"><a class="btn" href="/document.html?id='+encodeURIComponent(d.id)+'">View document '+icon("right")+'</a></div></article>').join("");
+  layout('<div class="page-head"><div><span class="kicker">ACADEMIC LIBRARY</span><h1>Syllabus</h1><p>Choose your academic year, then open the syllabus source currently listed for that year and branch coverage.</p></div></div>'+
+    '<div class="feature-banner"><div class="banner-copy"><span class="kicker">B.TECH CURRICULUM</span><h2>Find the right syllabus for your batch.</h2><p>Check the effective session and branch coverage before using a source document.</p></div></div>'+
+    sectionTitle("Academic years","Four source documents are currently listed.")+
+    '<div class="year-list stagger">'+yearPages.map(yearCard).join("")+'</div>'+
+    sectionTitle("Source document register","All sources remain external and are identified with their host.")+
+    '<div class="stack">'+docs+'</div>'+
+    '<div class="reader-note">'+icon("shield")+' The portal organises access to AKTU-branded source documents. It does not issue university documents or claim to be the official university website.</div>',"syllabus.html",false);
+}
+function yearPage(){
+  const y=yearPages.find(item=>pathname.includes(["first","second","third","fourth"][Number(item.year)-1]+"-year"))||yearPages[0];
+  const doc=documents.find(d=>d.id===y.documentId);
+  const semesterNames=y.semLabel.split(" – ");
+  const urls=y.semesters.map(s=>"/semesters/"+s);
+  const sems=semesterNames.map((name,i)=>'<a class="year-card" href="'+urls[i]+'"><span class="year-icon">'+icon("calendar")+'</span><span><strong>Semester '+name+'</strong><small>'+esc(y.name)+' · '+(i===0?"Odd":"Even")+' semester</small></span><span class="chevron">'+icon("right")+'</span></a>').join("");
+  layout('<div class="page-head"><div><span class="kicker">ACADEMIC YEAR / '+("0"+y.year).slice(-2)+'</span><h1>'+esc(y.name)+'</h1><p>Semester structure and syllabus source for '+esc(y.name.toLowerCase())+'.</p></div></div>'+
+    '<div class="feature-banner"><div class="banner-copy"><span class="kicker">EFFECTIVE SESSION</span><h2>'+esc(y.session)+'</h2><p>'+esc(doc?doc.coverage:"Syllabus source information is not available.")+'</p></div></div>'+
+    sectionTitle("Choose semester","The semester links open the relevant year-level section.")+
+    '<div class="year-list">'+sems+'</div>'+
+    (doc?'<div class="document-card" style="margin-top:16px"><div><h3>'+esc(doc.title)+'</h3><p>'+esc(doc.sourceHost)+' · '+esc(doc.sourceType)+'</p></div><a class="btn" href="/document.html?id='+encodeURIComponent(doc.id)+'">Open syllabus '+icon("right")+'</a></div>':''),
+    "syllabus.html",false);
+}
+function semesterPage(){
+  const y=yearByPath(pathname);
+  if(!y){layout('<div class="empty">Semester details are not available for this route.</div>',"syllabus.html",false);return;}
+  const file=pathname.split("/").pop();
+  const odd=file.includes("odd");
+  const title=odd?"Odd semester":"Even semester";
+  const semesterName={
+    "1":"I","2":"III","3":"V","4":"VII"
+  }[y.year];
+  const actualSubjects=y.year==="4"&&odd?subjects.filter(s=>["Artificial Intelligence","Departmental Elective IV","Open Elective II"].includes(s.name)):[];
+  layout('<div class="page-head"><div><span class="kicker">'+esc(y.name)+' / '+title.toUpperCase()+'</span><h1>Semester '+(odd?semesterName:({"1":"II","2":"IV","3":"VI","4":"VIII"}[y.year]))+'</h1><p>Source session '+esc(y.session)+'. The index only shows subject associations that are present in its current source pages.</p></div></div>'+
+    (actualSubjects.length?sectionTitle("Subjects in the current page","These entries are carried over from the existing semester source.")+'<div class="subject-grid">'+actualSubjects.map(subjectCard).join("")+'</div>':
+      '<div class="note-panel">The current portal does not publish a verified subject-by-subject breakdown for this semester. Open the year-level syllabus source to check its actual subjects and scheme.</div>')+
+    '<div class="document-card" style="margin-top:17px"><div><h3>'+esc(y.name)+' syllabus source</h3><p>Session '+esc(y.session)+' · Semesters '+esc(y.semLabel)+'</p></div><a class="btn" href="/document.html?id='+encodeURIComponent(y.documentId)+'">Open PDF '+icon("right")+'</a></div>'+
+    '<div style="margin-top:16px"><a class="section-link" href="/years/'+["first","second","third","fourth"][Number(y.year)-1]+'-year.html">'+icon("right")+' Back to '+esc(y.name)+'</a></div>',"syllabus.html",false);
+}
+function subjectDirectory(){
+  const cards=subjects.map(subjectCard).join("");
+  layout('<div class="page-head"><div><span class="kicker">SUBJECT DIRECTORY</span><h1>Subjects</h1><p>Explore the project-maintained subject pages. Course outlines and downloadable files are shown only where they exist in the current source.</p></div></div>'+
+    '<div class="filter-row"><label class="search-box">'+icon("search")+'<input id="subjectSearch" type="search" placeholder="Search subjects or course codes" autocomplete="off"></label><span class="badge">19 subject pages</span></div>'+
+    '<div id="subjectGrid" class="subject-grid stagger">'+cards+'</div><div id="subjectEmpty" class="empty" hidden>No subject pages match this search.</div>',"subjects.html",false);
+}
+function subjectDetail(){
+  const item=subjects.find(s=>"/"+s.path===pathname);
+  if(!item){layout('<div class="empty">Subject page not found.</div>',"subjects.html",false);return;}
+  trackRecent({id:"subject:"+item.path,type:"subject",title:item.name,url:item.path,meta:item.category||"Subject reference"});
+  const mats=(item.materials||[]).map(m=>'<div class="material-row"><span class="pdf-mark">'+icon("pdf")+'</span><span><strong>'+esc(m.title)+'</strong><small>PDF · Available in this portal</small></span><span class="row"><a class="paper-action" target="_blank" rel="noopener" href="/'+esc(m.path)+'">View '+icon("external")+'</a><a class="paper-action" download href="/'+esc(m.path)+'">Save '+icon("download")+'</a></span></div>').join("");
+  const units=item.units&&item.units.length?'<div class="unit-list">'+item.units.map((u,i)=>'<div class="unit-item"><strong>Unit '+(i+1)+' · '+esc(u)+'</strong><small>Outline from the current subject page</small></div>').join("")+'</div>':'';
+  const materialText=mats?'<div class="stack">'+mats+'</div>':'<div class="empty">No verified study-material PDF is currently available for this subject in the repository.</div>';
+  layout('<div class="page-head"><div><span class="kicker">'+esc(item.category||"SUBJECT REFERENCE")+'</span><h1>'+esc(item.name)+'</h1><p>'+(item.code?'Course code '+esc(item.code)+' · ':'')+'AKTU subject reference from the current portal.</p></div><button class="btn secondary" data-save-id="subject:'+esc(item.path)+'" data-save-title="'+esc(item.name)+'" data-save-url="'+esc(item.path)+'" data-save-type="subject" data-save-meta="'+esc(item.category||"Subject reference")+'">'+icon("bookmark")+' Save to My Desk</button></div>'+
+    '<div class="feature-banner"><div class="banner-copy"><span class="kicker">STUDY WORKSPACE</span><h2>'+esc(item.name)+'</h2><p>Keep the subject reference and its available materials together in one place.</p></div></div>'+
+    (units?sectionTitle("Syllabus outline","Unit titles as listed on the current subject page.")+units:'')+
+    sectionTitle("Study materials","Only files confirmed in the repository are shown here.")+materialText+
+    (item.note?'<div class="note-panel" style="margin-top:14px">'+esc(item.note)+'</div>':'')+
+    '<div style="margin-top:22px"><a class="section-link" href="/subjects.html">'+icon("right")+' All subjects</a></div>',"subjects.html",false);
+}
+function pyqLink(paper,year,subject){
+  const code=codes[subject]||"";
+  return "/semesters/pyqs-subject.html?year="+encodeURIComponent(year)+"&subject="+encodeURIComponent(subject)+"&code="+encodeURIComponent(code);
+}
+function pyqGroups(year){
+  const filtered=papers.filter(p=>p.year===year);
+  const names=[...new Set(filtered.map(p=>p.subject))];
+  return names.map(name=>{
+    const list=filtered.filter(p=>p.subject===name);
+    const semesters=list.map(p=>p.semester).join(" / ");
+    return '<a class="list-row" href="'+pyqLink(list[0],year,name)+'"><span class="list-icon">'+icon("bookOpen")+'</span><span><strong>'+esc(name)+'</strong><small>'+list.length+' paper file'+(list.length===1?"":"s")+' · '+esc(semesters)+'</small></span><span class="row-end">'+icon("right")+'</span></a>';
+  }).join("");
+}
+function pyqPage(){
+  const sessions=[...new Set(papers.map(p=>p.year))].sort().reverse();
+  const selected=query.get("year")||sessions[0];
+  const valid=sessions.includes(selected)?selected:sessions[0];
+  layout('<div class="page-head"><div><span class="kicker">EXAM PREPARATION</span><h1>Previous-year papers</h1><p>Browse real paper files by the academic session recorded in the portal. A subject appears only when a matching paper exists.</p></div></div>'+
+    '<div class="feature-banner"><div class="banner-copy"><span class="kicker">QUESTION PAPER LIBRARY</span><h2>Practice with past papers.</h2><p>Choose a session to discover the subjects and original PDF files available for it.</p></div></div>'+
+    '<div class="spread" style="margin:22px 0 12px"><strong style="font-size:13px">Academic session</strong><span class="badge">'+papers.length+' PDF records</span></div>'+
+    '<div class="year-switch">'+sessions.map(s=>'<button class="year-pill '+(s===valid?'active':'')+'" data-session="'+s+'">'+esc(s.replace("-","–"))+'</button>').join("")+'</div>'+
+    '<div id="pyqSubjects" class="list stagger">'+pyqGroups(valid)+'</div>',"pyqs.html",false);
+}
+function pyqResultsPage(){
+  const year=query.get("year")||"2025-2026";
+  const valid=papers.some(p=>p.year===year)?year:[...new Set(papers.map(p=>p.year))].sort().reverse()[0];
+  layout('<div class="page-head"><div><span class="kicker">QUESTION PAPER LIBRARY</span><h1>Subjects</h1><p>Available paper files for session '+esc(valid.replace("-","–"))+'.</p></div></div>'+
+    '<div class="list stagger">'+pyqGroups(valid)+'</div><div style="margin-top:18px"><a class="section-link" href="/pyqs.html">'+icon("right")+' All sessions</a></div>',"pyqs.html",false);
+}
+function paperDetailPage(){
+  const year=query.get("year")||"";
+  const subject=query.get("subject")||"";
+  const matches=papers.filter(p=>p.year===year&&p.subject===subject);
+  if(!matches.length){
+    layout('<div class="page-head"><div><span class="kicker">QUESTION PAPERS</span><h1>No papers found</h1><p>This subject has no listed paper for the selected session.</p></div></div><a class="btn" href="/pyqs.html">Back to PYQ library</a>',"pyqs.html",false);return;
+  }
+  layout('<div class="page-head"><div><span class="kicker">PAPER ARCHIVE / '+esc(year.replace("-","–"))+'</span><h1>'+esc(subject)+'</h1><p>'+(codes[subject]?"Course code "+esc(codes[subject])+" · ":"")+'Available original paper files.</p></div></div>'+
+    '<div class="list stagger">'+matches.map((p,i)=>'<div class="list-row"><span class="list-icon paper-icon">'+icon("pdf")+'</span><span><strong>'+esc(subject)+' · Paper '+(i+1)+'</strong><small>'+esc(p.semester)+' semester · '+esc(p.examType)+' · '+esc(year.replace("-","–"))+'</small></span><span class="row"><a class="paper-action" href="/'+esc(p.pdf)+'" target="_blank" rel="noopener">View '+icon("external")+'</a><a class="paper-action" download href="/'+esc(p.pdf)+'">'+icon("download")+'</a></span></div>').join("")+'</div>'+
+    '<div style="margin-top:20px"><a class="section-link" href="/pyqs-results.html?year='+encodeURIComponent(year)+'">'+icon("right")+' Back to '+esc(year.replace("-","–"))+'</a></div>',"pyqs.html",false);
+}
+function documentPage(){
+  const d=documents.find(item=>item.id===query.get("id"));
+  if(!d){layout('<div class="page-head"><div><span class="kicker">SYLLABUS DOCUMENT</span><h1>Document not found</h1><p>This reference is not in the current source register.</p></div></div><a class="btn" href="/syllabus.html">Back to syllabus</a>',"syllabus.html",false);return;}
+  trackRecent({id:"document:"+d.id,type:"document",title:d.title,url:"document.html?id="+encodeURIComponent(d.id),meta:d.session.replace("-","–")+" · "+d.semesters});
+  layout('<div class="page-head"><div><span class="kicker">SOURCE DOCUMENT / '+esc(d.sourceHost)+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(d.coverage)+'</p></div><button class="btn secondary" data-save-id="document:'+esc(d.id)+'" data-save-title="'+esc(d.title)+'" data-save-url="document.html?id='+encodeURIComponent(d.id)+'" data-save-type="document" data-save-meta="'+esc(d.session+" · "+d.semesters)+'">'+icon("bookmark")+' Save</button></div>'+
+    '<div class="document-meta"><span class="badge">Session '+esc(d.session.replace("-","–"))+'</span><span class="badge">Semesters '+esc(d.semesters)+'</span><span class="badge">'+esc(d.sourceType)+'</span></div>'+
+    '<div class="reader-note">'+icon("shield")+' '+esc(d.sourceNote)+' Confirm the scheme with your college for your admission batch.</div>'+
+    '<div class="spread" style="margin:18px 0 10px"><strong style="font-size:13px">Document preview</strong><a class="paper-action" href="'+esc(d.url)+'" target="_blank" rel="noopener">Open original '+icon("external")+'</a></div>'+
+    '<iframe class="reader-frame" src="'+esc(d.url)+'#view=FitH" title="'+esc(d.title)+' PDF preview" loading="lazy"></iframe>',"syllabus.html",false);
+}
+function loginPage(){
+  layout('<div class="page-head"><div><span class="kicker">YOUR PERSONAL SPACE</span><h1>Account</h1><p>Sign in to use account-based features. Public syllabus, subjects and question papers remain available without signing in.</p></div></div>'+
+    '<div class="auth-layout"><section class="auth-visual">'+seal()+'<div><span class="kicker">AKTU / STUDENT ACCESS</span><h2>Your academic journey, in one place.</h2><p>Keep important references close and return to your study space whenever you need it.</p></div><span class="small" style="color:rgba(255,255,255,.68)">Learn · Prepare · Excel</span></section>'+
+    '<section class="auth-panel"><div class="segmented"><button class="active" id="loginTab" type="button">Sign in</button><button id="signupTab" type="button">Create account</button></div>'+
+    '<form class="auth-form" id="loginForm"><h2>Welcome back.</h2><p>Use the email address associated with your account.</p><label class="field">Email address<input class="input" id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="field">Password<input class="input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label><button class="btn full" type="submit">Sign in '+icon("right")+'</button></form>'+
+    '<form class="auth-form" id="signupForm" hidden><h2>Create account.</h2><p>Use an email address you can access.</p><label class="field">Full name<input class="input" id="signupName" autocomplete="name" required minlength="2"></label><label class="field">Email address<input class="input" id="signupEmail" type="email" autocomplete="email" required></label><label class="field">Password<input class="input" id="signupPassword" type="password" autocomplete="new-password" required minlength="8"></label><label class="field">Confirm password<input class="input" id="confirmPassword" type="password" autocomplete="new-password" required></label><span class="field-hint">At least 8 characters, an uppercase letter, a number and one of @ # $ !.</span><button class="btn full" type="submit">Create account '+icon("right")+'</button></form>'+
+    '<p class="auth-message" id="authMessage" role="status" aria-live="polite"></p><button type="button" class="btn ghost full" id="signOutBtn" hidden>Sign out '+icon("logout")+'</button>'+
+    '</section></div>',"login.html",false);
+  bindAuth();
+}
+function deskRead(){
+  try{
+    const s=JSON.parse(localStorage.getItem("aktu:study-desk:v1")||"{}");
+    return {saved:Array.isArray(s.saved)?s.saved:[],recent:Array.isArray(s.recent)?s.recent:[],tasks:Array.isArray(s.tasks)?s.tasks:[]};
+  }catch{return {saved:[],recent:[],tasks:[]};}
+}
+function deskWrite(s){try{localStorage.setItem("aktu:study-desk:v1",JSON.stringify(s));return true;}catch{return false;}}
+function deskItem(item,remove){
+  return '<div class="desk-item"><span class="list-icon">'+icon(item.type==="document"?"file":"book")+'</span><span><strong>'+esc(item.title)+'</strong><small>'+esc(item.meta||"Academic reference")+'</small></span><span class="row">'+
+    (remove?'<button class="icon-btn" data-remove-saved="'+esc(item.id)+'" aria-label="Remove saved reference">'+icon("close")+'</button>':'<a class="paper-action" href="/'+esc(item.url)+'">Open '+icon("right")+'</a>')+'</span></div>';
+}
+function savedPage(){
+  const state=deskRead();
+  const saved=state.saved.length?state.saved.map(i=>deskItem(i,true)).join(""):'<div class="empty">No saved references yet. Use the bookmark control on a subject or syllabus page.</div>';
+  const recent=state.recent.length?state.recent.map(i=>deskItem(i,false)).join(""):'<div class="empty">Recently opened references will appear here.</div>';
+  const tasks=state.tasks.length?state.tasks.map(t=>'<div class="task-item '+(t.done?"done":"")+'"><input type="checkbox" data-task-toggle="'+esc(t.id)+'" '+(t.done?"checked":"")+' aria-label="Mark task complete"><label>'+esc(t.title)+(t.date?'<small>Due '+esc(t.date)+'</small>':'')+'</label><button class="task-delete" data-task-delete="'+esc(t.id)+'" aria-label="Delete task">'+icon("close")+'</button></div>').join(""):'<div class="empty">Your revision list is clear. Add a topic you want to revisit.</div>';
+  layout('<div class="page-head"><div><span class="kicker">PERSONAL WORKSPACE / THIS DEVICE</span><h1>My Study Desk</h1><p>Saved references, recent reading and revision tasks. This desk is stored locally in this browser.</p></div></div>'+
+    '<div class="desk-grid"><section class="desk-section"><div class="spread"><strong>Saved references</strong><span class="badge">'+state.saved.length+' saved</span></div><div class="desk-items">'+saved+'</div></section>'+
+    '<section class="desk-section"><div class="spread"><strong>Revision list</strong><span class="badge">'+state.tasks.filter(t=>!t.done).length+' remaining</span></div><form class="task-form" id="taskForm"><input class="input" id="taskTitle" maxlength="100" placeholder="e.g. Revise Unit 2" aria-label="Revision task" required><button class="btn" type="submit">Add</button></form><label class="field-hint" style="margin-top:8px">Optional due date<input class="input" id="taskDate" type="date"></label><div style="margin-top:13px">'+tasks+'</div></section></div>'+
+    sectionTitle("Recently opened","Latest references from this browser.")+'<div class="desk-section"><div class="desk-items">'+recent+'</div></div>'+
+    '<div class="reader-note">Saved items and revision tasks remain on this device. They are not synced to Firebase or shared between devices.</div>',"saved.html",false);
+  bindDesk();
+}
+function contactPage(){
+  layout('<div class="page-head"><div><span class="kicker">HELP & SUPPORT</span><h1>How can we help?</h1><p>Find the available project and university resources. No inactive contact form or made-up contact details.</p></div></div>'+
+    '<div class="contact-grid"><a class="contact-card" href="https://github.com/Dheerendra07/AKTU-Syllabus-Portal" target="_blank" rel="noopener noreferrer"><span class="quick-icon">'+icon("globe")+'</span><h3>Project source</h3><p>Browse the portal source, report a broken link or raise an issue on GitHub.</p></a>'+
+    '<a class="contact-card" href="https://aktu.ac.in" target="_blank" rel="noopener noreferrer"><span class="quick-icon">'+icon("campus")+'</span><h3>AKTU official website</h3><p>Visit the university website for official notices and current academic information.</p></a>'+
+    '<a class="contact-card" href="/subjects.html"><span class="quick-icon">'+icon("book")+'</span><h3>Study materials</h3><p>Browse subject pages and open the PDF files available in this portal.</p></a>'+
+    '<a class="contact-card" href="/pyqs.html"><span class="quick-icon">'+icon("file")+'</span><h3>Previous-year papers</h3><p>Search the available paper records by academic session and subject.</p></a></div>'+
+    '<div class="reader-note" style="margin-top:16px">This is an independent student resource index, not the university’s official help desk. Verify official schedules and notices with AKTU or your college.</div>',"contact/contact.html",false);
+}
+function bindCommon(){
+  const search=document.getElementById("subjectSearch");
+  if(search) search.addEventListener("input",()=>{
+    const value=search.value.trim().toLowerCase();let count=0;
+    document.querySelectorAll("#subjectGrid .subject-tile").forEach(el=>{
+      const visible=(el.dataset.search||"").includes(value);el.hidden=!visible;if(visible)count++;
+    });
+    const empty=document.getElementById("subjectEmpty");if(empty)empty.hidden=count!==0;
+  });
+  document.querySelectorAll("[data-session]").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll("[data-session]").forEach(b=>b.classList.toggle("active",b===btn));
+    const target=document.getElementById("pyqSubjects");if(target)target.innerHTML=pyqGroups(btn.dataset.session);
+  }));
+  document.querySelectorAll("[data-save-id]").forEach(btn=>btn.addEventListener("click",()=>{
+    const state=deskRead();const id=btn.dataset.saveId;
+    const index=state.saved.findIndex(item=>item.id===id);
+    if(index>=0){state.saved.splice(index,1);btn.classList.add("secondary");btn.innerHTML=icon("bookmark")+" Save to My Desk";}
+    else{state.saved.unshift({id,type:btn.dataset.saveType||"subject",title:btn.dataset.saveTitle,url:btn.dataset.saveUrl,meta:btn.dataset.saveMeta||"",savedAt:Date.now()});state.saved=state.saved.slice(0,100);btn.innerHTML=icon("bookmark")+" Saved";btn.classList.remove("secondary");}
+    deskWrite(state);
+  }));
+}
+function bindDesk(){
+  const form=document.getElementById("taskForm");
+  if(form)form.addEventListener("submit",e=>{
+    e.preventDefault();const title=document.getElementById("taskTitle").value.trim();if(!title)return;
+    const state=deskRead();state.tasks.unshift({id:"task-"+Date.now(),title,date:document.getElementById("taskDate").value,done:false});state.tasks=state.tasks.slice(0,50);deskWrite(state);savedPage();
+  });
+  document.querySelectorAll("[data-remove-saved]").forEach(btn=>btn.addEventListener("click",()=>{
+    const s=deskRead();s.saved=s.saved.filter(i=>i.id!==btn.dataset.removeSaved);deskWrite(s);savedPage();
+  }));
+  document.querySelectorAll("[data-task-toggle]").forEach(input=>input.addEventListener("change",()=>{
+    const s=deskRead();const t=s.tasks.find(t=>t.id===input.dataset.taskToggle);if(t)t.done=input.checked;deskWrite(s);savedPage();
+  }));
+  document.querySelectorAll("[data-task-delete]").forEach(btn=>btn.addEventListener("click",()=>{
+    const s=deskRead();s.tasks=s.tasks.filter(t=>t.id!==btn.dataset.taskDelete);deskWrite(s);savedPage();
+  }));
+}
+function trackRecent(item){
+  const state=deskRead();
+  state.recent=[{...item,savedAt:Date.now()},...state.recent.filter(i=>i.id!==item.id)].slice(0,12);
+  deskWrite(state);
+}
+function bindAuth(){
+  const loginTab=document.getElementById("loginTab"),signupTab=document.getElementById("signupTab");
+  const loginForm=document.getElementById("loginForm"),signupForm=document.getElementById("signupForm");
+  const message=document.getElementById("authMessage");
+  const showMode=mode=>{
+    const signup=mode==="signup";loginForm.hidden=signup;signupForm.hidden=!signup;
+    loginTab.classList.toggle("active",!signup);signupTab.classList.toggle("active",signup);message.textContent="";
+  };
+  loginTab.addEventListener("click",()=>showMode("login"));signupTab.addEventListener("click",()=>showMode("signup"));
+  const friendly=error=>{
+    const map={"auth/invalid-credential":"The email or password is incorrect.","auth/invalid-email":"Enter a valid email address.","auth/email-already-in-use":"An account already exists for this email.","auth/weak-password":"Choose a stronger password.","auth/too-many-requests":"Too many attempts. Try again later.","auth/network-request-failed":"A network issue prevented the request."};
+    return map[error.code]||"We could not complete that request. Please try again.";
+  };
+  loginForm.addEventListener("submit",async e=>{
+    e.preventDefault();const button=loginForm.querySelector("button[type=submit]");button.disabled=true;button.textContent="Signing in…";
+    try{
+      const [{auth},{signInWithEmailAndPassword}]=await Promise.all([import("./firebase.js"),import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js")]);
+      await signInWithEmailAndPassword(auth,document.getElementById("loginEmail").value.trim(),document.getElementById("loginPassword").value);
+      message.className="auth-message success";message.textContent="Signed in. Opening your study space…";location.href="/index.html";
+    }catch(err){message.textContent=friendly(err);button.disabled=false;button.textContent="Sign in";}
+  });
+  signupForm.addEventListener("submit",async e=>{
+    e.preventDefault();const name=document.getElementById("signupName").value.trim(),email=document.getElementById("signupEmail").value.trim(),password=document.getElementById("signupPassword").value,confirm=document.getElementById("confirmPassword").value;
+    if(name.length<2){message.textContent="Enter your full name.";return;}
+    if(!/^(?=.*[A-Z])(?=.*\d)(?=.*[@#$!]).{8,}$/.test(password)){message.textContent="Password must include 8 characters, an uppercase letter, a number and one of @ # $ !.";return;}
+    if(password!==confirm){message.textContent="The passwords do not match.";return;}
+    const button=signupForm.querySelector("button[type=submit]");button.disabled=true;button.textContent="Creating account…";
+    try{
+      const [{auth,db},fa,fs]=await Promise.all([import("./firebase.js"),import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"),import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js")]);
+      const credential=await fa.createUserWithEmailAndPassword(auth,email,password);
+      await fa.updateProfile(credential.user,{displayName:name});
+      await fs.setDoc(fs.doc(db,"users",credential.user.uid),{name,email,createdAt:fs.serverTimestamp()});
+      message.className="auth-message success";message.textContent="Account created. Opening your study space…";location.href="/index.html";
+    }catch(err){message.textContent=friendly(err);button.disabled=false;button.textContent="Create account";}
+  });
+  const signOutBtn=document.getElementById("signOutBtn");
+  initAccount(signOutBtn,message);
+}
+async function initAccount(signOutBtn,message){
+  try{
+    const [{auth},{onAuthStateChanged,signOut}]=await Promise.all([import("./firebase.js"),import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js")]);
+    onAuthStateChanged(auth,user=>{
+      const link=document.getElementById("headerAccount");
+      if(link&&user){link.href="/saved.html";link.textContent=user.displayName||"My account";}
+      if(signOutBtn){signOutBtn.hidden=!user;signOutBtn.onclick=async()=>{signOutBtn.disabled=true;try{await signOut(auth);message.textContent="Signed out.";signOutBtn.hidden=true;const l=document.getElementById("headerAccount");if(l){l.href="/login.html";l.textContent="Sign in";}}catch{message.textContent="Could not sign out. Try again.";signOutBtn.disabled=false;}};}
+    });
+  }catch(err){console.warn("Firebase account state is unavailable:",err);}
+}
+function route(){
+  if(pathname==="/"||pathname.endsWith("/index.html")){home();return;}
+  if(pathname.endsWith("/syllabus.html")){syllabusPage();return;}
+  if(pathname.endsWith("/subjects.html")){subjectDirectory();return;}
+  if(pathname.endsWith("/pyqs.html")){pyqPage();return;}
+  if(pathname.endsWith("/pyqs-results.html")){pyqResultsPage();return;}
+  if(pathname.endsWith("/semesters/pyqs-subject.html")){paperDetailPage();return;}
+  if(pathname.endsWith("/document.html")){documentPage();return;}
+  if(pathname.endsWith("/login.html")){loginPage();return;}
+  if(pathname.endsWith("/saved.html")){savedPage();return;}
+  if(pathname.endsWith("/contact/contact.html")){contactPage();return;}
+  if(pathname.includes("/subjects/")){subjectDetail();return;}
+  if(pathname.includes("/years/")){yearPage();return;}
+  if(pathname.includes("/semesters/")){semesterPage();return;}
+  home();
+}
+route();
+initAccount(null,null);
