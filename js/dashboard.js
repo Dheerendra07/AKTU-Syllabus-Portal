@@ -3,6 +3,7 @@ import { documents } from "./documents-data.js";
 const root = document.getElementById("academicSpaces");
 const query = document.getElementById("dashboardSearch");
 const colors = ["green","blue","orange","coral"];
+const yearPages = {"1":"first-year.html","2":"second-year.html","3":"third-year.html","4":"fourth-year.html"};
 const romans = {
   "I–II":["I","II"],
   "III–IV":["III","IV"],
@@ -29,6 +30,7 @@ function renderSpaces(searchValue = "") {
     const yearNumber = String(Number(doc.year)).padStart(2,"0");
     const documentUrl = "document.html?id=" + encodeURIComponent(doc.id);
     const session = safe(doc.session.replace("-","–"));
+    const yearPage = "years/" + (yearPages[doc.year] || "first-year.html");
     const level = safe(doc.level);
     const cover = safe(doc.shortTitle);
     const host = safe(doc.sourceHost);
@@ -41,8 +43,8 @@ function renderSpaces(searchValue = "") {
         '<span class="space-next-label">NEXT ACTION</span>' +
         '<span class="space-next-title">' + cover + '</span>' +
         '<div class="space-semester-actions">' +
-          '<a href="' + documentUrl + '">Semester ' + safe(romanA) + ' <svg><use href="#icon-arrow-up-right"></use></svg></a>' +
-          '<a href="' + documentUrl + '">Semester ' + safe(romanB) + ' <svg><use href="#icon-arrow-up-right"></use></svg></a>' +
+          '<a href="' + yearPage + '">Explore year <svg><use href="#icon-arrow-up-right"></use></svg></a>' +
+          '<a href="' + documentUrl + '">Source PDF <svg><use href="#icon-file"></use></svg></a>' +
         '</div>' +
         '<div class="space-card-foot"><svg><use href="#icon-file"></use></svg><span>' + host + '</span></div>' +
       '</div>' +
