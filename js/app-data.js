@@ -34,7 +34,7 @@ export const papers = [
   {subject:"Engineering Chemistry",year:"2024-2025",semester:"Even",examType:"Regular",pdf:"pdfs/pyqs/engineering-chemistry/Engineering_Chemistry_2024-25_Even_Regular.pdf"},
   {subject:"Engineering Chemistry",year:"2025-2026",semester:"Odd",examType:"Regular",pdf:"pdfs/pyqs/engineering-chemistry/Engineering_Chemistry_2025-26_Odd_Regular.pdf"},
   {subject:"Engineering Chemistry",year:"2025-2026",semester:"Even",examType:"Regular",pdf:"pdfs/pyqs/engineering-chemistry/Engineering_Chemistry_2025-26_Even_Regular.pdf"},
-  {subject:"Mathematics-I",year:"2024-2025",semester:"Odd",examType:"Regular",pdf:"pdfs/pyqs/engineering-mathematics-1/BAS103_Engineering_Mathematics-I_2024-25_Odd_Regular.pdf"},
+  {subject:"Mathematics-I",year:"2024-2025",semester:"Odd",examType:"Regular",pdf:"pdfs/pyqs/engineering-mathematics-1/BAS103_Engineering_Mathematics-I_2024-25_Odd_Regular.pd.pdf"},
   {subject:"Mathematics-I",year:"2024-2025",semester:"Even",examType:"Regular",pdf:"pdfs/pyqs/engineering-mathematics-1/BAS103_Engineering_Mathematics-I_2024-25_Even_Regular.pdf"},
   {subject:"Mathematics-I",year:"2025-2026",semester:"Odd",examType:"Regular",pdf:"pdfs/pyqs/engineering-mathematics-1/BAS103_Engineering_Mathematics-I_2025-26_Odd_Regular.pdf"},
   {subject:"Mathematics-I",year:"2025-2026",semester:"Even",examType:"Regular",pdf:"pdfs/pyqs/engineering-mathematics-1/BAS103_Engineering_Mathematics-I_2025-26_Even_Regular.pdf"},
