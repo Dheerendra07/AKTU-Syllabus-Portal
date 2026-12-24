@@ -18,7 +18,7 @@
   if (!document.querySelector('link[data-ios-refresh]')) {
     const visualLayer = document.createElement("link");
     visualLayer.rel = "stylesheet";
-    visualLayer.href = url("ios-refresh.css?v=20261224");
+    visualLayer.href = url("design-v3.css?v=20261224");
     visualLayer.dataset.iosRefresh = "true";
     document.head.append(visualLayer);
   }
