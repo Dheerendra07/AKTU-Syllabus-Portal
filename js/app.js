@@ -1,14 +1,16 @@
 import { subjects, papers, yearPages, documents } from "./app-data.js";
 
 const root = document.getElementById("app");
-const pathname = decodeURI(window.location.pathname || "/");
-const query = new URLSearchParams(window.location.search);
+let pathname = decodeURI(window.location.pathname || "/");
+let query = new URLSearchParams(window.location.search);
 const yearNames = {"1":"First year","2":"Second year","3":"Third year","4":"Fourth year"};
 const codes = {
   "Engineering Physics":"BAS101",
   "Mathematics-I":"BAS103",
   "Engineering Mathematics-I":"BAS103",
   "Fundamentals of Electrical Engineering":"BEE101",
+  "Programming for Problem Solving":"BCS101",
+  "Environment & Soft Skills":"BAS104 / BAS105",
   "Artificial Intelligence":"BCS701"
 };
 const icons = {
@@ -341,9 +343,15 @@ function bindAuth(){
   const message=document.getElementById("authMessage");
   const showMode=mode=>{
     const signup=mode==="signup";loginForm.hidden=signup;signupForm.hidden=!signup;
-    loginTab.classList.toggle("active",!signup);signupTab.classList.toggle("active",signup);message.textContent="";
+    if(loginTab)loginTab.classList.toggle("active",!signup);
+    if(signupTab)signupTab.classList.toggle("active",signup);
+    message.textContent="";
+    message.className="auth-message";
   };
-  loginTab.addEventListener("click",()=>showMode("login"));signupTab.addEventListener("click",()=>showMode("signup"));
+  if(loginTab)loginTab.addEventListener("click",()=>showMode("login"));
+  if(signupTab)signupTab.addEventListener("click",()=>showMode("signup"));
+  const accountMethod=document.getElementById("accountMethod");
+  if(accountMethod)accountMethod.addEventListener("click",()=>document.getElementById("loginEmail")?.focus());
   const friendly=error=>{
     const map={"auth/invalid-credential":"The email or password is incorrect.","auth/invalid-email":"Enter a valid email address.","auth/email-already-in-use":"An account already exists for this email.","auth/weak-password":"Choose a stronger password.","auth/too-many-requests":"Too many attempts. Try again later.","auth/network-request-failed":"A network issue prevented the request."};
     return map[error.code]||"We could not complete that request. Please try again.";
@@ -458,10 +466,11 @@ function campusImage(variant="hero"){
 function portalBrand(){
   return '<span class="portal-seal"><img src="/assets/aktu-portal-mark.png" alt="AKTU emblem" width="35" height="35"></span><span class="brand-copy"><strong>AKTU Syllabus Portal</strong><small>LEARN · PREPARE · EXCEL</small></span>';
 }
-function subjectRow(item,metaOverride=""){
+function subjectRow(item,metaOverride="",titleOverride=""){
   const meta=metaOverride||(item.code?item.code+" · ":"")+(item.category||"Academic reference");
-  return '<a class="academic-row" href="/'+esc(item.path)+'">'+
-    '<span class="row-icon">'+icon(subjectIcon(item))+'</span><span class="row-copy"><strong>'+esc(item.name)+'</strong><small>'+esc(meta)+'</small></span><span class="row-chevron">'+icon("right")+'</span></a>';
+  const title=titleOverride||item.name;
+  return '<a class="academic-row" href="/'+esc(item.path)+'" aria-label="Open '+esc(title)+'">'+
+    '<span class="row-icon">'+icon(subjectIcon(item))+'</span><span class="row-copy"><strong>'+esc(title)+'</strong><small>'+esc(meta)+'</small></span><span class="row-chevron">'+icon("right")+'</span></a>';
 }
 function namedAcademicRow(title,meta,href,glyph="calendar"){
   return '<a class="academic-row" href="'+esc(href)+'"><span class="row-icon">'+icon(glyph)+'</span><span class="row-copy"><strong>'+esc(title)+'</strong><small>'+esc(meta)+'</small></span><span class="row-chevron">'+icon("right")+'</span></a>';
@@ -502,11 +511,11 @@ function home(){
       '<div class="quick-grid">'+
         '<a class="quick-card" href="/syllabus.html"><span class="quick-icon">'+icon("book")+'</span><span><strong>Syllabus</strong><small>By year & semester</small></span></a>'+
         '<a class="quick-card" href="/pyqs.html"><span class="quick-icon">'+icon("file")+'</span><span><strong>PYQs</strong><small>Past papers</small></span></a>'+
-        '<a class="quick-card" href="/subjects.html"><span class="quick-icon">'+icon("grid")+'</span><span><strong>Subjects</strong><small>Course references</small></span></a>'+
+        '<a class="quick-card" href="/semesters/first-year-odd.html"><span class="quick-icon">'+icon("grid")+'</span><span><strong>Subjects</strong><small>Course references</small></span></a>'+
         '<a class="quick-card" href="/saved.html"><span class="quick-icon">'+icon("bookmark")+'</span><span><strong>My Desk</strong><small>Saved resources</small></span></a>'+
       '</div></section>'+
     '<section class="continue-section"><div class="section-heading compact"><h2>'+(recent?"Continue learning":"A place to begin")+'</h2><a class="section-link" href="/saved.html">My Desk '+icon("right")+'</a></div>'+
-      '<a class="continue-card" href="'+esc(continueHref)+'"><span class="continue-art">'+icon("brain")+'</span><span class="continue-copy"><small>'+(recent?"PICK UP WHERE YOU LEFT OFF":"START WITH A SUBJECT")+'</small><strong>'+esc(continueTitle)+'</strong><em>'+esc(continueMeta)+'</em></span><span class="continue-arrow">'+icon("right")+'</span></a></section>'+
+      '<a class="continue-card" href="'+esc(continueHref)+'"><span class="continue-art">'+icon("brain")+'</span><span class="continue-copy"><small>'+(recent?"PICK UP WHERE YOU LEFT OFF":"START WITH A SUBJECT")+'</small><strong>'+esc(continueTitle)+'</strong><em>'+esc(continueMeta)+'</em></span><span class="continue-arrow">'+icon("right")+'</span><span class="continue-progress"><span class="progress-track"><span class="progress-fill" style="width:0%"></span></span><small>Unit progress starts when you mark a unit complete.</small></span></a></section>'+
     '<section class="home-source-note"><span class="source-dot"></span><span>Independent student resource · Verify current schemes with your college.</span></section>'+
   '</div>';
   layout(body,"index.html",true);
@@ -541,15 +550,34 @@ function semesterPage(){
   const file=pathname.split("/").pop();
   const odd=file.includes("odd");
   const semesterRoman={"1":odd?"I":"II","2":odd?"III":"IV","3":odd?"V":"VI","4":odd?"VII":"VIII"}[y.year];
-  const actualSubjects=y.year==="4"&&odd?subjects.filter(s=>["Artificial Intelligence","Departmental Elective IV","Open Elective II"].includes(s.name)):[];
+  const firstYearCore=[
+    ["Engineering Mathematics-I","BAS103 · Engineering","Engineering Mathematics-I"],
+    ["Engineering Physics","BAS101 · Engineering","Engineering Physics"],
+    ["Engineering Chemistry","BAS102 · Engineering","Engineering Chemistry"],
+    ["Fundamentals of Electrical Engineering","BEE101 · Engineering","Basic Electrical Engineering"],
+    ["Programming for Problem Solving","BCS101 · Programming","Programming for Problem Solving"],
+    ["Environment & Soft Skills","BAS104 / BAS105 · Foundation","Environment & Soft Skills"]
+  ];
+  const finalYearCore=[
+    ["Artificial Intelligence","BCS701 · Core subject","Artificial Intelligence"],
+    ["Departmental Elective IV","Elective · Department choice","Departmental Elective IV"],
+    ["Open Elective II","Elective · Open choice","Open Elective II"]
+  ];
+  const specs=y.year==="1"&&odd?firstYearCore:y.year==="4"&&odd?finalYearCore:[];
+  const actualSubjects=specs.map(([name,meta,title])=>{
+    const item=subjects.find(s=>s.name===name);
+    return item?subjectRow(item,meta,title):"";
+  }).filter(Boolean);
+  const rows=actualSubjects.length?actualSubjects.join(""):'<div class="source-note"><span class="source-note-icon">'+icon("help")+'</span><div><strong>Subject-wise list not verified</strong><p>This semester does not yet have a verified subject-to-source mapping in the portal. Open the effective syllabus document before relying on a subject list.</p></div></div>';
   const campus=campusImage("wide");
-  const rows=actualSubjects.length?actualSubjects.map(s=>subjectRow(s)).join(""):'<div class="source-note"><span class="source-note-icon">'+icon("help")+'</span><p>The current source register does not verify a subject-by-subject breakdown for this semester. Open the year-level syllabus to check its scheme.</p></div>';
+  const doc=documents.find(d=>d.id===y.documentId);
+  const overview=actualSubjects.length?actualSubjects.length+" subjects":"Source document";
   layout(mobileTopBar("Semester "+semesterRoman,"/years/"+["first","second","third","fourth"][Number(y.year)-1]+"-year.html","/subjects.html")+
-    '<section class="semester-photo"><img src="'+campus+'" alt="AKTU campus building" loading="lazy"><div class="semester-photo-scrim"></div></section>'+
-    '<div class="semester-summary"><div><strong>'+esc(y.name)+' · '+esc(y.semLabel)+'</strong><small>Session '+esc(y.session)+' · '+(odd?"Odd":"Even")+' semester</small></div><span class="count-pill">'+(actualSubjects.length?actualSubjects.length+" listed":"Source")+'</span></div>'+
-    sectionTitle(actualSubjects.length?"Subjects":"Semester source","Only verified subject associations are listed.")+
+    '<section class="semester-photo"><img src="'+campus+'" alt="AKTU campus building" loading="lazy" decoding="async"><div class="semester-photo-scrim"></div></section>'+
+    '<div class="semester-summary"><div><strong>B.Tech · '+esc(y.name)+'</strong><small>Session '+esc(y.session)+' · '+(odd?"Odd":"Even")+' semester</small></div><span class="count-pill">'+overview+'</span></div>'+
+    sectionTitle(actualSubjects.length?"Subjects ("+actualSubjects.length+")":"Semester source","Only source-backed subject associations are listed.",actualSubjects.length?"/subjects.html":null,"View all")+
     '<div class="academic-list">'+rows+'</div>'+
-    '<article class="source-document source-document-featured"><span class="source-document-icon">'+icon("file")+'</span><span class="row-copy"><strong>'+esc(y.name)+' syllabus source</strong><small>Session '+esc(y.session)+' · Semesters '+esc(y.semLabel)+'</small></span><a class="row-chevron" href="/document.html?id='+encodeURIComponent(y.documentId)+'">'+icon("right")+'</a></article>',
+    '<a class="source-document source-document-featured" href="/document.html?id='+encodeURIComponent(y.documentId)+'"><span class="source-document-icon">'+icon("file")+'</span><span class="row-copy"><strong>'+esc(doc?doc.title:y.name+" syllabus source")+'</strong><small>Session '+esc(y.session)+' · Semesters '+esc(y.semLabel)+'</small></span><span class="row-chevron">'+icon("right")+'</span></a>',
     "syllabus.html",false);
 }
 function subjectDirectory(){
@@ -635,17 +663,20 @@ function loginPage(){
   const body='<section class="account-page"><a href="/index.html" class="account-brand"><img src="/assets/aktu-portal-crest.png" alt="AKTU emblem" width="66" height="66"></a>'+
     '<h1>AKTU Syllabus Portal</h1><span class="account-eyebrow">YOUR ACADEMIC COMPANION</span>'+
     '<div class="account-heading"><h2>Welcome back.</h2><p>Sign in to continue your journey.</p></div>'+
-    '<div class="auth-panel"><div class="segmented"><button class="active" id="loginTab" type="button">Sign in</button><button id="signupTab" type="button">Create account</button></div>'+
+    '<div class="auth-panel">'+
     '<form class="auth-form" id="loginForm"><label class="field">Email address<span class="input-wrap">'+icon("mail")+'<input class="input" id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com"></span></label>'+
     '<label class="field">Password<span class="input-wrap">'+icon("shield")+'<input class="input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></span></label>'+
     '<button class="forgot-link" id="forgotPassword" type="button">Forgot password?</button>'+
-    '<button class="btn full" type="submit">Sign in '+icon("right")+'</button></form>'+
-    '<div class="auth-divider"><span>OR CONTINUE WITH</span></div><button type="button" class="google-button" id="googleSignIn"><span class="google-g" aria-hidden="true">G</span> Continue with Google</button>'+
-    '<form class="auth-form" id="signupForm" hidden><label class="field">Full name<input class="input" id="signupName" autocomplete="name" required minlength="2" placeholder="Your name"></label>'+
+    '<button class="btn full auth-submit" type="submit">Sign in '+icon("right")+'</button></form>'+
+    '<div class="auth-divider"><span>OR CONTINUE WITH</span></div>'+
+    '<div class="auth-methods"><button type="button" class="google-button" id="googleSignIn"><span class="google-g" aria-hidden="true">G</span> Google</button><button type="button" class="google-button account-method" id="accountMethod">'+icon("person")+' Account</button></div>'+
+    '<p class="auth-switchline">New here? <button id="signupTab" type="button">Create an account</button></p>'+
+    '<form class="auth-form signup-form" id="signupForm" hidden><label class="field">Full name<input class="input" id="signupName" autocomplete="name" required minlength="2" placeholder="Your name"></label>'+
     '<label class="field">Email address<input class="input" id="signupEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>'+
     '<label class="field">Password<input class="input" id="signupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="Choose a password"></label>'+
     '<label class="field">Confirm password<input class="input" id="confirmPassword" type="password" autocomplete="new-password" required placeholder="Confirm password"></label>'+
-    '<span class="field-hint">At least 8 characters, an uppercase letter, a number and one of @ # $ !.</span><button class="btn full" type="submit">Create account '+icon("right")+'</button></form>'+
+    '<span class="field-hint">At least 8 characters, an uppercase letter, a number and one of @ # $ !.</span><button class="btn full" type="submit">Create account '+icon("right")+'</button>'+
+    '<button class="auth-back" id="loginTab" type="button">Back to sign in</button></form>'+
     '<p class="auth-message" id="authMessage" role="status" aria-live="polite"></p><button type="button" class="btn ghost full" id="signOutBtn" hidden>Sign out '+icon("logout")+'</button></div>'+
     '<p class="account-note">Public syllabus and paper references remain available without signing in.</p></section>';
   layout(body,"login.html",false);
@@ -730,4 +761,45 @@ function route(){
   if(pathname.includes("/semesters/")){semesterPage();return;}
   home();
 }
+function syncRouteState(){
+  pathname=decodeURI(window.location.pathname||"/");
+  query=new URLSearchParams(window.location.search);
+}
+function runRouteTransition(render){
+  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(document.startViewTransition&&!reduce){document.startViewTransition(render);return;}
+  render();
+}
+function navigateWithinPortal(url,replace=false){
+  const next=new URL(url,window.location.href);
+  if(next.origin!==window.location.origin)return;
+  const target=next.pathname+next.search+next.hash;
+  const current=window.location.pathname+window.location.search+window.location.hash;
+  if(target===current)return;
+  runRouteTransition(()=>{
+    window.history[replace?"replaceState":"pushState"](null,"",target);
+    syncRouteState();
+    route();
+    window.scrollTo(0,0);
+  });
+}
+document.addEventListener("click",event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const anchor=event.target.closest("a[href]");
+  if(!anchor||anchor.hasAttribute("download")||anchor.target==="_blank")return;
+  const href=anchor.getAttribute("href");
+  if(!href||href.startsWith("#")||href.startsWith("mailto:")||href.startsWith("tel:"))return;
+  const next=new URL(href,window.location.href);
+  if(next.origin!==window.location.origin)return;
+  if(next.pathname===window.location.pathname&&next.search===window.location.search&&next.hash)return;
+  event.preventDefault();
+  navigateWithinPortal(next.href);
+});
+window.addEventListener("popstate",()=>{
+  runRouteTransition(()=>{
+    syncRouteState();
+    route();
+    window.scrollTo(0,0);
+  });
+});
 route();
