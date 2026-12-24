@@ -4,24 +4,11 @@
   if (viewportMeta && !viewportMeta.content.includes("viewport-fit=cover")) {
     viewportMeta.content += ", viewport-fit=cover";
   }
-  const stylesheet = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(link => link.getAttribute("href")?.includes("style.css"));
-  if (stylesheet && !stylesheet.href.includes("v=premium20261214")) {
-    const href = stylesheet.getAttribute("href");
-    stylesheet.setAttribute("href", href + (href.includes("?") ? "&" : "?") + "v=premium20261214");
-  }
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const depth = Math.max(0, pathParts.length - 1);
   const base = "../".repeat(depth);
   const url = (path) => base + path;
 
-  // Shared visual layer: presentation-only; page data and interactions stay unchanged.
-  if (!document.querySelector('link[data-ios-refresh]')) {
-    const visualLayer = document.createElement("link");
-    visualLayer.rel = "stylesheet";
-    visualLayer.href = url("ios-refresh.css?v=20261224");
-    visualLayer.dataset.iosRefresh = "true";
-    document.head.append(visualLayer);
-  }
   const current = window.location.pathname.split("/").pop() || "index.html";
   const icons = {
     book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/>',
@@ -53,9 +40,12 @@
     document.body.prepend(defs);
   }
 
-  if (!document.querySelector(".site-header")) {
+  const legacyHeader = document.querySelector(".site-header:not([data-portal-shell-header])");
+  if (legacyHeader) legacyHeader.remove();
+  if (!document.querySelector("[data-portal-shell-header]")) {
     const header = document.createElement("header");
     header.className = "site-header";
+    header.dataset.portalShellHeader = "true";
     header.innerHTML = '<div class="container header-inner">' +
       '<a class="brand" href="' + url("index.html") + '" aria-label="AKTU Academic Index home"><span class="brand-symbol"><svg><use href="#icon-book"></use></svg></span><span class="brand-wordmark"><strong>AKTU <i>/</i> Academic Index</strong><small>B.TECH RESOURCE REGISTER</small></span></a>' +
       '<nav class="primary-nav" aria-label="Primary navigation">' +
@@ -92,9 +82,12 @@
     document.body.append(overlay);
   }
 
-  if (!document.querySelector(".site-footer")) {
+  const legacyFooter = document.querySelector(".site-footer:not([data-portal-shell-footer])");
+  if (legacyFooter) legacyFooter.remove();
+  if (!document.querySelector("[data-portal-shell-footer]")) {
     const footer = document.createElement("footer");
     footer.className = "site-footer";
+    footer.dataset.portalShellFooter = "true";
     footer.innerHTML = '<div class="container footer-top"><a class="footer-brand" href="' + url("index.html") + '">AKTU <span>/</span> Academic Index</a><p>Source-aware access to B.Tech academic references.</p><div><a href="' + url("syllabus.html") + '">Syllabus</a><a href="' + url("subjects.html") + '">Subjects</a><a href="' + url("pyqs.html") + '">Question papers</a><a href="' + url("saved.html") + '">My Study Desk</a><a href="https://aktu.ac.in" target="_blank" rel="noopener noreferrer">AKTU official site ↗</a></div></div><div class="container footer-bottom"><span>Academic documents remain the property of their respective issuers.</span><span>Independent student resource index</span></div>';
     document.body.append(footer);
   }
