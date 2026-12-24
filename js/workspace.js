@@ -50,7 +50,9 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[ch]));
 const icon = name => '<svg aria-hidden="true"><use href="#icon-' + name + '"></use></svg>';
-const rootUrl = path => path;
+const pathDepth = window.location.pathname.split("/").filter(Boolean).length - 1;
+const rootPrefix = "../".repeat(Math.max(0,pathDepth));
+const rootUrl = path => rootPrefix + path;
 
 function updateSavedBadge(count) {
   const badge = document.getElementById("savedTabCount");
@@ -312,7 +314,7 @@ function setupGlobalSearch() {
       results.innerHTML = '<p class="search-hint">No matching academic references. Try another course name or code.</p>';
       return;
     }
-    results.innerHTML = matches.map(item => '<a class="global-search-result" href="'+escapeHtml(item.url)+'"><span class="result-symbol">'+icon(item.type==="document"?"file":"book")+'</span><span class="result-copy"><strong>'+escapeHtml(item.title)+'</strong><small>'+escapeHtml(item.meta)+'</small></span>'+icon("arrowUp")+'</a>').join("");
+    results.innerHTML = matches.map(item => '<a class="global-search-result" href="'+escapeHtml(rootUrl(item.url))+'"><span class="result-symbol">'+icon(item.type==="document"?"file":"book")+'</span><span class="result-copy"><strong>'+escapeHtml(item.title)+'</strong><small>'+escapeHtml(item.meta)+'</small></span>'+icon("arrowUp")+'</a>').join("");
   }
 }
 
