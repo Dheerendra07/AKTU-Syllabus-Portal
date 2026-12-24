@@ -53,9 +53,12 @@
     document.body.prepend(defs);
   }
 
-  if (!document.querySelector(".site-header")) {
+  const legacyHeader = document.querySelector(".site-header:not([data-portal-shell-header])");
+  if (legacyHeader) legacyHeader.remove();
+  if (!document.querySelector("[data-portal-shell-header]")) {
     const header = document.createElement("header");
     header.className = "site-header";
+    header.dataset.portalShellHeader = "true";
     header.innerHTML = '<div class="container header-inner">' +
       '<a class="brand" href="' + url("index.html") + '" aria-label="AKTU Academic Index home"><span class="brand-symbol"><svg><use href="#icon-book"></use></svg></span><span class="brand-wordmark"><strong>AKTU <i>/</i> Academic Index</strong><small>B.TECH RESOURCE REGISTER</small></span></a>' +
       '<nav class="primary-nav" aria-label="Primary navigation">' +
@@ -92,9 +95,12 @@
     document.body.append(overlay);
   }
 
-  if (!document.querySelector(".site-footer")) {
+  const legacyFooter = document.querySelector(".site-footer:not([data-portal-shell-footer])");
+  if (legacyFooter) legacyFooter.remove();
+  if (!document.querySelector("[data-portal-shell-footer]")) {
     const footer = document.createElement("footer");
     footer.className = "site-footer";
+    footer.dataset.portalShellFooter = "true";
     footer.innerHTML = '<div class="container footer-top"><a class="footer-brand" href="' + url("index.html") + '">AKTU <span>/</span> Academic Index</a><p>Source-aware access to B.Tech academic references.</p><div><a href="' + url("syllabus.html") + '">Syllabus</a><a href="' + url("subjects.html") + '">Subjects</a><a href="' + url("pyqs.html") + '">Question papers</a><a href="' + url("saved.html") + '">My Study Desk</a><a href="https://aktu.ac.in" target="_blank" rel="noopener noreferrer">AKTU official site ↗</a></div></div><div class="container footer-bottom"><span>Academic documents remain the property of their respective issuers.</span><span>Independent student resource index</span></div>';
     document.body.append(footer);
   }
