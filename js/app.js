@@ -124,7 +124,7 @@ function legacy_home(){
       '<h1>Learn. Prepare.<br><em>Excel.</em></h1>'+
       '<p>Your academic space for syllabus references, subject materials and previous-year question papers.</p>'+
       '<div class="hero-actions"><a class="btn" href="/syllabus.html">Explore syllabus '+icon("right")+'</a><a class="btn secondary" href="/pyqs.html">Browse PYQs</a></div></div>'+
-      '<a class="photo-credit" href="https://newstrack.com/lead-story/aktu-teachers-will-become-ai-experts-in-collaboration-with-infosys-springboard-513236" target="_blank" rel="noopener noreferrer">Campus photo · Source ↗</a>'+
+      '<span class="photo-credit">AKTU campus</span>'+
     '</section>'+
     '<section class="quick-actions">'+
       '<a class="quick-action" href="/syllabus.html"><span class="quick-icon">'+icon("book")+'</span><span><strong>Syllabus</strong><small>Browse by year</small></span></a>'+
@@ -348,6 +348,42 @@ function bindAuth(){
     const map={"auth/invalid-credential":"The email or password is incorrect.","auth/invalid-email":"Enter a valid email address.","auth/email-already-in-use":"An account already exists for this email.","auth/weak-password":"Choose a stronger password.","auth/too-many-requests":"Too many attempts. Try again later.","auth/network-request-failed":"A network issue prevented the request."};
     return map[error.code]||"We could not complete that request. Please try again.";
   };
+  const forgotPassword=document.getElementById("forgotPassword");
+  const googleSignIn=document.getElementById("googleSignIn");
+  if(forgotPassword)forgotPassword.addEventListener("click",async()=>{
+    const email=document.getElementById("loginEmail").value.trim();
+    if(!email){message.textContent="Enter your email address first.";document.getElementById("loginEmail").focus();return;}
+    forgotPassword.disabled=true;
+    try{
+      const [{auth},{sendPasswordResetEmail}]=await Promise.all([
+        import("./firebase.js"),
+        import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js")
+      ]);
+      await sendPasswordResetEmail(auth,email);
+      message.className="auth-message success";
+      message.textContent="Password reset email sent. Check your inbox.";
+    }catch(err){message.textContent=friendly(err);}
+    finally{forgotPassword.disabled=false;}
+  });
+  if(googleSignIn)googleSignIn.addEventListener("click",async()=>{
+    googleSignIn.disabled=true;
+    googleSignIn.textContent="Connecting to Google…";
+    try{
+      const [{auth},fa]=await Promise.all([
+        import("./firebase.js"),
+        import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js")
+      ]);
+      const provider=new fa.GoogleAuthProvider();
+      await fa.signInWithPopup(auth,provider);
+      message.className="auth-message success";
+      message.textContent="Signed in. Opening your study space…";
+      location.href="/index.html";
+    }catch(err){
+      message.textContent=friendly(err);
+      googleSignIn.disabled=false;
+      googleSignIn.innerHTML='<span class="google-g" aria-hidden="true">G</span> Continue with Google';
+    }
+  });
   loginForm.addEventListener("submit",async e=>{
     e.preventDefault();const button=loginForm.querySelector("button[type=submit]");button.disabled=true;button.textContent="Signing in…";
     try{
@@ -407,11 +443,11 @@ function layout(content,active,wide,options={}){
     (hideNav?'':bottomNav(active));
   bindCommon();
 }
-function campusImage(){
-  return "https://static.newstrack.com/h-upload/2025/05/19/1874926-aktu-25978312.jpg";
+function campusImage(variant="hero"){
+  return variant==="wide"?"/assets/aktu-campus-wide.png":"/assets/aktu-campus-hero.png";
 }
 function portalBrand(){
-  return '<span class="portal-seal">'+seal()+'</span><span class="brand-copy"><strong>AKTU Syllabus Portal</strong><small>LEARN · PREPARE · EXCEL</small></span>';
+  return '<span class="portal-seal"><img src="/assets/aktu-portal-mark.png" alt="AKTU emblem" width="35" height="35"></span><span class="brand-copy"><strong>AKTU Syllabus Portal</strong><small>LEARN · PREPARE · EXCEL</small></span>';
 }
 function subjectRow(item,metaOverride=""){
   const meta=metaOverride||(item.code?item.code+" · ":"")+(item.category||"Academic reference");
@@ -470,7 +506,7 @@ function syllabusPage(){
   const selected=yearPages[0];
   const docs=documents.map(d=>'<article class="source-document"><span class="source-document-icon">'+icon("file")+'</span><span class="row-copy"><strong>'+esc(d.title)+'</strong><small>'+esc(d.level)+' · Session '+esc(d.session)+' · '+esc(d.sourceHost)+'</small></span><a class="row-chevron" href="/document.html?id='+encodeURIComponent(d.id)+'">'+icon("right")+'</a></article>').join("");
   layout(mobileTopBar("Syllabus", "/index.html", "/subjects.html")+
-    '<section class="syllabus-banner"><div class="banner-copy"><span class="banner-kicker">ACADEMIC LIBRARY</span><h2>Find the right<br>syllabus.</h2><p>B.Tech curriculum by year and session.</p><a href="/document.html?id='+encodeURIComponent(selected.documentId)+'" class="banner-link">View details '+icon("right")+'</a></div><div class="banner-books" aria-hidden="true"><span class="book book-back"></span><span class="book book-middle"></span><span class="book book-front"></span></div></section>'+
+    '<section class="syllabus-banner"><div class="banner-copy"><span class="banner-kicker">ACADEMIC LIBRARY</span><h2>Find the right<br>syllabus.</h2><p>B.Tech curriculum by year and session.</p><a href="/document.html?id='+encodeURIComponent(selected.documentId)+'" class="banner-link">View details '+icon("right")+'</a></div><img class="banner-books" src="/assets/syllabus-books-art.png" alt="" width="142" height="120" loading="lazy" decoding="async"></section>'+
     '<section class="screen-section"><div class="section-heading compact"><h2>Select academic year</h2></div>'+
       '<div class="year-chips">'+yearPages.map((y,i)=>'<button type="button" class="year-chip '+(i===0?'active':'')+'" data-year="'+esc(y.year)+'">'+["1st","2nd","3rd","4th"][i]+' Year</button>').join("")+'</div>'+
       '<div class="section-heading compact semester-heading"><h2>Semester</h2><a class="section-link" href="#source-register">Source docs '+icon("right")+'</a></div>'+
@@ -497,7 +533,7 @@ function semesterPage(){
   const odd=file.includes("odd");
   const semesterRoman={"1":odd?"I":"II","2":odd?"III":"IV","3":odd?"V":"VI","4":odd?"VII":"VIII"}[y.year];
   const actualSubjects=y.year==="4"&&odd?subjects.filter(s=>["Artificial Intelligence","Departmental Elective IV","Open Elective II"].includes(s.name)):[];
-  const campus=campusImage();
+  const campus=campusImage("wide");
   const rows=actualSubjects.length?actualSubjects.map(s=>subjectRow(s)).join(""):'<div class="source-note"><span class="source-note-icon">'+icon("help")+'</span><p>The current source register does not verify a subject-by-subject breakdown for this semester. Open the year-level syllabus to check its scheme.</p></div>';
   layout(mobileTopBar("Semester "+semesterRoman,"/years/"+["first","second","third","fourth"][Number(y.year)-1]+"-year.html","/subjects.html")+
     '<section class="semester-photo"><img src="'+campus+'" alt="AKTU campus building" loading="lazy"><div class="semester-photo-scrim"></div></section>'+
@@ -525,7 +561,7 @@ function subjectDetail(){
   const availability=item.note?'<div class="source-note"><span class="source-note-icon">'+icon("help")+'</span><p>'+esc(item.note)+'</p></div>':'';
   const tabs='<div class="subject-tabs" role="tablist"><button class="subject-tab active" type="button" data-subject-tab="study">Study material</button><button class="subject-tab" type="button" data-subject-tab="resources">Resources</button></div>';
   const body=mobileTopBar("Subject details","/subjects.html","/saved.html","bookmark")+
-    '<section class="spatial-hero"><div class="spatial-grid"></div><div class="spatial-orbit orbit-one"></div><div class="spatial-orbit orbit-two"></div><div class="spatial-cube"></div><div class="spatial-copy"><span class="banner-kicker">'+esc(item.code||item.category||"SUBJECT REFERENCE")+'</span><h2>'+esc(item.name)+'</h2><p>'+(item.code?esc(item.code)+" · ":"")+esc(item.category||"Academic subject")+'</p></div></section>'+
+    '<section class="spatial-hero"><img class="spatial-art-image" src="/assets/spatial-subject-art.png" alt="" width="353" height="192" decoding="async"><div class="spatial-copy"><span class="banner-kicker">'+esc(item.code||item.category||"SUBJECT REFERENCE")+'</span><h2>'+esc(item.name)+'</h2><p>'+(item.code?esc(item.code)+" · ":"")+esc(item.category||"Academic subject")+'</p></div></section>'+
     tabs+
     '<section class="tab-panel active" data-subject-panel="study">'+sectionTitle("Available study files","Files confirmed in the current repository.",null)+materialText+availability+'</section>'+
     '<section class="tab-panel" data-subject-panel="resources" hidden>'+sectionTitle("Course outline","Unit titles from the current subject reference.",null)+units+'</section>'+
@@ -547,7 +583,7 @@ function pyqPage(){
   const selected=query.get("year")||sessions[0];
   const valid=sessions.includes(selected)?selected:sessions[0];
   layout(mobileTopBar("Previous year papers","/index.html","/subjects.html")+
-    '<section class="pyq-banner"><div class="pyq-art" aria-hidden="true"><span class="paper-sheet sheet-back"></span><span class="paper-sheet sheet-front"></span><span class="pdf-stamp">'+icon("pdf")+'</span></div><div class="pyq-banner-copy"><span class="banner-kicker">QUESTION PAPER LIBRARY</span><h2>AKTU question<br>papers</h2><p>Past papers. Better preparation.</p></div></section>'+
+    '<section class="pyq-banner"><img class="pyq-art" src="/assets/question-paper-art.png" alt="" width="353" height="150" decoding="async"><div class="pyq-banner-copy"><span class="banner-kicker">QUESTION PAPER LIBRARY</span><h2>AKTU question<br>papers</h2><p>Past papers. Better preparation.</p></div></section>'+
     '<section class="screen-section"><div class="section-heading compact"><h2>Select academic session</h2></div>'+
     '<div class="year-chips session-chips">'+sessions.map(s=>'<button type="button" class="year-chip '+(s===valid?'active':'')+'" data-session="'+esc(s)+'">'+esc(s.slice(0,4)+"–"+s.slice(5))+'</button>').join("")+'</div>'+
     '<div class="section-heading compact"><h2>Available subjects</h2><span class="tiny-count">'+papers.filter(p=>p.year===valid).length+' paper files</span></div>'+
@@ -587,13 +623,15 @@ function documentPage(){
     "syllabus.html",false);
 }
 function loginPage(){
-  const body='<section class="account-page"><a href="/index.html" class="account-brand">'+seal()+'</a>'+
+  const body='<section class="account-page"><a href="/index.html" class="account-brand"><img src="/assets/aktu-portal-crest.png" alt="AKTU emblem" width="66" height="66"></a>'+
     '<h1>AKTU Syllabus Portal</h1><span class="account-eyebrow">YOUR ACADEMIC COMPANION</span>'+
     '<div class="account-heading"><h2>Welcome back.</h2><p>Sign in to continue your journey.</p></div>'+
     '<div class="auth-panel"><div class="segmented"><button class="active" id="loginTab" type="button">Sign in</button><button id="signupTab" type="button">Create account</button></div>'+
     '<form class="auth-form" id="loginForm"><label class="field">Email address<span class="input-wrap">'+icon("mail")+'<input class="input" id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com"></span></label>'+
     '<label class="field">Password<span class="input-wrap">'+icon("shield")+'<input class="input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></span></label>'+
+    '<button class="forgot-link" id="forgotPassword" type="button">Forgot password?</button>'+
     '<button class="btn full" type="submit">Sign in '+icon("right")+'</button></form>'+
+    '<div class="auth-divider"><span>OR CONTINUE WITH</span></div><button type="button" class="google-button" id="googleSignIn"><span class="google-g" aria-hidden="true">G</span> Continue with Google</button>'+
     '<form class="auth-form" id="signupForm" hidden><label class="field">Full name<input class="input" id="signupName" autocomplete="name" required minlength="2" placeholder="Your name"></label>'+
     '<label class="field">Email address<input class="input" id="signupEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>'+
     '<label class="field">Password<input class="input" id="signupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="Choose a password"></label>'+
@@ -601,7 +639,7 @@ function loginPage(){
     '<span class="field-hint">At least 8 characters, an uppercase letter, a number and one of @ # $ !.</span><button class="btn full" type="submit">Create account '+icon("right")+'</button></form>'+
     '<p class="auth-message" id="authMessage" role="status" aria-live="polite"></p><button type="button" class="btn ghost full" id="signOutBtn" hidden>Sign out '+icon("logout")+'</button></div>'+
     '<p class="account-note">Public syllabus and paper references remain available without signing in.</p></section>';
-  layout(body,"login.html",false,{hideNav:true});
+  layout(body,"login.html",false);
   bindAuth();
 }
 function savedPage(){
@@ -629,7 +667,7 @@ function contactPage(){
     ["file","Previous-year papers","Find papers by session and subject.","/pyqs.html"]
   ];
   layout(mobileTopBar("Help & support","/index.html")+
-    '<div class="support-illustration"><span class="support-orbit"></span><span class="support-headset">'+icon("headphones")+'</span><span class="support-bubble">'+icon("mail")+'</span></div>'+
+    '<div class="support-illustration"><img src="/assets/help-illustration.png" alt="" width="323" height="184" loading="lazy" decoding="async"></div>'+
     '<div class="support-heading"><h2>How can we help?</h2><p>Find the right place to get help with the portal.</p></div>'+
     '<section class="screen-section"><div class="section-heading compact"><h2>Useful links</h2></div>'+
     '<div class="support-links">'+linkRows.map((r,i)=>'<a class="support-row" href="'+r[3]+'" '+(r[3].startsWith("http")?'target="_blank" rel="noopener noreferrer"':'')+'><span class="row-icon">'+icon(r[0])+'</span><span class="row-copy"><strong>'+esc(r[1])+'</strong><small>'+esc(r[2])+'</small></span><span class="row-chevron">'+icon("right")+'</span></a>').join("")+'</div></section>'+
@@ -684,4 +722,3 @@ function route(){
   home();
 }
 route();
-initAccount(null,null);

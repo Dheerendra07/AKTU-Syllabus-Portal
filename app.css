@@ -323,3 +323,35 @@ svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-wi
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Figma source assets: exact local exports. */
+.portal-seal{width:35px;height:35px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.portal-seal .seal{display:none}
+.portal-seal img{display:block;width:35px;height:35px;object-fit:contain}
+.account-brand{border:0;background:transparent;box-shadow:none}
+.account-brand .seal{display:none}
+.account-brand img{display:block;width:66px;height:66px;object-fit:contain}
+.banner-books{position:absolute;z-index:1;right:10px;bottom:10px;width:142px;height:120px;object-fit:contain;opacity:1;filter:none}
+.spatial-hero{position:relative;isolation:isolate;display:flex;min-height:192px;overflow:hidden;align-items:flex-end;padding:0;border-radius:22px;background:#49365a;color:#fff;box-shadow:var(--shadow)}
+.spatial-art-image{position:absolute;z-index:-1;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.spatial-copy{position:relative;z-index:1;display:flex;max-width:none;width:100%;min-height:192px;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:16px 18px}
+.spatial-copy .banner-kicker{position:absolute;top:16px;left:18px}
+.spatial-copy h2{max-width:260px;margin:0 0 7px;font:800 22px/1.08 Manrope,Inter,sans-serif;letter-spacing:-.045em}
+.spatial-copy p{margin:0;color:rgba(255,249,253,.85);font-size:8px}
+.spatial-grid,.spatial-orbit,.spatial-cube{display:none}
+.pyq-banner{position:relative;isolation:isolate;min-height:150px;padding:0;overflow:hidden;background:#edcddd}
+.pyq-art{position:absolute;z-index:-1;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.pyq-banner-copy{position:relative;z-index:1;max-width:58%;padding:16px 0 16px 18px}
+.pyq-banner-copy .banner-kicker{color:#7b557f}
+.pyq-banner-copy h2{color:#35283f}
+.pyq-banner-copy p{color:#533d5b}
+.support-illustration{display:grid;min-height:184px;height:auto;place-items:center;overflow:hidden;margin:0;background:transparent;border-radius:0}
+.support-illustration img{display:block;width:min(100%,323px);height:auto;max-height:184px;object-fit:contain}
+.support-orbit,.support-headset,.support-bubble{display:none}
+.forgot-link{justify-self:end;padding:2px 0;border:0;background:transparent;color:var(--wine);font-size:9px;font-weight:700}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:var(--muted-2);font-size:7px;font-weight:800;letter-spacing:.1em}
+.auth-divider:before,.auth-divider:after{height:1px;flex:1;background:var(--line);content:""}
+.google-button{display:flex;width:100%;min-height:44px;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);font-size:10px;font-weight:700}
+.google-button:disabled,.forgot-link:disabled{opacity:.6;cursor:wait}
+.google-g{display:grid;width:21px;height:21px;place-items:center;border-radius:50%;background:#fff;color:#4285f4;font:800 15px Arial,sans-serif}
+@media(max-width:360px){.pyq-banner-copy{max-width:62%}.spatial-copy h2{font-size:20px}}
