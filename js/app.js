@@ -267,8 +267,8 @@ function legacy_loginPage(){
 function deskRead(){
   try{
     const s=JSON.parse(localStorage.getItem("aktu:study-desk:v1")||"{}");
-    return {saved:Array.isArray(s.saved)?s.saved:[],recent:Array.isArray(s.recent)?s.recent:[],tasks:Array.isArray(s.tasks)?s.tasks:[]};
-  }catch{return {saved:[],recent:[],tasks:[]};}
+    return {saved:Array.isArray(s.saved)?s.saved:[],recent:Array.isArray(s.recent)?s.recent:[],tasks:Array.isArray(s.tasks)?s.tasks:[],progress:s.progress&&typeof s.progress==="object"?s.progress:{}};
+  }catch{return {saved:[],recent:[],tasks:[],progress:{}};}
 }
 function deskWrite(s){try{localStorage.setItem("aktu:study-desk:v1",JSON.stringify(s));return true;}catch{return false;}}
 function deskItem(item,remove){
@@ -307,6 +307,21 @@ function legacy_bindCommon(){
   document.querySelectorAll("[data-session]").forEach(btn=>btn.addEventListener("click",()=>{
     document.querySelectorAll("[data-session]").forEach(b=>b.classList.toggle("active",b===btn));
     const target=document.getElementById("pyqSubjects");if(target)target.innerHTML=pyqGroups(btn.dataset.session);
+  }));
+  document.querySelectorAll("[data-unit-toggle]").forEach(btn=>btn.addEventListener("click",()=>{
+    const state=deskRead();
+    const path=btn.dataset.unitToggle;
+    const index=Number(btn.dataset.unitIndex);
+    const completed=new Set(state.progress[path]||[]);
+    if(completed.has(index))completed.delete(index);else completed.add(index);
+    state.progress[path]=Array.from(completed).sort((a,b)=>a-b);
+    deskWrite(state);
+    const done=completed.has(index);
+    btn.setAttribute("aria-pressed",done?"true":"false");
+    btn.classList.toggle("done",done);
+    btn.innerHTML=icon(done?"check":"plus")+'<span>'+(done?"Completed":"Mark complete")+'</span>';
+    const row=btn.closest(".unit-item");
+    if(row)row.classList.toggle("is-complete",done);
   }));
   document.querySelectorAll("[data-save-id]").forEach(btn=>btn.addEventListener("click",()=>{
     const state=deskRead();const id=btn.dataset.saveId;
@@ -492,9 +507,13 @@ function home(){
   const state=deskRead();
   const recent=state.recent[0];
   const fallback=subjects.find(s=>s.name==="Artificial Intelligence")||subjects[0];
-  const continueTitle=recent?.title||"Artificial Intelligence";
-  const continueMeta=recent?.meta||"5-unit outline · 2 study files";
   const continueHref=recent?.url?"/"+recent.url:"/"+fallback.path;
+  const continueSubject=subjects.find(s=>s.path===(recent?.url||""))||fallback;
+  const continueTitle=recent?.title||continueSubject.name;
+  const totalUnits=continueSubject.units?.length||0;
+  const completedUnits=(state.progress[continueSubject.path]||[]).length;
+  const progressPercent=totalUnits?Math.round(completedUnits/totalUnits*100):0;
+  const continueMeta=recent?.meta||totalUnits+"-unit course outline";
   const campus=campusImage();
   const body='<div class="home-page">'+
     '<div class="home-brandbar"><a class="brand" href="/index.html">'+portalBrand()+'</a><a class="brand-notice" href="/contact/contact.html" aria-label="Help and support">'+icon("bell")+'</a></div>'+
@@ -515,7 +534,7 @@ function home(){
         '<a class="quick-card" href="/saved.html"><span class="quick-icon">'+icon("bookmark")+'</span><span><strong>My Desk</strong><small>Saved resources</small></span></a>'+
       '</div></section>'+
     '<section class="continue-section"><div class="section-heading compact"><h2>'+(recent?"Continue learning":"A place to begin")+'</h2><a class="section-link" href="/saved.html">My Desk '+icon("right")+'</a></div>'+
-      '<a class="continue-card" href="'+esc(continueHref)+'"><span class="continue-art">'+icon("brain")+'</span><span class="continue-copy"><small>'+(recent?"PICK UP WHERE YOU LEFT OFF":"START WITH A SUBJECT")+'</small><strong>'+esc(continueTitle)+'</strong><em>'+esc(continueMeta)+'</em></span><span class="continue-arrow">'+icon("right")+'</span><span class="continue-progress"><span class="progress-track"><span class="progress-fill" style="width:0%"></span></span><small>Unit progress starts when you mark a unit complete.</small></span></a></section>'+
+      '<a class="continue-card" href="'+esc(continueHref)+'"><span class="continue-art">'+icon("brain")+'</span><span class="continue-copy"><small>'+(recent?"PICK UP WHERE YOU LEFT OFF":"START WITH A SUBJECT")+'</small><strong>'+esc(continueTitle)+'</strong><em>'+esc(continueMeta)+'</em></span><span class="continue-arrow">'+icon("right")+'</span><span class="continue-progress"><span class="progress-track"><span class="progress-fill" style="width:'+progressPercent+'%"></span></span><small>'+completedUnits+' of '+totalUnits+' units completed</small></span></a></section>'+
     '<section class="home-source-note"><span class="source-dot"></span><span>Independent student resource · Verify current schemes with your college.</span></section>'+
   '</div>';
   layout(body,"index.html",true);
@@ -593,7 +612,8 @@ function subjectDetail(){
   if(!item){layout(mobileTopBar("Subject","/subjects.html")+'<div class="empty">Subject page not found.</div>',"subjects.html",false);return;}
   trackRecent({id:"subject:"+item.path,type:"subject",title:item.name,url:item.path,meta:item.category||"Subject reference"});
   const mats=(item.materials||[]).map(m=>pdfResourceRow(m.title,"PDF · Available in this portal",m.path)).join("");
-  const units=item.units&&item.units.length?'<div class="unit-list">'+item.units.map((u,i)=>'<div class="unit-item"><strong>Unit '+(i+1)+' · '+esc(u)+'</strong><small>Course outline</small></div>').join("")+'</div>':'<div class="empty">No unit outline is currently listed for this subject.</div>';
+  const completed=new Set(deskRead().progress[item.path]||[]);
+  const units=item.units&&item.units.length?'<div class="unit-list">'+item.units.map((u,i)=>'<div class="unit-item '+(completed.has(i)?"is-complete":"")+'"><span><strong>Unit '+(i+1)+' · '+esc(u)+'</strong><small>Course outline</small></span><button type="button" class="unit-toggle '+(completed.has(i)?"done":"")+'" data-unit-toggle="'+esc(item.path)+'" data-unit-index="'+i+'" aria-pressed="'+(completed.has(i)?"true":"false")+'">'+icon(completed.has(i)?"check":"plus")+'<span>'+(completed.has(i)?"Completed":"Mark complete")+'</span></button></div>').join("")+'</div>':'<div class="empty">No unit outline is currently listed for this subject.</div>';
   const materialText=mats?'<div class="pdf-list">'+mats+'</div>':'<div class="empty">No verified study-material PDF is currently available for this subject in the repository.</div>';
   const availability=item.note?'<div class="source-note"><span class="source-note-icon">'+icon("help")+'</span><p>'+esc(item.note)+'</p></div>':'';
   const tabs='<div class="subject-tabs" role="tablist"><button class="subject-tab active" type="button" data-subject-tab="study">Study material</button><button class="subject-tab" type="button" data-subject-tab="resources">Resources</button></div>';

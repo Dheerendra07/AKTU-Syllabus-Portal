@@ -584,3 +584,12 @@ body{overflow-x:hidden}
 @keyframes viewEnter{from{opacity:0;transform:translateY(10px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
 ::view-transition-old(root){animation:viewExit .36s var(--motion-enter) both}
 ::view-transition-new(root){animation:viewEnter .36s var(--motion-enter) both}
+
+.unit-item{display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background .2s,border-color .2s}
+.unit-item>span{display:grid;gap:4px;min-width:0}
+.unit-item.is-complete{border-color:#c6ded7;background:#f5faf8}
+.unit-toggle{display:inline-flex;flex:none;min-height:30px;align-items:center;gap:5px;padding:0 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:8px;font-weight:700;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.unit-toggle svg{width:13px;height:13px}
+.unit-toggle:active{transform:scale(.96)}
+.unit-toggle.done{border-color:#b7d5ca;background:#e6f2ed;color:#2f6957}
+@media(min-width:900px){.unit-toggle{min-height:34px;font-size:9px;padding:0 10px}}
