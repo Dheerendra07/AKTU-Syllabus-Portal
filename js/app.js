@@ -115,7 +115,7 @@ function legacy_sectionTitle(title,subtitle,href,label){
 }
 function legacy_home(){
   const featured=subjects.filter(s=>["Artificial Intelligence","Cloud Computing","Engineering Mathematics-I","Engineering Physics","Engineering Chemistry","Fundamentals of Electrical Engineering"].includes(s.name));
-  const campus="https://static.newstrack.com/h-upload/2025/05/19/1874926-aktu-25978312.jpg";
+  const campus="/assets/aktu-campus-hero.png";
   let body='<div class="home-page">'+
     '<section class="home-hero">'+
       '<img class="home-hero-image" src="'+campus+'" alt="AKTU main campus building in Lucknow" fetchpriority="high">'+
@@ -369,12 +369,21 @@ function bindAuth(){
     googleSignIn.disabled=true;
     googleSignIn.textContent="Connecting to Google…";
     try{
-      const [{auth},fa]=await Promise.all([
+      const [{auth,db},fa,fs]=await Promise.all([
         import("./firebase.js"),
-        import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js")
+        import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js")
       ]);
       const provider=new fa.GoogleAuthProvider();
-      await fa.signInWithPopup(auth,provider);
+      const credential=await fa.signInWithPopup(auth,provider);
+      const user=credential.user;
+      await fs.setDoc(fs.doc(db,"users",user.uid),{
+        name:user.displayName||"",
+        email:user.email||"",
+        photoURL:user.photoURL||"",
+        authProvider:"google",
+        lastLoginAt:fs.serverTimestamp()
+      },{merge:true});
       message.className="auth-message success";
       message.textContent="Signed in. Opening your study space…";
       location.href="/index.html";
@@ -487,7 +496,7 @@ function home(){
       '<h1>Learn. Prepare.<br><em>Excel.</em></h1>'+
       '<p>Syllabus, subject materials and previous-year papers — together.</p>'+
       '<a class="hero-cta" href="/syllabus.html">Explore syllabus '+icon("right")+'</a></div>'+
-      '<a class="photo-credit" href="https://newstrack.com/lead-story/aktu-teachers-will-become-ai-experts-in-collaboration-with-infosys-springboard-513236" target="_blank" rel="noopener noreferrer">Campus photo · Source ↗</a>'+
+      '<span class="photo-credit">AKTU campus</span>'+
     '</section>'+
     '<section class="quick-section"><div class="section-heading compact"><h2>Quick access</h2><a class="section-link" href="/subjects.html">View all '+icon("right")+'</a></div>'+
       '<div class="quick-grid">'+
