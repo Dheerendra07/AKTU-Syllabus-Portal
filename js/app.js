@@ -59,7 +59,7 @@ function subjectIcon(item){
   if(t.includes("elective")) return "grid";
   return "book";
 }
-function header(active){
+function legacy_header(active){
   const links=[
     ["index.html","Home","home"],
     ["syllabus.html","Syllabus","book"],
@@ -74,7 +74,7 @@ function header(active){
     '<div class="header-actions"><a class="btn secondary" href="/contact/contact.html">Help & support</a><a class="btn" id="headerAccount" href="/login.html">'+icon("person")+' Sign in</a></div>'+
     '</div></header>';
 }
-function bottomNav(active){
+function legacy_bottomNav(active){
   const items=[
     ["index.html","Home","home"],
     ["syllabus.html","Syllabus","book"],
@@ -86,7 +86,7 @@ function bottomNav(active){
     '<a class="tab '+((active===item[0]||(item[0]==="login.html"&&active==="saved.html"))?'active':'')+'" href="/'+item[0]+'">'+icon(item[2])+'<span>'+item[1]+'</span></a>'
   ).join("")+'</nav></div>';
 }
-function layout(content,active,wide){
+function legacy_layout(content,active,wide){
   root.innerHTML=header(active)+'<main class="page '+(wide?'wide':'')+'">'+content+'</main>'+ '<footer class="app-footer"><span>AKTU Syllabus Portal · Independent student resource index</span><span><a href="/contact/contact.html">Help &amp; support</a><a href="https://aktu.ac.in" target="_blank" rel="noopener noreferrer">AKTU official website ↗</a></span></footer>'+bottomNav(active);
   bindCommon();
 }
@@ -110,10 +110,10 @@ function yearCard(y){
     '<span class="year-icon">'+icon("calendar")+'</span><span><strong>'+esc(y.name)+'</strong><small>Session '+esc(y.session)+' · Semesters '+esc(y.semLabel)+'</small></span>'+
     '<span class="chevron">'+icon("right")+'</span></a>';
 }
-function sectionTitle(title,subtitle,href,label){
+function legacy_sectionTitle(title,subtitle,href,label){
   return '<div class="section-heading"><div><h2>'+title+'</h2>'+(subtitle?'<p>'+subtitle+'</p>':'')+'</div>'+(href?'<a class="section-link" href="'+href+'">'+(label||"View all")+' '+icon("right")+'</a>':'')+'</div>';
 }
-function home(){
+function legacy_home(){
   const featured=subjects.filter(s=>["Artificial Intelligence","Cloud Computing","Engineering Mathematics-I","Engineering Physics","Engineering Chemistry","Fundamentals of Electrical Engineering"].includes(s.name));
   const campus="https://static.newstrack.com/h-upload/2025/05/19/1874926-aktu-25978312.jpg";
   let body='<div class="home-page">'+
@@ -143,7 +143,7 @@ function home(){
     '</div>';
   layout(body,"index.html",true);
 }
-function syllabusPage(){
+function legacy_syllabusPage(){
   const docs=documents.map(d=>'<article class="document-card"><div><h3>'+esc(d.title)+'</h3><p>'+esc(d.coverage)+'</p><div class="document-meta"><span class="badge">'+esc(d.level)+'</span><span class="badge">Session '+esc(d.session)+'</span><span class="badge">Semesters '+esc(d.semesters)+'</span></div><p>'+esc(d.sourceNote)+'</p></div><div class="document-actions"><a class="btn" href="/document.html?id='+encodeURIComponent(d.id)+'">View document '+icon("right")+'</a></div></article>').join("");
   layout('<div class="page-head"><div><span class="kicker">ACADEMIC LIBRARY</span><h1>Syllabus</h1><p>Choose your academic year, then open the syllabus source currently listed for that year and branch coverage.</p></div></div>'+
     '<div class="feature-banner"><div class="banner-copy"><span class="kicker">B.TECH CURRICULUM</span><h2>Find the right syllabus for your batch.</h2><p>Check the effective session and branch coverage before using a source document.</p></div></div>'+
@@ -153,7 +153,7 @@ function syllabusPage(){
     '<div class="stack">'+docs+'</div>'+
     '<div class="reader-note">'+icon("shield")+' The portal organises access to AKTU-branded source documents. It does not issue university documents or claim to be the official university website.</div>',"syllabus.html",false);
 }
-function yearPage(){
+function legacy_yearPage(){
   const y=yearPages.find(item=>pathname.includes(["first","second","third","fourth"][Number(item.year)-1]+"-year"))||yearPages[0];
   const doc=documents.find(d=>d.id===y.documentId);
   const semesterNames=y.semLabel.split(" – ");
@@ -166,7 +166,7 @@ function yearPage(){
     (doc?'<div class="document-card" style="margin-top:16px"><div><h3>'+esc(doc.title)+'</h3><p>'+esc(doc.sourceHost)+' · '+esc(doc.sourceType)+'</p></div><a class="btn" href="/document.html?id='+encodeURIComponent(doc.id)+'">Open syllabus '+icon("right")+'</a></div>':''),
     "syllabus.html",false);
 }
-function semesterPage(){
+function legacy_semesterPage(){
   const y=yearByPath(pathname);
   if(!y){layout('<div class="empty">Semester details are not available for this route.</div>',"syllabus.html",false);return;}
   const file=pathname.split("/").pop();
@@ -182,13 +182,13 @@ function semesterPage(){
     '<div class="document-card" style="margin-top:17px"><div><h3>'+esc(y.name)+' syllabus source</h3><p>Session '+esc(y.session)+' · Semesters '+esc(y.semLabel)+'</p></div><a class="btn" href="/document.html?id='+encodeURIComponent(y.documentId)+'">Open PDF '+icon("right")+'</a></div>'+
     '<div style="margin-top:16px"><a class="section-link" href="/years/'+["first","second","third","fourth"][Number(y.year)-1]+'-year.html">'+icon("right")+' Back to '+esc(y.name)+'</a></div>',"syllabus.html",false);
 }
-function subjectDirectory(){
+function legacy_subjectDirectory(){
   const cards=subjects.map(subjectCard).join("");
   layout('<div class="page-head"><div><span class="kicker">SUBJECT DIRECTORY</span><h1>Subjects</h1><p>Explore the project-maintained subject pages. Course outlines and downloadable files are shown only where they exist in the current source.</p></div></div>'+
     '<div class="filter-row"><label class="search-box">'+icon("search")+'<input id="subjectSearch" type="search" placeholder="Search subjects or course codes" autocomplete="off"></label><span class="badge">19 subject pages</span></div>'+
     '<div id="subjectGrid" class="subject-grid stagger">'+cards+'</div><div id="subjectEmpty" class="empty" hidden>No subject pages match this search.</div>',"subjects.html",false);
 }
-function subjectDetail(){
+function legacy_subjectDetail(){
   const item=subjects.find(s=>"/"+s.path===pathname);
   if(!item){layout('<div class="empty">Subject page not found.</div>',"subjects.html",false);return;}
   trackRecent({id:"subject:"+item.path,type:"subject",title:item.name,url:item.path,meta:item.category||"Subject reference"});
@@ -206,7 +206,7 @@ function pyqLink(paper,year,subject){
   const code=codes[subject]||"";
   return "/semesters/pyqs-subject.html?year="+encodeURIComponent(year)+"&subject="+encodeURIComponent(subject)+"&code="+encodeURIComponent(code);
 }
-function pyqGroups(year){
+function legacy_pyqGroups(year){
   const filtered=papers.filter(p=>p.year===year);
   const names=[...new Set(filtered.map(p=>p.subject))];
   return names.map(name=>{
@@ -215,7 +215,7 @@ function pyqGroups(year){
     return '<a class="list-row" href="'+pyqLink(list[0],year,name)+'"><span class="list-icon">'+icon("bookOpen")+'</span><span><strong>'+esc(name)+'</strong><small>'+list.length+' paper file'+(list.length===1?"":"s")+' · '+esc(semesters)+'</small></span><span class="row-end">'+icon("right")+'</span></a>';
   }).join("");
 }
-function pyqPage(){
+function legacy_pyqPage(){
   const sessions=[...new Set(papers.map(p=>p.year))].sort().reverse();
   const selected=query.get("year")||sessions[0];
   const valid=sessions.includes(selected)?selected:sessions[0];
@@ -225,13 +225,13 @@ function pyqPage(){
     '<div class="year-switch">'+sessions.map(s=>'<button class="year-pill '+(s===valid?'active':'')+'" data-session="'+s+'">'+esc(s.replace("-","–"))+'</button>').join("")+'</div>'+
     '<div id="pyqSubjects" class="list stagger">'+pyqGroups(valid)+'</div>',"pyqs.html",false);
 }
-function pyqResultsPage(){
+function legacy_pyqResultsPage(){
   const year=query.get("year")||"2025-2026";
   const valid=papers.some(p=>p.year===year)?year:[...new Set(papers.map(p=>p.year))].sort().reverse()[0];
   layout('<div class="page-head"><div><span class="kicker">QUESTION PAPER LIBRARY</span><h1>Subjects</h1><p>Available paper files for session '+esc(valid.replace("-","–"))+'.</p></div></div>'+
     '<div class="list stagger">'+pyqGroups(valid)+'</div><div style="margin-top:18px"><a class="section-link" href="/pyqs.html">'+icon("right")+' All sessions</a></div>',"pyqs.html",false);
 }
-function paperDetailPage(){
+function legacy_paperDetailPage(){
   const year=query.get("year")||"";
   const subject=query.get("subject")||"";
   const matches=papers.filter(p=>p.year===year&&p.subject===subject);
@@ -242,7 +242,7 @@ function paperDetailPage(){
     '<div class="list stagger">'+matches.map((p,i)=>'<div class="list-row"><span class="list-icon paper-icon">'+icon("pdf")+'</span><span><strong>'+esc(subject)+' · Paper '+(i+1)+'</strong><small>'+esc(p.semester)+' semester · '+esc(p.examType)+' · '+esc(year.replace("-","–"))+'</small></span><span class="row"><a class="paper-action" href="/'+esc(p.pdf)+'" target="_blank" rel="noopener">View '+icon("external")+'</a><a class="paper-action" download href="/'+esc(p.pdf)+'">'+icon("download")+'</a></span></div>').join("")+'</div>'+
     '<div style="margin-top:20px"><a class="section-link" href="/pyqs-results.html?year='+encodeURIComponent(year)+'">'+icon("right")+' Back to '+esc(year.replace("-","–"))+'</a></div>',"pyqs.html",false);
 }
-function documentPage(){
+function legacy_documentPage(){
   const d=documents.find(item=>item.id===query.get("id"));
   if(!d){layout('<div class="page-head"><div><span class="kicker">SYLLABUS DOCUMENT</span><h1>Document not found</h1><p>This reference is not in the current source register.</p></div></div><a class="btn" href="/syllabus.html">Back to syllabus</a>',"syllabus.html",false);return;}
   trackRecent({id:"document:"+d.id,type:"document",title:d.title,url:"document.html?id="+encodeURIComponent(d.id),meta:d.session.replace("-","–")+" · "+d.semesters});
@@ -252,7 +252,7 @@ function documentPage(){
     '<div class="spread" style="margin:18px 0 10px"><strong style="font-size:13px">Document preview</strong><a class="paper-action" href="'+esc(d.url)+'" target="_blank" rel="noopener">Open original '+icon("external")+'</a></div>'+
     '<iframe class="reader-frame" src="'+esc(d.url)+'#view=FitH" title="'+esc(d.title)+' PDF preview" loading="lazy"></iframe>',"syllabus.html",false);
 }
-function loginPage(){
+function legacy_loginPage(){
   layout('<div class="page-head"><div><span class="kicker">YOUR PERSONAL SPACE</span><h1>Account</h1><p>Sign in to use account-based features. Public syllabus, subjects and question papers remain available without signing in.</p></div></div>'+
     '<div class="auth-layout"><section class="auth-visual">'+seal()+'<div><span class="kicker">AKTU / STUDENT ACCESS</span><h2>Your academic journey, in one place.</h2><p>Keep important references close and return to your study space whenever you need it.</p></div><span class="small" style="color:rgba(255,255,255,.68)">Learn · Prepare · Excel</span></section>'+
     '<section class="auth-panel"><div class="segmented"><button class="active" id="loginTab" type="button">Sign in</button><button id="signupTab" type="button">Create account</button></div>'+
@@ -273,7 +273,7 @@ function deskItem(item,remove){
   return '<div class="desk-item"><span class="list-icon">'+icon(item.type==="document"?"file":"book")+'</span><span><strong>'+esc(item.title)+'</strong><small>'+esc(item.meta||"Academic reference")+'</small></span><span class="row">'+
     (remove?'<button class="icon-btn" data-remove-saved="'+esc(item.id)+'" aria-label="Remove saved reference">'+icon("close")+'</button>':'<a class="paper-action" href="/'+esc(item.url)+'">Open '+icon("right")+'</a>')+'</span></div>';
 }
-function savedPage(){
+function legacy_savedPage(){
   const state=deskRead();
   const saved=state.saved.length?state.saved.map(i=>deskItem(i,true)).join(""):'<div class="empty">No saved references yet. Use the bookmark control on a subject or syllabus page.</div>';
   const recent=state.recent.length?state.recent.map(i=>deskItem(i,false)).join(""):'<div class="empty">Recently opened references will appear here.</div>';
@@ -285,7 +285,7 @@ function savedPage(){
     '<div class="reader-note">Saved items and revision tasks remain on this device. They are not synced to Firebase or shared between devices.</div>',"saved.html",false);
   bindDesk();
 }
-function contactPage(){
+function legacy_contactPage(){
   layout('<div class="page-head"><div><span class="kicker">HELP & SUPPORT</span><h1>How can we help?</h1><p>Find the available project and university resources. No inactive contact form or made-up contact details.</p></div></div>'+
     '<div class="contact-grid"><a class="contact-card" href="https://github.com/Dheerendra07/AKTU-Syllabus-Portal" target="_blank" rel="noopener noreferrer"><span class="quick-icon">'+icon("globe")+'</span><h3>Project source</h3><p>Browse the portal source, report a broken link or raise an issue on GitHub.</p></a>'+
     '<a class="contact-card" href="https://aktu.ac.in" target="_blank" rel="noopener noreferrer"><span class="quick-icon">'+icon("campus")+'</span><h3>AKTU official website</h3><p>Visit the university website for official notices and current academic information.</p></a>'+
@@ -293,7 +293,7 @@ function contactPage(){
     '<a class="contact-card" href="/pyqs.html"><span class="quick-icon">'+icon("file")+'</span><h3>Previous-year papers</h3><p>Search the available paper records by academic session and subject.</p></a></div>'+
     '<div class="reader-note" style="margin-top:16px">This is an independent student resource index, not the university’s official help desk. Verify official schedules and notices with AKTU or your college.</div>',"contact/contact.html",false);
 }
-function bindCommon(){
+function legacy_bindCommon(){
   const search=document.getElementById("subjectSearch");
   if(search) search.addEventListener("input",()=>{
     const value=search.value.trim().toLowerCase();let count=0;
