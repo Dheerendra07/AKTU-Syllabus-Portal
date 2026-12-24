@@ -1,66 +1,32 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101a33">
-  <meta name="description" content="Browse previous-year question papers by available academic session and subject.">
-  <title>Previous-year papers — AKTU Academic Index</title>
-  <link rel="stylesheet" href="style.css?v=premium20261214">
-</head>
-<body data-page="papers">
-  <script src="js/shell.js?v=ios-refresh-20261224" defer></script>
-  <main class="page-main pyqs-page">
-    <section class="page-heading container">
-      <p class="eyebrow"><span class="eyebrow-rule"></span> EXAM PREPARATION / QUESTION PAPER LIBRARY</p>
-      <div class="page-heading-row">
-        <div>
-          <h1>Past papers, clearly organised.</h1>
-          <p>Choose a session to see the subjects with question-paper files currently available in this portal. No dead-end subject links.</p>
-        </div>
-        <div class="page-heading-aside"><span class="small-label">PAPER ARCHIVE</span><strong>2023–24 to 2025–26</strong><small>Availability is shown by session and subject.</small></div>
-      </div>
-    </section>
-    <section class="container">
-      <div class="pyqs-selector-card">
-        <div class="pyqs-selector-copy">
-          <h2>Choose an academic session</h2>
-          <p>Start with the year printed on the paper you need.</p>
-        </div>
-        <div class="pyqs-selector-controls">
-          <div class="pyqs-form-group">
-            <label for="academicYear">Academic session</label>
-            <select id="academicYear" name="year">
-              <option value="">Select a session</option>
-              <option value="2025-2026">2025–26</option>
-              <option value="2024-2025">2024–25</option>
-              <option value="2023-2024">2023–24</option>
-            </select>
-          </div>
-          <button type="button" id="showSubjectsBtn">Browse subjects <span aria-hidden="true">→</span></button>
-        </div>
-        <p id="pyqsSelectionMessage" class="empty-state" role="status" aria-live="polite" hidden></p>
-      </div>
-      <div class="pyqs-help-note"><svg aria-hidden="true"><use href="#icon-info"></use></svg><span>Not every subject has a paper for every session. The next page only lists subjects with files in the selected session.</span></div>
-    </section>
-  </main>
-  <script>
-    const academicYear = document.getElementById("academicYear");
-    const showSubjectsBtn = document.getElementById("showSubjectsBtn");
-    const message = document.getElementById("pyqsSelectionMessage");
-    showSubjectsBtn.addEventListener("click", function () {
-      const selectedYear = academicYear.value;
-      if (!selectedYear) {
-        message.textContent = "Choose an academic session to continue.";
-        message.hidden = false;
-        academicYear.focus();
-        return;
-      }
-      window.location.href = "pyqs-results.html?year=" + encodeURIComponent(selectedYear);
-    });
-    academicYear.addEventListener("change", function () {
-      message.hidden = true;
-    });
-  </script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9"><title>Question Paper Library — AKTU Academic Index</title>
+<link rel="stylesheet" href="lumina-academic.css?v=20261224">
+</head><body data-page="papers">
+<script src="js/shell.js?v=lumina-academic-20261224" defer></script>
+<main class="page-main pyqs-page">
+<section class="page-heading"><p class="eyebrow">EXAM PREPARATION / QUESTION PAPER LIBRARY</p>
+<div class="page-heading-row"><div><h1>Previous-year papers</h1><p>Start with the academic session printed on the paper. The next page only lists subjects with files available in this portal.</p></div>
+<div class="page-heading-aside"><span class="small-label">PAPER ARCHIVE</span><strong>2023–24 to 2025–26</strong><small>Regular examination papers</small></div></div></section>
+<section>
+<div class="pyqs-selector-card">
+<div class="pyqs-selector-copy"><span class="section-kicker">CHOOSE A SESSION</span><h2>Which year are you looking for?</h2><p>Select the session shown on your question paper.</p></div>
+<div class="pyqs-selector-controls"><div class="pyqs-form-group"><label for="academicYear">Academic session</label><select id="academicYear" name="year"><option value="">Select a session</option><option value="2025-2026">2025–26</option><option value="2024-2025">2024–25</option><option value="2023-2024">2023–24</option></select></div><button type="button" id="showSubjectsBtn">Browse subjects <span aria-hidden="true">→</span></button></div>
+<p id="pyqsSelectionMessage" class="empty-state" role="status" aria-live="polite" hidden></p>
+</div>
+<div class="pyqs-help-note"><svg><use href="#icon-info"></use></svg><span>Paper availability differs by subject and session. Only subjects with listed files appear in the next step.</span></div>
+</section>
+</main>
+<script>
+const academicYear=document.getElementById("academicYear");
+const showSubjectsBtn=document.getElementById("showSubjectsBtn");
+const message=document.getElementById("pyqsSelectionMessage");
+showSubjectsBtn.addEventListener("click",()=>{
+ const selectedYear=academicYear.value;
+ if(!selectedYear){message.textContent="Choose an academic session to continue.";message.hidden=false;academicYear.focus();return;}
+ window.location.href="pyqs-results.html?year="+encodeURIComponent(selectedYear);
+});
+academicYear.addEventListener("change",()=>{message.hidden=true;});
+</script>
+</body></html>
