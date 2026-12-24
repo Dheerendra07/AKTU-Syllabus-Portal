@@ -4,24 +4,11 @@
   if (viewportMeta && !viewportMeta.content.includes("viewport-fit=cover")) {
     viewportMeta.content += ", viewport-fit=cover";
   }
-  const stylesheet = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(link => link.getAttribute("href")?.includes("style.css"));
-  if (stylesheet && !stylesheet.href.includes("v=premium20261214")) {
-    const href = stylesheet.getAttribute("href");
-    stylesheet.setAttribute("href", href + (href.includes("?") ? "&" : "?") + "v=premium20261214");
-  }
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const depth = Math.max(0, pathParts.length - 1);
   const base = "../".repeat(depth);
   const url = (path) => base + path;
 
-  // Shared visual layer: presentation-only; page data and interactions stay unchanged.
-  if (!document.querySelector('link[data-ios-refresh]')) {
-    const visualLayer = document.createElement("link");
-    visualLayer.rel = "stylesheet";
-    visualLayer.href = url("design-v3.css?v=20261224");
-    visualLayer.dataset.iosRefresh = "true";
-    document.head.append(visualLayer);
-  }
   const current = window.location.pathname.split("/").pop() || "index.html";
   const icons = {
     book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/>',
