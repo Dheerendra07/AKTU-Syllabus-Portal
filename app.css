@@ -1069,3 +1069,18 @@ body{background:var(--canvas);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Match the lighter Figma campus photo treatment. */
+.hero-scrim{
+  background:
+    linear-gradient(90deg,rgba(45,27,37,.34) 0%,rgba(65,33,45,.16) 48%,rgba(55,29,41,0) 100%),
+    linear-gradient(0deg,rgba(45,27,37,.08),transparent 58%);
+}
+.home-hero-image{object-position:center center;transform:none}
+@media(min-width:900px){
+  .hero-scrim{
+    background:
+      linear-gradient(90deg,rgba(45,27,37,.50) 0%,rgba(65,33,45,.18) 55%,rgba(55,29,41,0) 100%),
+      linear-gradient(0deg,rgba(45,27,37,.08),transparent 62%);
+  }
+}

@@ -484,7 +484,7 @@ function layout(content,active,wide,options={}){
   bindCommon();
 }
 function campusImage(variant="hero"){
-  return variant==="wide"?"/assets/aktu-campus-wide.png":"/assets/aktu-campus-hero.png";
+  return variant==="wide"?"/assets/aktu-semester-campus-final.png":"/assets/aktu-home-campus-final.png";
 }
 function portalBrand(){
   return '<span class="portal-seal"><img src="/assets/aktu-portal-mark.png" alt="AKTU emblem" width="35" height="35"></span><span class="brand-copy"><strong>AKTU Syllabus Portal</strong><small>LEARN · PREPARE · EXCEL</small></span>';
