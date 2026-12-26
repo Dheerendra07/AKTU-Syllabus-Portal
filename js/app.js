@@ -494,7 +494,7 @@ function iosStatusBar(){
   return '<div class="ios-statusbar" aria-hidden="true"><span class="ios-status-time">9:41</span><span class="ios-status-right">'+icon("signal")+'<span class="ios-status-network">5G</span>'+icon("wifi")+'<span class="ios-battery"><i></i></span></span></div>';
 }
 function layout(content,active,wide,options={}){
-  const hideNav=options.hideNav===true||active==="login.html";
+  const hideNav=options.hideNav===true;
   root.innerHTML='<main class="page '+(wide?'wide':'')+'">'+iosStatusBar()+content+'</main>'+
     (hideNav?'':bottomNav(active))+'<div class="ios-home-indicator" aria-hidden="true"></div>';
   bindCommon();
