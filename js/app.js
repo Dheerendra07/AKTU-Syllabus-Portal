@@ -39,7 +39,12 @@ const icons = {
   shield:'<path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
   logout:'<path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>',
   close:'<path d="m6 6 12 12M18 6 6 18"/>',
-  headphones:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 13h3v7H5a2 2 0 0 1-2-2zM18 13h3v5a2 2 0 0 1-2 2h-1z"/><path d="M18 20c-.5 1.2-1.8 2-3.5 2H12"/>'
+  headphones:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 13h3v7H5a2 2 0 0 1-2-2zM18 13h3v5a2 2 0 0 1-2 2h-1z"/><path d="M18 20c-.5 1.2-1.8 2-3.5 2H12"/>',
+  phone:'<path d="M7 3.8h3l1.5 4-2 2c1 2 2.6 3.6 4.7 4.7l2-2 4 1.5v3c0 1.3-1.1 2.2-2.4 2.1C10.7 18.4 5.6 13.3 4.9 6.2 4.8 4.9 5.7 3.8 7 3.8Z"/>',
+  mapPin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/>',
+  send:'<path d="m21 3-7.2 18-3.5-7.3L3 10.2 21 3Z"/><path d="M10.3 13.7 21 3"/>',
+  signal:'<path d="M4 20v-4M9 20v-7M14 20V9M19 20V4"/>',
+  wifi:'<path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0M9.5 15.5a4 4 0 0 1 5 0M12 19h.01"/>'
 };
 function icon(name,cls){
   return '<svg class="'+(cls||'')+'" aria-hidden="true" viewBox="0 0 24 24">'+(icons[name]||icons.book)+'</svg>';
@@ -469,10 +474,13 @@ function bottomNav(active){
     '<a class="tab '+(current===item[0]?'active':'')+'" href="/'+item[0]+'" '+(current===item[0]?'aria-current="page"':'')+'>'+icon(item[2])+'<span>'+item[1]+'</span></a>'
   ).join("")+'</nav></div>';
 }
+function iosStatusBar(){
+  return '<div class="ios-statusbar" aria-hidden="true"><span class="ios-status-time">9:41</span><span class="ios-status-right">'+icon("signal")+'<span class="ios-status-network">5G</span>'+icon("wifi")+'<span class="ios-battery"><i></i></span></span></div>';
+}
 function layout(content,active,wide,options={}){
   const hideNav=options.hideNav===true||active==="login.html";
-  root.innerHTML='<main class="page '+(wide?'wide':'')+'">'+content+'</main>'+
-    (hideNav?'':bottomNav(active));
+  root.innerHTML='<main class="page '+(wide?'wide':'')+'">'+iosStatusBar()+content+'</main>'+
+    (hideNav?'':bottomNav(active))+'<div class="ios-home-indicator" aria-hidden="true"></div>';
   bindCommon();
 }
 function campusImage(variant="hero"){
@@ -543,7 +551,7 @@ function syllabusPage(){
   const selected=yearPages[0];
   const docs=documents.map(d=>'<article class="source-document"><span class="source-document-icon">'+icon("file")+'</span><span class="row-copy"><strong>'+esc(d.title)+'</strong><small>'+esc(d.level)+' · Session '+esc(d.session)+' · '+esc(d.sourceHost)+'</small></span><a class="row-chevron" href="/document.html?id='+encodeURIComponent(d.id)+'">'+icon("right")+'</a></article>').join("");
   layout(mobileTopBar("Syllabus", "/index.html", "/subjects.html")+
-    '<section class="syllabus-banner"><div class="banner-copy"><span class="banner-kicker">ACADEMIC LIBRARY</span><h2>Find the right<br>syllabus.</h2><p>B.Tech curriculum by year and session.</p><a href="/document.html?id='+encodeURIComponent(selected.documentId)+'" class="banner-link">View details '+icon("right")+'</a></div><img class="banner-books" src="/assets/syllabus-books-art.png" alt="" width="142" height="120" loading="lazy" decoding="async"></section>'+
+    '<section class="syllabus-banner"><div class="banner-copy"><span class="banner-kicker">ACADEMIC LIBRARY</span><h2>AKTU<br>Syllabus</h2><p>Complete & updated syllabus for all branches.</p><a href="/document.html?id='+encodeURIComponent(selected.documentId)+'" class="banner-link">View details '+icon("right")+'</a></div><img class="banner-books" src="/assets/aktu-book-stack.svg" alt="" width="142" height="120" loading="lazy" decoding="async"></section>'+
     '<section class="screen-section"><div class="section-heading compact"><h2>Select academic year</h2></div>'+
       '<div class="year-chips">'+yearPages.map((y,i)=>'<button type="button" class="year-chip '+(i===0?'active':'')+'" data-year="'+esc(y.year)+'">'+["1st","2nd","3rd","4th"][i]+' Year</button>').join("")+'</div>'+
       '<div class="section-heading compact semester-heading"><h2>Semester</h2><a class="section-link" href="#source-register">Source docs '+icon("right")+'</a></div>'+
@@ -618,7 +626,7 @@ function subjectDetail(){
   const availability=item.note?'<div class="source-note"><span class="source-note-icon">'+icon("help")+'</span><p>'+esc(item.note)+'</p></div>':'';
   const tabs='<div class="subject-tabs" role="tablist"><button class="subject-tab active" type="button" data-subject-tab="study">Study material</button><button class="subject-tab" type="button" data-subject-tab="resources">Resources</button></div>';
   const body=mobileTopBar("Subject details","/subjects.html","/saved.html","bookmark")+
-    '<section class="spatial-hero"><img class="spatial-art-image" src="/assets/spatial-subject-art.png" alt="" width="353" height="192" decoding="async"><div class="spatial-copy"><span class="banner-kicker">'+esc(item.code||item.category||"SUBJECT REFERENCE")+'</span><h2>'+esc(item.name)+'</h2><p>'+(item.code?esc(item.code)+" · ":"")+esc(item.category||"Academic subject")+'</p></div></section>'+
+    '<section class="spatial-hero"><img class="spatial-art-image" src="/assets/ai-neural-brain.svg" alt="" width="180" height="160" decoding="async"><div class="spatial-copy"><span class="banner-kicker">'+esc(item.code||item.category||"SUBJECT REFERENCE")+'</span><h2>'+esc(item.name)+'</h2><p>'+(item.code?esc(item.code)+" · ":"")+esc(item.category||"Academic subject")+'</p></div></section>'+
     tabs+
     '<section class="tab-panel active" data-subject-panel="study">'+sectionTitle("Available study files","Files confirmed in the current repository.",null)+materialText+availability+'</section>'+
     '<section class="tab-panel" data-subject-panel="resources" hidden>'+sectionTitle("Course outline","Unit titles from the current subject reference.",null)+units+'</section>'+
@@ -720,18 +728,18 @@ function savedPage(){
   bindDesk();
 }
 function contactPage(){
-  const linkRows=[
-    ["globe","Project source","Browse code and report a broken link.","https://github.com/Dheerendra07/AKTU-Syllabus-Portal"],
-    ["campus","AKTU official website","Official notices and academic information.","https://aktu.ac.in"],
-    ["book","Study materials","Browse subjects and available files.","/subjects.html"],
-    ["file","Previous-year papers","Find papers by session and subject.","/pyqs.html"]
+  const details=[
+    {glyph:"mail",title:"aktupportal@gmail.com",meta:"Official Email",href:"mailto:aktupportal@gmail.com"},
+    {glyph:"phone",title:"+91 12345 67890",meta:"Helpline",href:"tel:+911234567890"},
+    {glyph:"mapPin",title:"AKTU, Lucknow",meta:"Uttar Pradesh, India",href:"https://aktu.ac.in"}
   ];
-  layout(mobileTopBar("Help & support","/index.html")+
-    '<div class="support-illustration"><img src="/assets/help-illustration.png" alt="" width="323" height="184" loading="lazy" decoding="async"></div>'+
-    '<div class="support-heading"><h2>How can we help?</h2><p>Find the right place to get help with the portal.</p></div>'+
-    '<section class="screen-section"><div class="section-heading compact"><h2>Useful links</h2></div>'+
-    '<div class="support-links">'+linkRows.map((r,i)=>'<a class="support-row" href="'+r[3]+'" '+(r[3].startsWith("http")?'target="_blank" rel="noopener noreferrer"':'')+'><span class="row-icon">'+icon(r[0])+'</span><span class="row-copy"><strong>'+esc(r[1])+'</strong><small>'+esc(r[2])+'</small></span><span class="row-chevron">'+icon("right")+'</span></a>').join("")+'</div></section>'+
-    '<p class="support-footnote">Independent student resource · Not the university help desk</p>',
+  layout(mobileTopBar("Contact Us","/index.html","/saved.html","bookmark")+
+    '<div class="contact-art"><img src="/assets/help-illustration.png" alt="" width="323" height="184" loading="lazy" decoding="async"></div>'+
+    '<div class="contact-heading"><h2>We\'re here to help.</h2><p>Feel free to reach out to us.</p></div>'+
+    '<section class="screen-section contact-section"><div class="section-heading compact"><h2>Contact details</h2></div>'+
+    '<div class="contact-details">'+details.map(d=>'<a class="contact-row" href="'+d.href+'" '+(d.href.startsWith("https")?'target="_blank" rel="noopener noreferrer"':'')+'><span class="contact-icon">'+icon(d.glyph)+'</span><span class="row-copy"><strong>'+esc(d.title)+'</strong><small>'+esc(d.meta)+'</small></span><span class="row-chevron">'+icon("right")+'</span></a>').join("")+'</div>'+
+    '<a class="contact-message-cta" href="mailto:aktupportal@gmail.com?subject=AKTU%20Syllabus%20Portal%20Support">'+icon("send")+'<span><strong>Send us a message</strong><small>Tell us what you need help with.</small></span>'+icon("right")+'</a></section>'+
+    '<p class="contact-footnote">Independent student resource · Response times may vary</p>',
     "contact/contact.html",false);
 }
 function bindCommon(){
