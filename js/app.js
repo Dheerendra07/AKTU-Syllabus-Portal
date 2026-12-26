@@ -328,6 +328,22 @@ function legacy_bindCommon(){
     const row=btn.closest(".unit-item");
     if(row)row.classList.toggle("is-complete",done);
   }));
+  document.querySelectorAll("[data-unit-toggle]").forEach(btn=>btn.addEventListener("click",()=>{
+    const state=deskRead();
+    const path=btn.dataset.unitToggle;
+    const index=Number(btn.dataset.unitIndex);
+    if(!Number.isInteger(index)||index<0)return;
+    const completed=new Set(state.progress[path]||[]);
+    if(completed.has(index))completed.delete(index);else completed.add(index);
+    state.progress[path]=Array.from(completed).sort((a,b)=>a-b);
+    deskWrite(state);
+    const done=completed.has(index);
+    btn.setAttribute("aria-pressed",done?"true":"false");
+    btn.classList.toggle("done",done);
+    btn.innerHTML=icon(done?"check":"plus")+'<span>'+(done?"Completed":"Mark complete")+'</span>';
+    const row=btn.closest(".unit-item");
+    if(row)row.classList.toggle("is-complete",done);
+  }));
   document.querySelectorAll("[data-save-id]").forEach(btn=>btn.addEventListener("click",()=>{
     const state=deskRead();const id=btn.dataset.saveId;
     const index=state.saved.findIndex(item=>item.id===id);
