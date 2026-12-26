@@ -713,7 +713,7 @@ function loginPage(){
     '<button class="forgot-link" id="forgotPassword" type="button">Forgot password?</button>'+
     '<button class="btn full auth-submit" type="submit">Sign in '+icon("right")+'</button></form>'+
     '<div class="auth-divider"><span>OR CONTINUE WITH</span></div>'+
-    '<div class="auth-methods"><button type="button" class="google-button" id="googleSignIn"><span class="google-g" aria-hidden="true">G</span> Google</button><button type="button" class="google-button account-method" id="accountMethod">'+icon("person")+' Account</button></div>'+
+    '<div class="auth-methods"><button type="button" class="google-button" id="googleSignIn"><span class="google-g" aria-hidden="true">G</span> Google</button><button type="button" class="google-button account-method" id="accountMethod">'+icon("mail")+' Email</button></div>'+
     '<p class="auth-switchline">New here? <button id="signupTab" type="button">Create an account</button></p>'+
     '<form class="auth-form signup-form" id="signupForm" hidden><label class="field">Full name<input class="input" id="signupName" autocomplete="name" required minlength="2" placeholder="Your name"></label>'+
     '<label class="field">Email address<input class="input" id="signupEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>'+
